@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý bài viết - NTAnphongso</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>HỆ THỐNG QUẢN TRỊ NỘI DUNG</p>
+        </div>
+        <div class="admin-user">
+            <span id="adminName">Quản trị viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <h2>Quản lý bài viết</h2>
+        <p>Danh sách tất cả bài viết trong hệ thống.</p>
+        <div class="post-filters">
+    <input
+        type="text"
+        id="searchPost"
+        placeholder="Tìm kiếm theo tiêu đề..."
+    >
+
+    <select id="filterStatus">
+        <option value="">Tất cả trạng thái</option>
+        <option value="draft">Bản nháp</option>
+        <option value="pending">Chờ duyệt</option>
+        <option value="approved">Đã duyệt</option>
+        <option value="rejected">Bị từ chối</option>
+        <option value="revision">Cần chỉnh sửa</option>
+    </select>
+
+    <select id="filterCategory">
+        <option value="">Tất cả chuyên mục</option>
+    </select>
+
+        <select id="filterAuthor">
+        <option value="">Tất cả tác giả</option>
+    </select>
+
+    <select id="sortPosts">
+        <option value="newest">Ngày tạo mới nhất</option>
+        <option value="oldest">Ngày tạo cũ nhất</option>
+        <option value="title-asc">Tiêu đề A–Z</option>
+        <option value="title-desc">Tiêu đề Z–A</option>
+    </select>
+</div>
+
+<div class="post-filter-actions">
+    <button type="button" id="resetFilters">
+        Đặt lại bộ lọc
+    </button>
+
+    <p id="postResultCount">
+        Đang tải số lượng bài viết...
+    </p>
+</div>
+
+<div class="teacher-table-wrapper">
+            <table class="teacher-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tiêu đề</th>
+                        <th>Tác giả</th>
+                        <th>Chuyên mục</th>
+                        <th>Ngày tạo</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="managePostList">
+                    <tr>
+                        <td colspan="7">Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+<div class="pagination" id="postPagination">
+    <button type="button" id="prevPage" disabled>
+        ← Trang trước
+    </button>
+
+    <span id="pageInfo">Trang 1 / 1</span>
+
+    <button type="button" id="nextPage" disabled>
+        Trang sau →
+    </button>
+</div>
+        <br>
+        <a href="admin.html">← Quay lại trang quản trị</a>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/manage-posts.js"></script>
+
+</body>
+</html>
