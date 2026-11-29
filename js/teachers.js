@@ -112,7 +112,12 @@ statusButton.dataset.action = "toggle";
 statusButton.dataset.id = teacher.id;
 statusButton.dataset.active = String(isActive);
 
-actionCell.append(editButton, statusButton);
+const resetPasswordButton = document.createElement("button");
+resetPasswordButton.textContent = "Cấp lại mật khẩu";
+resetPasswordButton.dataset.action = "reset-password";
+resetPasswordButton.dataset.id = teacher.id;
+
+actionCell.append(editButton, statusButton, resetPasswordButton);
 
         row.appendChild(actionCell);
         teacherList.appendChild(row);
@@ -332,7 +337,37 @@ document.getElementById("teacherList").addEventListener("click", async function(
         return;
     }
 
+// CẤP LẠI MẬT KHẨU GIÁO VIÊN
 
+if (action === "reset-password") {
+
+    if (!confirm(
+        "Bạn có chắc muốn cấp lại mật khẩu? Mật khẩu hiện tại sẽ không còn sử dụng được."
+    )) return;
+
+    const { data, error } = await supabaseClient.functions.invoke(
+        "manage-teachers",
+        {
+            body: {
+                action: "reset_password",
+                teacherId: teacherId
+            }
+        }
+    );
+
+    if (error || !data?.success) {
+        alert(data?.error || "Không thể cấp lại mật khẩu.");
+        return;
+    }
+
+    alert(
+        "MẬT KHẨU TẠM THỜI:\n\n" +
+        data.temporaryPassword +
+        "\n\nHãy lưu lại và gửi riêng cho giáo viên."
+    );
+
+    return;
+}
     // KHÓA / MỞ KHÓA GIÁO VIÊN
 
     if (action === "toggle") {
