@@ -6,8 +6,10 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_KEY
 );
 
-// Kiểm tra tài khoản giáo viên
-async function initTeacherNotifications() {
+
+// Kiểm tra đăng nhập và quyền giáo viên
+async function initNotifications() {
+
     const { data: userData, error: userError } =
         await supabaseClient.auth.getUser();
 
@@ -18,13 +20,19 @@ async function initTeacherNotifications() {
 
     const user = userData.user;
 
-    const { data: profile, error } = await supabaseClient
-        .from("profiles")
-        .select("full_name, role")
-        .eq("id", user.id)
-        .single();
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("full_name, role, is_active")
+            .eq("id", user.id)
+            .single();
 
-    if (error || !profile || profile.role !== "teacher") {
+    if (
+        profileError ||
+        !profile ||
+        profile.role !== "teacher" ||
+        profile.is_active === false
+    ) {
         alert("Bạn không có quyền truy cập trang này.");
         await supabaseClient.auth.signOut();
         window.location.href = "index.html";
@@ -34,27 +42,30 @@ async function initTeacherNotifications() {
     document.getElementById("teacherName").textContent =
         profile.full_name || "Giáo viên";
 
-    await loadTeacherNotifications(user.id);
+    await loadNotifications(user.id);
 }
 
+
 // Tải thông báo dành cho giáo viên
-async function loadTeacherNotifications(userId) {
-    const notificationList = document.getElementById("notificationList");
+async function loadNotifications(userId) {
+
+    const notificationList = document.getElementById(
+        "notificationList"
+    );
 
     notificationList.innerHTML =
         '<tr><td colspan="4">Đang tải thông báo...</td></tr>';
 
     const { data: notifications, error } = await supabaseClient
         .from("notifications")
-        .select("id, title, message, created_at")
+        .select("id, title, message, created_at, recipient_id")
         .or(`recipient_id.is.null,recipient_id.eq.${userId}`)
         .order("created_at", { ascending: false });
 
     if (error) {
         notificationList.innerHTML =
             '<tr><td colspan="4">Không tải được thông báo.</td></tr>';
-
-        console.error("Lỗi tải thông báo:", error);
+        console.error(error);
         return;
     }
 
@@ -67,6 +78,7 @@ async function loadTeacherNotifications(userId) {
     notificationList.replaceChildren();
 
     notifications.forEach((notification, index) => {
+
         const row = document.createElement("tr");
 
         const values = [
@@ -74,7 +86,8 @@ async function loadTeacherNotifications(userId) {
             notification.title,
             notification.message,
             notification.created_at
-                ? new Date(notification.created_at).toLocaleString("vi-VN")
+                ? new Date(notification.created_at)
+                    .toLocaleString("vi-VN")
                 : "—"
         ];
 
@@ -88,12 +101,17 @@ async function loadTeacherNotifications(userId) {
     });
 }
 
+
 // Đăng xuất
 document.getElementById("logoutButton")
     .addEventListener("click", async () => {
+
         await supabaseClient.auth.signOut();
+
         window.location.href = "index.html";
+
     });
 
+
 // Khởi chạy
-initTeacherNotifications();
+initNotifications();

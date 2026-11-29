@@ -22,11 +22,16 @@ async function initMyPosts() {
     const { data: profile, error: profileError } =
         await supabaseClient
             .from("profiles")
-            .select("full_name, role")
+            .select("full_name, role, is_active")
             .eq("id", user.id)
             .single();
 
-    if (profileError || !profile || profile.role !== "teacher") {
+    if (
+    profileError ||
+    !profile ||
+    profile.role !== "teacher" ||
+    profile.is_active === false
+) {
 
         alert("Bạn không có quyền truy cập trang này.");
 

@@ -24,12 +24,17 @@ async function initTeacherDashboard() {
     const { data: profile, error: profileError } =
         await supabaseClient
             .from("profiles")
-            .select("full_name, role")
+            .select("full_name, role, is_active")
             .eq("id", user.id)
             .single();
 
     // Kiểm tra hồ sơ
-    if (profileError || !profile || profile.role !== "teacher") {
+    if (
+    profileError ||
+    !profile ||
+    profile.role !== "teacher" ||
+    profile.is_active === false
+) {
 
         alert("Tài khoản không có quyền truy cập Dashboard giáo viên.");
 

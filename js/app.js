@@ -72,12 +72,20 @@ loginForm.addEventListener("submit", async function (event) {
 
     const { data: profile, error: profileError } = await supabaseClient
         .from("profiles")
-        .select("full_name, role")
+        .select("full_name, role, is_active")
         .eq("id", data.user.id)
         .single();
 
 
-    if (profileError || !profile) {
+    if (
+    profileError ||
+    !profile ||
+    profile.is_active === false
+) {
+    await supabaseClient.auth.signOut();
+    alert("Tài khoản không tồn tại hoặc đã bị khóa. Vui lòng liên hệ quản trị viên.");
+    return;
+}
         await supabaseClient.auth.signOut();
         alert("Không tìm thấy hồ sơ người dùng. Vui lòng liên hệ quản trị viên.");
         return;
