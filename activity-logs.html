@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhật ký hoạt động - NTAnphongso</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>HỆ THỐNG QUẢN TRỊ NỘI DUNG</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="adminName">Quản trị viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Nhật ký hoạt động</h2>
+        <p>Theo dõi lịch sử hoạt động của hệ thống.</p>
+
+        <section class="dashboard-card">
+            <h3>Lịch sử hoạt động</h3>
+
+            <div class="teacher-table-wrapper">
+                <table class="teacher-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Người thực hiện</th>
+                            <th>Hoạt động</th>
+                            <th>Đối tượng</th>
+                            <th>Chi tiết</th>
+                            <th>Thời gian</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityLogList">
+                        <tr>
+                            <td colspan="6">Đang tải dữ liệu...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <br>
+
+        <a href="admin.html">← Quay lại trang quản trị</a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/activity-logs.js"></script>
+
+</body>
+</html>

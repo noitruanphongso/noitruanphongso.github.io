@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo nội bộ - NTAnphongso</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>HỆ THỐNG QUẢN TRỊ NỘI DUNG</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="adminName">Quản trị viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <h2>Thông báo nội bộ</h2>
+        <p>Gửi và quản lý thông báo dành cho giáo viên.</p>
+
+        <section class="dashboard-card">
+            <h3>Tạo thông báo mới</h3>
+
+            <form id="notificationForm">
+                <div class="teacher-form-group">
+                    <label for="notificationTitle">Tiêu đề thông báo</label>
+                    <input
+                        type="text"
+                        id="notificationTitle"
+                        required
+                        maxlength="200"
+                    >
+                </div>
+
+                <div class="teacher-form-group">
+                    <label for="notificationContent">Nội dung thông báo</label>
+                    <textarea
+                        id="notificationContent"
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="teacher-form-group">
+                    <label for="notificationTarget">Đối tượng nhận</label>
+                    <select id="notificationTarget">
+                        <option value="all">Tất cả giáo viên</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="sendNotificationButton">
+                    Gửi thông báo
+                </button>
+
+                <p id="notificationFormMessage"></p>
+            </form>
+        </section>
+
+        <br>
+
+        <h3>Danh sách thông báo đã gửi</h3>
+
+        <div class="teacher-table-wrapper">
+            <table class="teacher-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tiêu đề</th>
+                        <th>Nội dung</th>
+                        <th>Ngày gửi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="notificationList">
+                    <tr>
+                        <td colspan="4">Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br>
+        <a href="admin.html">← Quay lại trang quản trị</a>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/manage-notifications.js"></script>
+
+</body>
+</html>

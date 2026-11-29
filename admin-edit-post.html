@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chỉnh sửa bài viết - Quản trị viên NTAnphongso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>HỆ THỐNG QUẢN TRỊ NỘI DUNG</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="adminName">Quản trị viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Chỉnh sửa bài viết</h2>
+
+        <form id="adminEditPostForm">
+
+            <div class="teacher-form-group">
+                <label for="postTitle">Tiêu đề bài viết</label>
+                <input
+                    type="text"
+                    id="postTitle"
+                    placeholder="Nhập tiêu đề bài viết"
+                    required
+                >
+            </div>
+
+            <div class="teacher-form-group">
+                <label for="postCategory">Chuyên mục</label>
+                <select id="postCategory" required>
+                    <option value="">Đang tải chuyên mục...</option>
+                </select>
+            </div>
+
+            <div class="teacher-form-group">
+                <label for="postSummary">Tóm tắt bài viết</label>
+                <textarea
+                    id="postSummary"
+                    rows="3"
+                    placeholder="Nhập nội dung tóm tắt"
+                ></textarea>
+            </div>
+
+            <div class="teacher-form-group">
+                <label for="postContent">Nội dung bài viết</label>
+                <textarea
+                    id="postContent"
+                    rows="15"
+                    placeholder="Nhập nội dung bài viết..."
+                    required
+                ></textarea>
+            </div>
+
+            <div id="editPostMessage"></div>
+
+            <div class="teacher-form-actions">
+
+                <button type="button" id="saveChangesButton">
+                    Lưu thay đổi
+                </button>
+
+                <a href="manage-posts.html">
+                    Quay lại danh sách
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/admin-edit-post.js"></script>
+
+</body>
+
+</html>
