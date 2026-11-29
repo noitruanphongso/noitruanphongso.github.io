@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý giáo viên - NTAnphongso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>QUẢN LÝ GIÁO VIÊN</p>
+        </div>
+
+        <div class="admin-user">
+            <span>Quản trị viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Danh sách giáo viên</h2>
+
+        <p>Quản lý tài khoản và thông tin giáo viên trong hệ thống.</p>
+
+        <div class="teacher-toolbar">
+            <button id="addTeacherButton" type="button">
+                + Thêm giáo viên
+            </button>
+        </div>
+
+        <div class="teacher-table-wrapper">
+            <table class="teacher-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Họ và tên</th>
+                        <th>Email</th>
+                        <th>Ngày tạo</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teacherList">
+                    <tr>
+                        <td colspan="6">Đang tải danh sách giáo viên...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- CỬA SỔ THÊM GIÁO VIÊN -->
+    <div id="teacherModal" class="teacher-modal" hidden>
+
+        <div class="teacher-modal-content">
+
+            <button
+                type="button"
+                id="closeTeacherModal"
+                class="teacher-modal-close"
+                aria-label="Đóng">
+                &times;
+            </button>
+
+            <h2>Thêm giáo viên</h2>
+
+            <p>Nhập thông tin để tạo tài khoản giáo viên mới.</p>
+
+            <form id="teacherForm">
+
+                <div class="teacher-form-group">
+                    <label for="teacherFullName">Họ và tên</label>
+                    <input
+                        type="text"
+                        id="teacherFullName"
+                        required
+                        maxlength="150"
+                        placeholder="Nhập họ và tên">
+                </div>
+
+                <div class="teacher-form-group">
+                    <label for="teacherEmail">Địa chỉ email</label>
+                    <input
+                        type="email"
+                        id="teacherEmail"
+                        required
+                        placeholder="Nhập địa chỉ email">
+                </div>
+
+                <div class="teacher-form-group">
+                    <label for="teacherPassword">Mật khẩu ban đầu</label>
+                    <input
+                        type="password"
+                        id="teacherPassword"
+                        required
+                        minlength="8"
+                        autocomplete="new-password"
+                        placeholder="Ít nhất 8 ký tự">
+                </div>
+
+                <p id="teacherFormMessage" role="status"></p>
+
+                <div class="teacher-form-actions">
+                    <button type="button" id="cancelTeacherModal">
+                        Hủy
+                    </button>
+
+                    <button type="submit" id="saveTeacherButton">
+                        Tạo tài khoản
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/teachers.js"></script>
+
+</body>
+
+</html>

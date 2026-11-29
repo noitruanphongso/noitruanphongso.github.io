@@ -2431,3 +2431,153 @@ body.admin-page {
 .teacher-table td {
     color: #444444;
 }
+/* ================================
+   CỬA SỔ THÊM GIÁO VIÊN
+================================ */
+
+.teacher-modal[hidden] {
+    display: none !important;
+}
+
+.teacher-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.teacher-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 32px;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    animation: teacherModalShow 0.2s ease;
+}
+
+.teacher-modal-content h2 {
+    margin: 0 0 10px;
+    color: #17365D;
+    font-size: 25px;
+}
+
+.teacher-modal-content > p {
+    margin-bottom: 25px;
+    color: #666666;
+    line-height: 1.5;
+}
+
+.teacher-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: none;
+    color: #777777;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.teacher-modal-close:hover {
+    color: #17365D;
+}
+
+.teacher-form-group {
+    margin-bottom: 18px;
+}
+
+.teacher-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #17365D;
+    font-weight: 600;
+}
+
+.teacher-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+.teacher-form-group input:focus {
+    border-color: #17365D;
+    box-shadow: 0 0 0 3px rgba(23, 54, 93, 0.1);
+}
+
+#teacherFormMessage {
+    min-height: 20px;
+    margin: 10px 0;
+    color: #B42318;
+    font-size: 14px;
+}
+
+.teacher-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.teacher-form-actions button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#cancelTeacherModal {
+    background: #EEEEEE;
+    color: #333333;
+}
+
+#saveTeacherButton {
+    background: #17365D;
+    color: #FFFFFF;
+}
+
+#saveTeacherButton:hover {
+    background: #244B78;
+}
+
+#saveTeacherButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes teacherModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+    .teacher-modal-content {
+        padding: 25px 20px;
+    }
+
+    .teacher-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .teacher-form-actions button {
+        width: 100%;
+    }
+}
