@@ -2077,11 +2077,12 @@ body main section.core-values .section-heading span.section-label {
 
 .login-modal .login-container {
     position: relative;
-    width: 100%;
-    max-width: 420px;
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
+    width: 420px;
+    max-width: 90%;
+    padding: 40px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
 }
 
 #closeLogin {
