@@ -275,6 +275,37 @@ teacherForm.addEventListener("submit", async function(event) {
 
 // XỬ LÝ NÚT SỬA VÀ KHÓA/MỞ KHÓA GIÁO VIÊN
 
+const editTeacherModal = document.getElementById("editTeacherModal");
+const editTeacherForm = document.getElementById("editTeacherForm");
+const editTeacherFullName = document.getElementById("editTeacherFullName");
+const editTeacherEmail = document.getElementById("editTeacherEmail");
+const editTeacherFormMessage = document.getElementById("editTeacherFormMessage");
+const saveEditTeacherButton = document.getElementById("saveEditTeacherButton");
+
+let editingTeacherId = null;
+
+
+// ĐÓNG CỬA SỔ CHỈNH SỬA
+
+function closeEditTeacherWindow() {
+    editTeacherModal.hidden = true;
+    editTeacherForm.reset();
+    editTeacherFormMessage.textContent = "";
+    editingTeacherId = null;
+}
+
+
+// NÚT ĐÓNG VÀ HỦY
+
+document.getElementById("closeEditTeacherModal")
+    .addEventListener("click", closeEditTeacherWindow);
+
+document.getElementById("cancelEditTeacherModal")
+    .addEventListener("click", closeEditTeacherWindow);
+
+
+// XỬ LÝ NÚT SỬA VÀ KHÓA/MỞ KHÓA
+
 document.getElementById("teacherList").addEventListener("click", async function(event) {
 
     const button = event.target.closest("button[data-action]");
@@ -283,46 +314,31 @@ document.getElementById("teacherList").addEventListener("click", async function(
     const teacherId = button.dataset.id;
     const action = button.dataset.action;
 
+    // CHỈNH SỬA GIÁO VIÊN
+
     if (action === "edit") {
 
-        const currentName = button.closest("tr").children[1].textContent;
-        const currentEmail = button.closest("tr").children[2].textContent;
+        const row = button.closest("tr");
 
-        const fullName = prompt("Nhập họ và tên mới:", currentName);
-        if (fullName === null) return;
+        editingTeacherId = teacherId;
 
-        const email = prompt("Nhập email mới:", currentEmail);
-        if (email === null) return;
+        editTeacherFullName.value = row.children[1].textContent;
+        editTeacherEmail.value = row.children[2].textContent;
 
-        if (!fullName.trim() || !email.trim()) {
-            alert("Họ tên và email không được để trống.");
-            return;
-        }
+        editTeacherFormMessage.textContent = "";
 
-        const { data, error } = await supabaseClient.functions.invoke(
-            "manage-teachers",
-            {
-                body: {
-                    action: "update",
-                    teacherId: teacherId,
-                    full_name: fullName.trim(),
-                    email: email.trim()
-                }
-            }
-        );
+        editTeacherModal.hidden = false;
 
-        if (error || !data?.success) {
-            alert(data?.error || "Không thể cập nhật giáo viên.");
-            return;
-        }
-
-        alert("Đã cập nhật thông tin giáo viên.");
-        await loadTeachers();
+        return;
     }
+
+
+    // KHÓA / MỞ KHÓA GIÁO VIÊN
 
     if (action === "toggle") {
 
         const isActive = button.dataset.active === "true";
+
         const message = isActive
             ? "Bạn có chắc muốn khóa tài khoản này?"
             : "Bạn có chắc muốn mở khóa tài khoản này?";
@@ -348,5 +364,50 @@ document.getElementById("teacherList").addEventListener("click", async function(
         alert("Đã cập nhật trạng thái tài khoản.");
         await loadTeachers();
     }
+
+});
+
+
+// LƯU THÔNG TIN CHỈNH SỬA
+
+editTeacherForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const fullName = editTeacherFullName.value.trim();
+    const email = editTeacherEmail.value.trim();
+
+    if (!fullName || !email) {
+        editTeacherFormMessage.textContent =
+            "Họ tên và email không được để trống.";
+        return;
+    }
+
+    saveEditTeacherButton.disabled = true;
+    saveEditTeacherButton.textContent = "Đang lưu...";
+
+    const { data, error } = await supabaseClient.functions.invoke(
+        "manage-teachers",
+        {
+            body: {
+                action: "update",
+                teacherId: editingTeacherId,
+                full_name: fullName,
+                email: email
+            }
+        }
+    );
+
+    saveEditTeacherButton.disabled = false;
+    saveEditTeacherButton.textContent = "Lưu thay đổi";
+
+    if (error || !data?.success) {
+        editTeacherFormMessage.textContent =
+            data?.error || "Không thể cập nhật thông tin giáo viên.";
+        return;
+    }
+
+    closeEditTeacherWindow();
+    await loadTeachers();
 
 });
