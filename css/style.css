@@ -2603,3 +2603,135 @@ body.admin-page {
 #addTeacherButton:hover {
     background: #244d7c;
 }
+/* KHÔI PHỤC GIAO DIỆN ĐĂNG NHẬP */
+
+.login-modal .login-container {
+    width: 420px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 40px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.login-modal .login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-modal .login-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.login-modal .login-logo img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+}
+
+.login-modal .login-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #17365D;
+    margin: 0 0 10px;
+}
+
+.login-modal .login-header p {
+    font-size: 14px;
+    color: #777777;
+    margin: 0;
+}
+
+.login-modal .form-group {
+    margin-bottom: 20px;
+}
+
+.login-modal .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #17365D;
+}
+
+.login-modal .form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #D5DCE5;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-modal .form-group input:focus {
+    border-color: #17365D;
+    box-shadow: 0 0 0 3px rgba(23, 54, 93, 0.1);
+}
+
+.login-modal .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-modal .password-wrapper input {
+    padding-right: 65px;
+}
+
+.login-modal .toggle-password {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: none;
+    color: #17365D;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-modal .login-button {
+    width: 100%;
+    padding: 14px;
+    background: #17365D;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-modal .login-button:hover {
+    background: #244C78;
+}
+
+.login-modal .login-footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #777777;
+}
+
+@media (max-width: 480px) {
+    .login-modal {
+        padding: 15px;
+    }
+
+    .login-modal .login-container {
+        padding: 28px 22px;
+        border-radius: 14px;
+    }
+
+    .login-modal .login-header h1 {
+        font-size: 25px;
+    }
+
+    .login-modal .login-logo img {
+        width: 75px;
+        height: 75px;
+    }
+}
