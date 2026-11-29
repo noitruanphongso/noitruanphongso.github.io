@@ -24,7 +24,7 @@ async function initTeacherDashboard() {
     const { data: profile, error: profileError } =
         await supabaseClient
             .from("profiles")
-            .select("full_name, role, is_active")
+            .select("full_name, role, is_active, must_change_password")
             .eq("id", user.id)
             .single();
 
@@ -44,7 +44,15 @@ async function initTeacherDashboard() {
 
         return;
     }
+// BẮT BUỘC ĐỔI MẬT KHẨU NẾU ĐƯỢC ADMIN CẤP LẠI
+if (profile.must_change_password === true) {
+    changePasswordModal.hidden = false;
 
+    // Không cho phép hủy việc đổi mật khẩu
+    document.getElementById("closePasswordModal").style.display = "none";
+
+    changePasswordButton.style.display = "none";
+}
     // Hiển thị họ tên giáo viên
     document.getElementById("teacherName").textContent =
         profile.full_name || "Giáo viên";
@@ -67,8 +75,6 @@ document.getElementById("logoutButton").addEventListener("click", async function
 });
 
 
-// Khởi chạy Dashboard
-initTeacherDashboard();
 // MỞ CỬA SỔ ĐỔI MẬT KHẨU
 const changePasswordButton = document.getElementById("changePasswordButton");
 const changePasswordModal = document.getElementById("changePasswordModal");
@@ -134,6 +140,23 @@ document.getElementById("saveNewPassword").addEventListener("click", async funct
         alert("Không thể đổi mật khẩu: " + updateError.message);
         return;
     }
+    // XÁC NHẬN ĐÃ ĐỔI MẬT KHẨU VỚI SUPABASE
+const { data: confirmData, error: confirmError } =
+    await supabaseClient.functions.invoke("manage-teachers", {
+        body: {
+            action: "complete_password_change"
+        }
+    });
+
+if (confirmError || !confirmData?.success) {
+    alert(
+        "Mật khẩu mới đã được cập nhật, nhưng hệ thống chưa xác nhận hoàn tất.\n\n" +
+        "Bạn hãy thử lại. Lúc này, nhập mật khẩu vừa đổi thành công vào ô " +
+        "'Mật khẩu hiện tại' và chọn một mật khẩu mới khác.\n\n" +
+        (confirmError?.message || confirmData?.error || "")
+    );
+    return;
+}
 
     alert("Đổi mật khẩu thành công!");
 
@@ -143,3 +166,5 @@ document.getElementById("saveNewPassword").addEventListener("click", async funct
 
     changePasswordModal.hidden = true;
 });
+// Khởi chạy Dashboard
+initTeacherDashboard();

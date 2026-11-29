@@ -24,7 +24,7 @@ async function initCreatePost() {
     const { data: profile, error: profileError } =
         await supabaseClient
             .from("profiles")
-            .select("full_name, role, is_active")
+            .select("full_name, role, is_active, must_change_password")
             .eq("id", user.id)
             .single();
 
@@ -39,6 +39,11 @@ async function initCreatePost() {
         return;
     }
 
+        // Chưa đổi mật khẩu thì quay về Dashboard
+    if (profile.must_change_password === true) {
+        window.location.href = "teacher-dashboard.html";
+        return;
+    }
     currentUser = user;
 
     document.getElementById("teacherName").textContent =
