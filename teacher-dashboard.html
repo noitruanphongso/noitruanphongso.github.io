@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard giáo viên - NTAnphongso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>CỔNG THÔNG TIN GIÁO VIÊN</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="teacherName">Giáo viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Dashboard giáo viên</h2>
+
+        <p>Chào mừng thầy cô đến với hệ thống quản lý nội dung NTAnphongso.</p>
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Bài viết của tôi</h3>
+                <p id="myPostCount">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Chờ duyệt</h3>
+                <p id="pendingPostCount">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Đã duyệt</h3>
+                <p id="approvedPostCount">0</p>
+            </div>
+
+        </section>
+
+        <section class="admin-menu">
+
+            <h2>Chức năng làm việc</h2>
+
+            <div class="menu-grid">
+
+                <a href="create-post.html" class="menu-item">
+                    <h3>✍️ Soạn bài viết</h3>
+                    <p>Tạo và biên tập bài viết mới.</p>
+                </a>
+
+                <a href="my-posts.html" class="menu-item">
+                    <h3>📚 Bài viết của tôi</h3>
+                    <p>Quản lý các bài viết đã soạn.</p>
+                </a>
+
+                <a href="teacher-notifications.html" class="menu-item">
+                    <h3>🔔 Thông báo</h3>
+                    <p>Xem thông báo từ quản trị viên.</p>
+                </a>
+
+                <a href="#" class="menu-item">
+                    <h3>👤 Hồ sơ cá nhân</h3>
+                    <p>Xem thông tin tài khoản.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/teacher-dashboard.js"></script>
+
+</body>
+
+</html>

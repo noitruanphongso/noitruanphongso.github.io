@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo - NTAnphongso</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>HỆ THỐNG QUẢN TRỊ NỘI DUNG</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="teacherName">Giáo viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Thông báo nội bộ</h2>
+        <p>Các thông báo từ quản trị viên dành cho giáo viên.</p>
+
+        <section class="dashboard-card">
+            <h3>Danh sách thông báo</h3>
+
+            <div class="teacher-table-wrapper">
+                <table class="teacher-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tiêu đề</th>
+                            <th>Nội dung</th>
+                            <th>Ngày gửi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="notificationList">
+                        <tr>
+                            <td colspan="4">Đang tải thông báo...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <br>
+
+        <a href="teacher-dashboard.html">
+            ← Quay lại trang giáo viên
+        </a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/teacher-notifications.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+const SUPABASE_URL = "https://gcgrdmgzspexwxclzarn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8NUqkqoW1dqw7r7FJZqZCA_cY9vVS_8";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// Kiểm tra tài khoản giáo viên
+async function initTeacherNotifications() {
+    const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !userData.user) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    const user = userData.user;
+
+    const { data: profile, error } = await supabaseClient
+        .from("profiles")
+        .select("full_name, role")
+        .eq("id", user.id)
+        .single();
+
+    if (error || !profile || profile.role !== "teacher") {
+        alert("Bạn không có quyền truy cập trang này.");
+        await supabaseClient.auth.signOut();
+        window.location.href = "index.html";
+        return;
+    }
+
+    document.getElementById("teacherName").textContent =
+        profile.full_name || "Giáo viên";
+
+    await loadTeacherNotifications(user.id);
+}
+
+// Tải thông báo dành cho giáo viên
+async function loadTeacherNotifications(userId) {
+    const notificationList = document.getElementById("notificationList");
+
+    notificationList.innerHTML =
+        '<tr><td colspan="4">Đang tải thông báo...</td></tr>';
+
+    const { data: notifications, error } = await supabaseClient
+        .from("notifications")
+        .select("id, title, message, created_at")
+        .or(`recipient_id.is.null,recipient_id.eq.${userId}`)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        notificationList.innerHTML =
+            '<tr><td colspan="4">Không tải được thông báo.</td></tr>';
+
+        console.error("Lỗi tải thông báo:", error);
+        return;
+    }
+
+    if (!notifications || notifications.length === 0) {
+        notificationList.innerHTML =
+            '<tr><td colspan="4">Chưa có thông báo nào.</td></tr>';
+        return;
+    }
+
+    notificationList.replaceChildren();
+
+    notifications.forEach((notification, index) => {
+        const row = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            notification.title,
+            notification.message,
+            notification.created_at
+                ? new Date(notification.created_at).toLocaleString("vi-VN")
+                : "—"
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        notificationList.appendChild(row);
+    });
+}
+
+// Đăng xuất
+document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
+        await supabaseClient.auth.signOut();
+        window.location.href = "index.html";
+    });
+
+// Khởi chạy
+initTeacherNotifications();

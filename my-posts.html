@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bài viết của tôi - NTAnphongso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>CỔNG THÔNG TIN GIÁO VIÊN</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="teacherName">Giáo viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Bài viết của tôi</h2>
+
+        <p>Quản lý và theo dõi tình trạng các bài viết của thầy cô.</p>
+
+        <div class="teacher-toolbar">
+
+            <a href="create-post.html" class="menu-item">
+                ✍️ Soạn bài viết mới
+            </a>
+
+        </div>
+
+        <div class="teacher-table-wrapper">
+
+            <table class="teacher-table">
+
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tiêu đề</th>
+                        <th>Chuyên mục</th>
+                        <th>Ngày tạo</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody id="myPostList">
+
+                    <tr>
+                        <td colspan="6">Đang tải dữ liệu...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/my-posts.js"></script>
+
+</body>
+
+</html>
