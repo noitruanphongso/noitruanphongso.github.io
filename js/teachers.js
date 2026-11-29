@@ -41,19 +41,19 @@ async function checkAdmin() {
 
 
 // TẢI DANH SÁCH GIÁO VIÊN
-async function loadTeachers() {
 
+async function loadTeachers() {
     const teacherList = document.getElementById("teacherList");
 
     const { data, error } = await supabaseClient
         .from("profiles")
-        .select("id, full_name, email, created_at")
+        .select("id, full_name, email, created_at, is_active")
         .eq("role", "teacher")
         .order("created_at", { ascending: false });
 
-    if (error) {
-        teacherList.textContent = "";
+    teacherList.textContent = "";
 
+    if (error) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
 
@@ -66,8 +66,6 @@ async function loadTeachers() {
         console.error("Lỗi tải giáo viên:", error.message);
         return;
     }
-
-    teacherList.textContent = "";
 
     if (!data || data.length === 0) {
         const row = document.createElement("tr");
@@ -82,18 +80,17 @@ async function loadTeachers() {
     }
 
     data.forEach((teacher, index) => {
-
         const row = document.createElement("tr");
+        const isActive = teacher.is_active !== false;
 
         const values = [
             index + 1,
             teacher.full_name || "Chưa cập nhật",
-            teacher.email,
+            teacher.email || "",
             teacher.created_at
                 ? new Date(teacher.created_at).toLocaleDateString("vi-VN")
                 : "—",
-            "Chưa kiểm tra",
-            "—"
+            isActive ? "Đang hoạt động" : "Đã khóa"
         ];
 
         values.forEach(value => {
@@ -102,12 +99,25 @@ async function loadTeachers() {
             row.appendChild(cell);
         });
 
+        const actionCell = document.createElement("td");
+
+const editButton = document.createElement("button");
+editButton.textContent = "Sửa";
+editButton.dataset.action = "edit";
+editButton.dataset.id = teacher.id;
+
+const statusButton = document.createElement("button");
+statusButton.textContent = isActive ? "Khóa" : "Mở khóa";
+statusButton.dataset.action = "toggle";
+statusButton.dataset.id = teacher.id;
+statusButton.dataset.active = String(isActive);
+
+actionCell.append(editButton, statusButton);
+
+        row.appendChild(actionCell);
         teacherList.appendChild(row);
-
     });
-
 }
-
 
 // ĐĂNG XUẤT
 document.getElementById("logoutButton")
@@ -259,6 +269,84 @@ teacherForm.addEventListener("submit", async function(event) {
         saveTeacherButton.disabled = false;
         saveTeacherButton.textContent = "Tạo tài khoản";
 
+    }
+
+});
+
+// XỬ LÝ NÚT SỬA VÀ KHÓA/MỞ KHÓA GIÁO VIÊN
+
+document.getElementById("teacherList").addEventListener("click", async function(event) {
+
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const teacherId = button.dataset.id;
+    const action = button.dataset.action;
+
+    if (action === "edit") {
+
+        const currentName = button.closest("tr").children[1].textContent;
+        const currentEmail = button.closest("tr").children[2].textContent;
+
+        const fullName = prompt("Nhập họ và tên mới:", currentName);
+        if (fullName === null) return;
+
+        const email = prompt("Nhập email mới:", currentEmail);
+        if (email === null) return;
+
+        if (!fullName.trim() || !email.trim()) {
+            alert("Họ tên và email không được để trống.");
+            return;
+        }
+
+        const { data, error } = await supabaseClient.functions.invoke(
+            "manage-teachers",
+            {
+                body: {
+                    action: "update",
+                    teacherId: teacherId,
+                    full_name: fullName.trim(),
+                    email: email.trim()
+                }
+            }
+        );
+
+        if (error || !data?.success) {
+            alert(data?.error || "Không thể cập nhật giáo viên.");
+            return;
+        }
+
+        alert("Đã cập nhật thông tin giáo viên.");
+        await loadTeachers();
+    }
+
+    if (action === "toggle") {
+
+        const isActive = button.dataset.active === "true";
+        const message = isActive
+            ? "Bạn có chắc muốn khóa tài khoản này?"
+            : "Bạn có chắc muốn mở khóa tài khoản này?";
+
+        if (!confirm(message)) return;
+
+        const { data, error } = await supabaseClient.functions.invoke(
+            "manage-teachers",
+            {
+                body: {
+                    action: "set_active",
+                    teacherId: teacherId,
+                    is_active: !isActive
+                }
+            }
+        );
+
+        if (error || !data?.success) {
+            alert(data?.error || "Không thể thay đổi trạng thái tài khoản.");
+            return;
+        }
+
+        alert("Đã cập nhật trạng thái tài khoản.");
+        await loadTeachers();
     }
 
 });
