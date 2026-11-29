@@ -2279,3 +2279,155 @@ body.admin-page {
         grid-template-columns: 1fr;
     }
 }
+
+/* Bộ lọc quản lý bài viết */
+.post-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0 12px;
+}
+
+.post-filters input,
+.post-filters select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5dce5;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #17365D;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.post-filters input:focus,
+.post-filters select:focus {
+    border-color: #17365D;
+    box-shadow: 0 0 0 3px rgba(23, 54, 93, 0.12);
+}
+
+/* Nút đặt lại và số lượng bài viết */
+.post-filter-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.post-filter-actions button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #17365D;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.post-filter-actions button:hover {
+    background: #244b78;
+}
+
+.post-filter-actions p {
+    margin: 0;
+    color: #52647a;
+    font-size: 14px;
+}
+
+/* Giao diện điện thoại */
+@media (max-width: 768px) {
+    .post-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .post-filter-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .post-filters {
+        grid-template-columns: 1fr;
+    }
+}
+/* Thanh phân trang quản lý bài viết */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.pagination button {
+    padding: 10px 18px;
+    border: 1px solid #17365D;
+    border-radius: 8px;
+    background: #17365D;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #244b78;
+}
+
+.pagination button:disabled {
+    background: #e5e9ef;
+    border-color: #d5dce5;
+    color: #929eac;
+    cursor: not-allowed;
+}
+
+.pagination span {
+    color: #17365D;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .pagination {
+        gap: 8px;
+    }
+
+    .pagination button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+.teacher-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.teacher-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.teacher-table th,
+.teacher-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.teacher-table th {
+    background: #17365D;
+    color: white;
+}
+
+.teacher-table td {
+    color: #444444;
+}
