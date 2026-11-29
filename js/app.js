@@ -86,11 +86,6 @@ loginForm.addEventListener("submit", async function (event) {
     alert("Tài khoản không tồn tại hoặc đã bị khóa. Vui lòng liên hệ quản trị viên.");
     return;
 }
-        await supabaseClient.auth.signOut();
-        alert("Không tìm thấy hồ sơ người dùng. Vui lòng liên hệ quản trị viên.");
-        return;
-    }
-
 
     console.log("Đăng nhập thành công!");
     console.log("Họ tên:", profile.full_name);
