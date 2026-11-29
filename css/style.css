@@ -2581,3 +2581,24 @@ body.admin-page {
         width: 100%;
     }
 }
+/* QUẢN LÝ GIÁO VIÊN */
+
+.teacher-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 25px 0;
+}
+
+#addTeacherButton {
+    background: #17365D;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#addTeacherButton:hover {
+    background: #244d7c;
+}
