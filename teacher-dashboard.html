@@ -20,9 +20,10 @@
         </div>
 
         <div class="admin-user">
-            <span id="teacherName">Giáo viên</span>
-            <button id="logoutButton">Đăng xuất</button>
-        </div>
+    <span id="teacherName">Giáo viên</span>
+    <button id="changePasswordButton">Đổi mật khẩu</button>
+    <button id="logoutButton">Đăng xuất</button>
+</div>
 
     </header>
 
@@ -81,6 +82,44 @@
 
         </section>
 
+    <!-- CỬA SỔ ĐỔI MẬT KHẨU -->
+<div id="changePasswordModal" class="teacher-modal" hidden>
+
+    <div class="teacher-modal-content">
+
+        <h2>Đổi mật khẩu</h2>
+
+        <input
+            type="password"
+            id="currentPassword"
+            placeholder="Mật khẩu hiện tại"
+        >
+
+        <input
+            type="password"
+            id="newPassword"
+            placeholder="Mật khẩu mới"
+        >
+
+        <input
+            type="password"
+            id="confirmNewPassword"
+            placeholder="Xác nhận mật khẩu mới"
+        >
+
+        <div class="teacher-modal-actions">
+            <button type="button" id="saveNewPassword">
+                Lưu mật khẩu
+            </button>
+
+            <button type="button" id="closePasswordModal">
+                Hủy
+            </button>
+        </div>
+
+    </div>
+
+</div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

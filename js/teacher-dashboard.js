@@ -69,3 +69,77 @@ document.getElementById("logoutButton").addEventListener("click", async function
 
 // Khởi chạy Dashboard
 initTeacherDashboard();
+// MỞ CỬA SỔ ĐỔI MẬT KHẨU
+const changePasswordButton = document.getElementById("changePasswordButton");
+const changePasswordModal = document.getElementById("changePasswordModal");
+
+changePasswordButton.addEventListener("click", function () {
+    changePasswordModal.hidden = false;
+});
+
+// ĐÓNG CỬA SỔ
+document.getElementById("closePasswordModal").addEventListener("click", function () {
+    changePasswordModal.hidden = true;
+});
+
+// LƯU MẬT KHẨU MỚI
+document.getElementById("saveNewPassword").addEventListener("click", async function () {
+
+    const currentPassword = document.getElementById("currentPassword").value;
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmNewPassword = document.getElementById("confirmNewPassword").value;
+
+    if (!currentPassword || !newPassword || !confirmNewPassword) {
+        alert("Vui lòng nhập đầy đủ thông tin.");
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        alert("Mật khẩu mới phải có ít nhất 8 ký tự.");
+        return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+        alert("Mật khẩu xác nhận không khớp.");
+        return;
+    }
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        alert("Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.");
+        return;
+    }
+
+    // Xác nhận mật khẩu hiện tại
+    const { data: loginData, error: loginError } =
+        await supabaseClient.auth.signInWithPassword({
+            email: user.email,
+            password: currentPassword
+        });
+
+    if (loginError || loginData.user.id !== user.id) {
+        alert("Mật khẩu hiện tại không chính xác.");
+        return;
+    }
+
+    // Cập nhật mật khẩu mới
+    const { error: updateError } =
+        await supabaseClient.auth.updateUser({
+            password: newPassword
+        });
+
+    if (updateError) {
+        alert("Không thể đổi mật khẩu: " + updateError.message);
+        return;
+    }
+
+    alert("Đổi mật khẩu thành công!");
+
+    document.getElementById("currentPassword").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmNewPassword").value = "";
+
+    changePasswordModal.hidden = true;
+});
