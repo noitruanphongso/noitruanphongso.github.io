@@ -9,6 +9,15 @@ const supabaseClient = window.supabase.createClient(
 
 let currentUser = null;
 let currentPost = null;
+// KHỞI TẠO TRÌNH SOẠN THẢO TINYMCE
+const editorReady = tinymce.init({
+    selector: "#postContent",
+    height: 500,
+    menubar: true,
+    plugins: "lists link image table code",
+    toolbar: "undo redo | blocks | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code",
+    language: "vi"
+});
 
 const postTitle = document.getElementById("postTitle");
 const postCategory = document.getElementById("postCategory");
@@ -69,6 +78,7 @@ if (profile.must_change_password === true) {
         return;
     }
 
+    await editorReady;
     await loadCategories();
     await loadPost(postId);
 }
@@ -120,7 +130,7 @@ async function loadPost(postId) {
 
     postTitle.value = data.title || "";
     postSummary.value = data.summary || "";
-    postContent.value = data.content || "";
+    tinymce.get("postContent").setContent(data.content || "");
     postCategory.value = data.category_id || "";
 }
 
@@ -128,7 +138,12 @@ function disableForm() {
     postTitle.disabled = true;
     postCategory.disabled = true;
     postSummary.disabled = true;
-    postContent.disabled = true;
+
+    const editor = tinymce.get("postContent");
+
+    if (editor) {
+        editor.mode.set("readonly");
+    }
 
     document.getElementById("saveChangesButton").disabled = true;
     document.getElementById("submitChangesButton").disabled = true;
@@ -144,7 +159,7 @@ async function updatePost(newStatus) {
     const title = postTitle.value.trim();
     const categoryId = postCategory.value;
     const summary = postSummary.value.trim();
-    const content = postContent.value.trim();
+    const content = tinymce.get("postContent").getContent().trim();
 
     if (!title || !categoryId || !content) {
         showMessage("Vui lòng nhập đầy đủ tiêu đề, chuyên mục và nội dung.", true);
