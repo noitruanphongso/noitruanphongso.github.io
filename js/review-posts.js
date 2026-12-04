@@ -203,45 +203,103 @@ function viewPost(post) {
     const content = document.createElement("div");
 
     content.style.cssText = `
-        background: white;
-        padding: 25px;
-        border-radius: 10px;
-        width: 100%;
-        max-width: 750px;
-        max-height: 85vh;
-        overflow-y: auto;
-    `;
+    background: #ffffff;
+    padding: 40px 50px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+`;
 
-    const title = document.createElement("h2");
-    title.textContent = post.title;
+    const title = document.createElement("h1");
+title.textContent = post.title;
+
+title.style.cssText = `
+    font-size: 30px;
+    line-height: 1.4;
+    color: #142B49;
+    margin: 0 0 20px;
+    font-weight: 700;
+`;
 
     const summaryTitle = document.createElement("h3");
-    summaryTitle.textContent = "Tóm tắt";
+summaryTitle.textContent = "Tóm tắt";
 
-    const summary = document.createElement("p");
-    summary.textContent = post.summary || "Chưa có tóm tắt.";
+summaryTitle.style.cssText = `
+    color: #B99A62;
+    font-size: 17px;
+    margin-bottom: 8px;
+`;
+
+const summary = document.createElement("p");
+summary.textContent = post.summary || "Chưa có tóm tắt.";
+
+summary.style.cssText = `
+    font-size: 17px;
+    line-height: 1.7;
+    color: #555;
+    padding: 15px 20px;
+    background: #F6F3EC;
+    border-left: 4px solid #B99A62;
+    margin: 0 0 30px;
+`;
 
     const contentTitle = document.createElement("h3");
-    contentTitle.textContent = "Nội dung bài viết";
+contentTitle.textContent = "Nội dung bài viết";
+
+contentTitle.style.cssText = `
+    font-size: 21px;
+    color: #142B49;
+    margin: 25px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+`;
 
     const body = document.createElement("div");
 
-    body.textContent = post.content || "Chưa có nội dung.";
+if (typeof DOMPurify === "undefined") {
+    alert("Không tải được thư viện bảo mật DOMPurify.");
+    return;
+}
+    body.innerHTML = DOMPurify.sanitize(
+    post.content || "Chưa có nội dung.",
+    {
+        USE_PROFILES: { html: true }
+    }
+);
 
-    body.style.cssText = `
-        white-space: pre-wrap;
-        line-height: 1.7;
-        overflow-wrap: anywhere;
-    `;
+body.style.cssText = `
+    line-height: 1.85;
+    font-size: 17px;
+    color: #333;
+    overflow-wrap: anywhere;
+`;
+
+body.querySelectorAll("img").forEach(img => {
+    img.style.maxWidth = "100%";
+    img.style.height = "auto";
+    img.style.display = "block";
+    img.style.margin = "20px auto";
+});
+
+body.querySelectorAll("table").forEach(table => {
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+    table.style.margin = "20px 0";
+});
 
     const actions = document.createElement("div");
-
     actions.style.cssText = `
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 25px;
-    `;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+    justify-content: flex-end;
+`;
 
     const approveButton = document.createElement("button");
     approveButton.textContent = "Duyệt bài";
@@ -289,7 +347,13 @@ function viewPost(post) {
 
     modal.appendChild(content);
 
-    document.body.appendChild(modal);
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        modal.remove();
+    }
+});
+
+document.body.appendChild(modal);
 }
 
 
