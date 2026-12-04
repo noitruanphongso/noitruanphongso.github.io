@@ -336,6 +336,7 @@ row.appendChild(actionCell);
     });
 }
 
+
 // Xem nội dung bài viết
 function viewPost(post) {
     const overlay = document.createElement("div");
@@ -376,9 +377,60 @@ function viewPost(post) {
     const contentHeading = document.createElement("h3");
     contentHeading.textContent = "Nội dung";
 
-    const content = document.createElement("p");
-    content.textContent = post.content || "Chưa có nội dung.";
-    content.style.whiteSpace = "pre-wrap";
+    const content = document.createElement("div");
+
+    if (post.content) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(
+            post.content,
+            "text/html"
+        );
+
+        const allowedTags = [
+            "P", "BR", "STRONG", "B", "EM", "I",
+            "U", "S", "H1", "H2", "H3", "H4",
+            "UL", "OL", "LI", "BLOCKQUOTE",
+            "A", "IMG", "SPAN", "DIV", "CODE",
+            "PRE", "TABLE", "THEAD", "TBODY",
+            "TR", "TH", "TD"
+        ];
+
+        doc.body.querySelectorAll("*").forEach(element => {
+            if (!allowedTags.includes(element.tagName)) {
+                element.replaceWith(...element.childNodes);
+                return;
+            }
+
+            [...element.attributes].forEach(attr => {
+                const name = attr.name.toLowerCase();
+
+                if (
+                    !["src", "alt", "width", "height",
+                      "href", "title", "style"].includes(name)
+                ) {
+                    element.removeAttribute(attr.name);
+                }
+
+                if (
+                    ["src", "href"].includes(name) &&
+                    !/^https:\/\//i.test(attr.value)
+                ) {
+                    element.removeAttribute(attr.name);
+                }
+            });
+        });
+
+        content.append(...doc.body.childNodes);
+    } else {
+        content.textContent = "Chưa có nội dung.";
+    }
+
+    content.querySelectorAll("img").forEach(img => {
+        img.style.maxWidth = "100%";
+        img.style.height = "auto";
+        img.style.display = "block";
+        img.style.margin = "15px auto";
+    });
 
     const closeButton = document.createElement("button");
     closeButton.textContent = "Đóng";

@@ -104,12 +104,21 @@ async function savePost(status) {
     const title = document.getElementById("postTitle").value.trim();
     const categoryId = document.getElementById("postCategory").value;
     const summary = document.getElementById("postSummary").value.trim();
-    const content = document.getElementById("postContent").value.trim();
+    const content = tinymce.get("postContent")
+    ? tinymce.get("postContent").getContent().trim()
+    : "";
 
-    if (!title || !content) {
-        showMessage("Vui lòng nhập tiêu đề và nội dung bài viết.", true);
-        return;
-    }
+    const plainText = content
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .trim();
+
+const hasImage = /<img\b/i.test(content);
+
+if (!title || (!plainText && !hasImage)) {
+    showMessage("Vui lòng nhập tiêu đề và nội dung bài viết.", true);
+    return;
+}
 
     if (!categoryId) {
         showMessage("Vui lòng chọn chuyên mục.", true);
@@ -170,6 +179,9 @@ async function savePost(status) {
 
     document.getElementById("postForm").reset();
 
+if (tinymce.get("postContent")) {
+    tinymce.get("postContent").setContent("");
+}
 }
 
 

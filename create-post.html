@@ -8,6 +8,11 @@
     <title>Soạn bài viết - NTAnphongso</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <script
+    src="https://cdn.tiny.cloud/1/g2w51yfpz15lzv4ug3cinox4cysmxahmsjfcsnzvc6erfkz0/tinymce/8/tinymce.min.js"
+    referrerpolicy="origin"
+    crossorigin="anonymous">
+</script>
 </head>
 
 <body class="admin-page">
@@ -85,6 +90,136 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+<script>
+async function uploadPostImage(file) {
+    if (!currentUser) {
+        throw new Error("Bạn chưa đăng nhập hoặc phiên đăng nhập đã hết hạn.");
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        throw new Error("Chỉ chấp nhận ảnh JPG, PNG hoặc WebP.");
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        throw new Error("Ảnh không được vượt quá 5 MB.");
+    }
+
+    const safeName = file.name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9._-]/g, "-");
+
+    const filePath =
+        currentUser.id + "/" + Date.now() + "-" + safeName;
+
+    const { data, error } = await supabaseClient
+        .storage
+        .from("post-images")
+        .upload(filePath, file, {
+            contentType: file.type,
+            upsert: false
+        });
+
+    if (error) {
+        throw new Error("Không thể tải ảnh lên: " + error.message);
+    }
+
+    const { data: publicData } = supabaseClient
+        .storage
+        .from("post-images")
+        .getPublicUrl(data.path);
+
+    return publicData.publicUrl;
+}
+
+tinymce.init({
+    selector: '#postContent',
+    height: 650,
+    menubar: 'file edit view insert format tools table help',
+
+    plugins: [
+        'lists', 'link', 'image', 'table',
+        'code', 'fullscreen', 'searchreplace',
+        'wordcount', 'preview', 'visualblocks',
+        'charmap', 'emoticons', 'help'
+    ],
+
+    toolbar: [
+        'undo redo | blocks fontfamily fontsize',
+        '| bold italic underline strikethrough',
+        '| forecolor backcolor',
+        '| alignleft aligncenter alignright alignjustify',
+        '| bullist numlist outdent indent',
+        '| blockquote link image table',
+        '| removeformat | searchreplace fullscreen'
+    ].join(' '),
+
+    file_picker_types: 'image',
+
+    file_picker_callback: function(callback, value, meta) {
+        if (meta.filetype !== 'image') return;
+
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/jpeg,image/png,image/webp';
+
+        input.onchange = async function() {
+            const file = input.files[0];
+            if (!file) return;
+
+            try {
+                const imageUrl = await uploadPostImage(file);
+
+                callback(imageUrl, {
+                    alt: file.name,
+                    title: file.name
+                });
+            } catch (error) {
+                alert(error.message);
+            }
+        };
+
+        input.click();
+    },
+
+    images_upload_handler: async function(blobInfo, progress) {
+        const file = new File(
+            [blobInfo.blob()],
+            blobInfo.filename(),
+            { type: blobInfo.blob().type }
+        );
+
+        return await uploadPostImage(file);
+    },
+
+    language: 'en',
+    branding: true,
+    promotion: false,
+    resize: true,
+
+    content_style: `
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    `
+});
+</script>
+
     <script src="js/create-post.js"></script>
 
 </body>
