@@ -549,6 +549,11 @@ document.getElementById("studentExcelFile").addEventListener(
 
                 const fullName = String(row[nameIndex] || "").trim();
                 const dateValue = row[dobIndex];
+                console.log("Kiểm tra dữ liệu Excel:", {
+    fullName,
+    dateValue,
+    dateType: typeof dateValue
+});
                 const genderValue = row[genderIndex];
                 const classCode = String(row[classIndex] || "")
                     .trim()
