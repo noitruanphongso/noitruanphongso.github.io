@@ -306,6 +306,28 @@ filteredPosts.sort((a, b) => {
         // Cột thao tác
 const actionCell = document.createElement("td");
 
+// Nút chọn bài viết nổi bật
+if (post.status === "approved") {
+    const featuredButton = document.createElement("button");
+
+    featuredButton.type = "button";
+    featuredButton.textContent = post.is_featured
+        ? "Bỏ nổi bật"
+        : "Đưa lên nổi bật";
+
+    featuredButton.style.marginRight = "6px";
+    featuredButton.style.background = post.is_featured
+        ? "#8B4545"
+        : "#B99A62";
+    featuredButton.style.color = "#FFFFFF";
+
+    featuredButton.addEventListener("click", () => {
+        toggleFeaturedPost(post, featuredButton);
+    });
+
+    actionCell.appendChild(featuredButton);
+}
+
 // Nút xem
 const viewButton = document.createElement("button");
 viewButton.textContent = "Xem";
@@ -458,6 +480,81 @@ function viewPost(post) {
     document.body.appendChild(overlay);
 }
 
+// Chọn hoặc bỏ chọn bài viết nổi bật
+async function toggleFeaturedPost(post, button) {
+    if (post.status !== "approved") {
+        alert("Chỉ bài viết đã được duyệt mới có thể đưa lên Tin nổi bật.");
+        return;
+    }
+
+    button.disabled = true;
+
+    const previousFeatured = allPosts.find(
+        item => item.is_featured === true &&
+                item.status === "approved"
+    );
+
+    // Nếu bài hiện tại đang nổi bật: bỏ nổi bật
+    if (post.is_featured) {
+        const { error } = await supabaseClient
+            .from("posts")
+            .update({ is_featured: false })
+            .eq("id", post.id)
+            .eq("status", "approved");
+
+        if (error) {
+            console.error(error);
+            alert("Không thể bỏ Tin nổi bật: " + error.message);
+            button.disabled = false;
+            return;
+        }
+
+        alert("Đã bỏ bài viết khỏi Tin nổi bật.");
+        await loadAllPosts();
+        return;
+    }
+
+    // Bỏ trạng thái nổi bật của bài cũ trước
+    if (previousFeatured) {
+        const { error: removeError } = await supabaseClient
+            .from("posts")
+            .update({ is_featured: false })
+            .eq("id", previousFeatured.id);
+
+        if (removeError) {
+            console.error(removeError);
+            alert("Không thể thay đổi bài viết nổi bật: " + removeError.message);
+            button.disabled = false;
+            return;
+        }
+    }
+
+    // Đưa bài viết mới lên nổi bật
+    const { error: featureError } = await supabaseClient
+        .from("posts")
+        .update({ is_featured: true })
+        .eq("id", post.id)
+        .eq("status", "approved");
+
+    if (featureError) {
+        console.error(featureError);
+
+        // Khôi phục bài nổi bật cũ nếu thao tác mới thất bại
+        if (previousFeatured) {
+            await supabaseClient
+                .from("posts")
+                .update({ is_featured: true })
+                .eq("id", previousFeatured.id);
+        }
+
+        alert("Không thể đưa bài viết lên Tin nổi bật: " + featureError.message);
+        button.disabled = false;
+        return;
+    }
+
+    alert("Đã cập nhật Tin nổi bật thành công!");
+    await loadAllPosts();
+}
 // Xóa bài viết
 async function deletePost(post) {
     const confirmed = confirm(
