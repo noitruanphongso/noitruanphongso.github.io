@@ -290,5 +290,75 @@ document.getElementById("cancelStudentModal").addEventListener(
         document.getElementById("studentModal").hidden = true;
     }
 );
+// Lưu học sinh mới
+document.getElementById("studentForm").addEventListener(
+    "submit",
+    async (event) => {
+        event.preventDefault();
+
+        const fullName = document.getElementById("studentFullName").value.trim();
+        const dateOfBirth = document.getElementById("studentDob").value || null;
+        const gender = document.getElementById("studentGender").value;
+        const classId = document.getElementById("studentClass").value;
+
+        const message = document.getElementById("studentFormMessage");
+        const saveButton = document.getElementById("saveStudentButton");
+
+        message.textContent = "";
+
+        const selectedClass = allClasses.find(
+            item => item.id === classId
+        );
+
+        if (!selectedClass) {
+            message.textContent = "Vui lòng chọn lớp hợp lệ.";
+            return;
+        }
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Đang lưu...";
+
+        try {
+            const { data, error } = await supabaseClient.rpc(
+                "create_student_and_enroll",
+                {
+                    p_full_name: fullName,
+                    p_class_id: classId,
+                    p_academic_year: selectedClass.academic_year,
+                    p_date_of_birth: dateOfBirth,
+                    p_gender: gender
+                }
+            );
+
+            if (error) {
+                console.error("Lỗi lưu học sinh:", error);
+                message.textContent = "Không thể lưu học sinh: " + error.message;
+                return;
+            }
+
+            const newStudent = Array.isArray(data) ? data[0] : data;
+
+            message.textContent =
+                "Đã thêm học sinh thành công! SBD: " +
+                newStudent.exam_number;
+
+            document.getElementById("studentForm").reset();
+
+            await loadStudents();
+
+            setTimeout(() => {
+                document.getElementById("studentModal").hidden = true;
+                message.textContent = "";
+            }, 1200);
+
+        } catch (error) {
+            console.error("Lỗi hệ thống:", error);
+            message.textContent = "Đã xảy ra lỗi khi lưu học sinh.";
+        } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = "Lưu học sinh";
+        }
+    }
+);
 // Khởi chạy
 initManageStudents();
