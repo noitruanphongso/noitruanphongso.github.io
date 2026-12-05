@@ -248,7 +248,7 @@ document.getElementById("addStudentButton").addEventListener(
     () => {
         document.getElementById("studentForm").reset();
         document.getElementById("studentFormMessage").textContent = "";
-        document.getElementById("studentModal").style.display = "flex";
+        document.getElementById("studentModal").hidden = false;
     }
 );
 
@@ -259,7 +259,7 @@ document.getElementById("importStudentsButton").addEventListener(
     () => {
         document.getElementById("importStudentForm").reset();
         document.getElementById("importStudentMessage").textContent = "";
-        document.getElementById("importStudentModal").style.display = "flex";
+        document.getElementById("importStudentModal").hidden = false;
     }
 );
 
@@ -267,27 +267,27 @@ document.getElementById("importStudentsButton").addEventListener(
 document.getElementById("closeImportStudentModal").addEventListener(
     "click",
     () => {
-        document.getElementById("importStudentModal").style.display = "none";
+        document.getElementById("importStudentModal").hidden = true;
     }
 );
 
 document.getElementById("cancelImportStudentModal").addEventListener(
     "click",
     () => {
-        document.getElementById("importStudentModal").style.display = "none";
+        document.getElementById("importStudentModal").hidden = true;
     }
 );
 document.getElementById("closeStudentModal").addEventListener(
     "click",
     () => {
-        document.getElementById("studentModal").style.display = "none";
+        document.getElementById("studentModal").hidden = true;
     }
 );
 
 document.getElementById("cancelStudentModal").addEventListener(
     "click",
     () => {
-        document.getElementById("studentModal").style.display = "none";
+        document.getElementById("studentModal").hidden = true;
     }
 );
 // Khởi chạy
