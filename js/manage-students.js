@@ -11,6 +11,127 @@ const supabaseClient = window.supabase.createClient(
 let allStudents = [];
 let allClasses = [];
 let currentAcademicYear = null;
+let excelImportRows = [];
+// Chuyển ngày sinh từ Excel sang định dạng YYYY-MM-DD
+function normalizeExcelDate(value) {
+    if (!value) return null;
+
+    if (value instanceof Date && !isNaN(value)) {
+        const year = value.getFullYear();
+        const month = String(value.getMonth() + 1).padStart(2, "0");
+        const day = String(value.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    const text = String(value).trim();
+
+    // Định dạng ngày/tháng/năm
+    const match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+    if (match) {
+        const day = Number(match[1]);
+        const month = Number(match[2]);
+        const year = Number(match[3]);
+
+        const date = new Date(year, month - 1, day);
+
+        if (
+            date.getFullYear() !== year ||
+            date.getMonth() !== month - 1 ||
+            date.getDate() !== day
+        ) {
+            return null;
+        }
+
+        return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    // Định dạng YYYY-MM-DD
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+        const [year, month, day] = text.split("-").map(Number);
+        const date = new Date(year, month - 1, day);
+
+        if (
+            date.getFullYear() === year &&
+            date.getMonth() === month - 1 &&
+            date.getDate() === day
+        ) {
+            return text;
+        }
+    }
+
+    return null;
+}
+// Chuẩn hóa giới tính từ Excel
+function normalizeExcelGender(value) {
+    const gender = String(value || "").trim().toLowerCase();
+
+    if (gender === "nam") return "male";
+    if (gender === "nữ" || gender === "nu") return "female";
+    if (gender === "khác" || gender === "khac") return "other";
+
+    return null;
+}
+// Chuẩn hóa tên cột Excel
+function normalizeExcelHeader(value) {
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/\s+/g, " ");
+}
+// Hiển thị danh sách học sinh xem trước từ Excel
+function renderExcelPreview() {
+    const preview = document.getElementById("excelPreview");
+    const previewList = document.getElementById("excelPreviewList");
+    const previewSummary = document.getElementById("excelPreviewSummary");
+
+    previewList.replaceChildren();
+
+    const validRows = excelImportRows.filter(row => row.errors.length === 0);
+    const invalidRows = excelImportRows.filter(row => row.errors.length > 0);
+
+    previewSummary.textContent =
+        `Tổng số: ${excelImportRows.length} học sinh | ` +
+        `Hợp lệ: ${validRows.length} | ` +
+        `Có lỗi: ${invalidRows.length}`;
+
+    excelImportRows.forEach(item => {
+        const row = document.createElement("tr");
+
+        const values = [
+            item.rowNumber,
+            item.fullName || "—",
+            item.dateOfBirth || "—",
+            item.genderLabel || "—",
+            item.className || item.classCode || "—",
+            item.errors.length === 0
+                ? "Hợp lệ"
+                : item.errors.join("; ")
+        ];
+
+        values.forEach((value, index) => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+
+            if (index === 5 && item.errors.length > 0) {
+                cell.style.color = "#c0392b";
+            }
+
+            row.appendChild(cell);
+        });
+
+        previewList.appendChild(row);
+    });
+
+    preview.style.display = "block";
+
+    document.getElementById("confirmImportStudentsButton").disabled =
+        excelImportRows.length === 0 || invalidRows.length > 0;
+}
 // Tải danh sách lớp từ Supabase
 async function loadClasses() {
     const { data: classes, error } = await supabaseClient
@@ -357,6 +478,148 @@ document.getElementById("studentForm").addEventListener(
         } finally {
             saveButton.disabled = false;
             saveButton.textContent = "Lưu học sinh";
+        }
+    }
+);
+// Đọc và kiểm tra dữ liệu từ file Excel
+document.getElementById("studentExcelFile").addEventListener(
+    "change",
+    async (event) => {
+        const file = event.target.files[0];
+        const message = document.getElementById("importStudentMessage");
+        const confirmButton = document.getElementById("confirmImportStudentsButton");
+
+        excelImportRows = [];
+        message.textContent = "";
+        confirmButton.disabled = true;
+
+        document.getElementById("excelPreview").style.display = "none";
+
+        if (!file) return;
+
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+
+            const workbook = XLSX.read(arrayBuffer, {
+                type: "array",
+                cellDates: true
+            });
+
+            const sheet = workbook.Sheets["Danh sách học sinh"];
+
+            if (!sheet) {
+                message.textContent =
+                    'Không tìm thấy trang tính "Danh sách học sinh".';
+                return;
+            }
+
+            const rows = XLSX.utils.sheet_to_json(sheet, {
+                header: 1,
+                defval: "",
+                raw: false
+            });
+
+            if (rows.length < 2) {
+                message.textContent = "File Excel chưa có dữ liệu học sinh.";
+                return;
+            }
+
+            const headers = rows[0].map(normalizeExcelHeader);
+
+            const nameIndex = headers.indexOf("ho va ten");
+            const dobIndex = headers.indexOf("ngay sinh");
+            const genderIndex = headers.indexOf("gioi tinh");
+            const classIndex = headers.indexOf("lop");
+
+            if (
+                nameIndex === -1 ||
+                dobIndex === -1 ||
+                genderIndex === -1 ||
+                classIndex === -1
+            ) {
+                message.textContent =
+                    "Thiếu cột bắt buộc. Vui lòng sử dụng đúng mẫu Excel.";
+                return;
+            }
+
+            rows.slice(1).forEach((row, index) => {
+                if (row.every(value => String(value).trim() === "")) {
+                    return;
+                }
+
+                const fullName = String(row[nameIndex] || "").trim();
+                const dateValue = row[dobIndex];
+                const genderValue = row[genderIndex];
+                const classCode = String(row[classIndex] || "")
+                    .trim()
+                    .toUpperCase();
+
+                const dateOfBirth = normalizeExcelDate(dateValue);
+                const gender = normalizeExcelGender(genderValue);
+
+                const genderLabel = gender === "male" ? "Nam" :
+                    gender === "female" ? "Nữ" :
+                    gender === "other" ? "Khác" : "";
+
+                const selectedClass = allClasses.find(item =>
+                    item.academic_year === currentAcademicYear &&
+                    (
+                        item.class_code.toUpperCase() === classCode ||
+                        item.class_name.trim().toLowerCase() === classCode.toLowerCase()
+                    )
+                );
+
+                const errors = [];
+
+                if (!fullName) {
+                    errors.push("Thiếu họ và tên");
+                }
+
+                if (fullName.length > 150) {
+                    errors.push("Họ tên quá dài");
+                }
+
+                if (dateValue && !dateOfBirth) {
+                    errors.push("Ngày sinh không hợp lệ");
+                }
+
+                if (!gender) {
+                    errors.push("Giới tính không hợp lệ");
+                }
+
+                if (!classCode) {
+                    errors.push("Thiếu lớp");
+                } else if (!selectedClass) {
+                    errors.push("Không tìm thấy lớp trong năm học hiện tại");
+                }
+
+                excelImportRows.push({
+                    rowNumber: index + 2,
+                    fullName,
+                    dateOfBirth,
+                    gender,
+                    genderLabel,
+                    classCode,
+                    classId: selectedClass?.id || null,
+                    className: selectedClass?.class_name || "",
+                    errors
+                });
+            });
+
+            if (excelImportRows.length === 0) {
+                message.textContent = "Không tìm thấy học sinh trong file Excel.";
+                return;
+            }
+
+            renderExcelPreview();
+
+            message.textContent =
+                "Đã đọc file Excel. Vui lòng kiểm tra danh sách bên dưới.";
+
+        } catch (error) {
+            console.error("Lỗi đọc file Excel:", error);
+            message.textContent =
+                "Không thể đọc file Excel. Vui lòng kiểm tra lại tệp.";
         }
     }
 );
