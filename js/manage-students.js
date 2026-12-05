@@ -1,4 +1,4 @@
-alert("manage-students.js đã được tải!");
+
 const SUPABASE_URL = "https://gcgrdmgzspexwxclzarn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_8NUqkqoW1dqw7r7FJZqZCA_cY9vVS_8";
 
