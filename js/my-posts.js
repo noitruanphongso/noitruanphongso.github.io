@@ -155,26 +155,39 @@ async function loadMyPosts(userId) {
 
 
         // Cột thao tác
-        const actionCell = document.createElement("td");
+const actionCell = document.createElement("td");
 
-        if (post.status === "draft" || post.status === "revision") {
+if (post.status === "draft" || post.status === "revision") {
 
-            const editButton = document.createElement("a");
+    const editButton = document.createElement("a");
 
-            editButton.textContent = "Chỉnh sửa";
+    editButton.textContent = "Chỉnh sửa";
 
-            editButton.href =
-                "edit-post.html?id=" + encodeURIComponent(post.id);
+    editButton.href =
+        "edit-post.html?id=" + encodeURIComponent(post.id);
 
-            editButton.className = "edit-post-button";
+    editButton.className = "edit-post-button";
 
-            actionCell.appendChild(editButton);
+    actionCell.appendChild(editButton);
 
-        } else {
+} else if (post.status === "approved") {
 
-            actionCell.textContent = "—";
+    const viewButton = document.createElement("a");
 
-        }
+    viewButton.textContent = "Xem";
+
+    viewButton.href =
+        "post.html?id=" + encodeURIComponent(post.id);
+
+    viewButton.className = "edit-post-button";
+
+    actionCell.appendChild(viewButton);
+
+} else {
+
+    actionCell.textContent = "—";
+
+}
 
 
         row.appendChild(numberCell);
