@@ -10,6 +10,63 @@ const supabaseClient = window.supabase.createClient(
 // Danh sách dữ liệu học sinh và lớp
 let allStudents = [];
 let allClasses = [];
+// Tải danh sách lớp từ Supabase
+async function loadClasses() {
+    const { data: classes, error } = await supabaseClient
+        .from("school_classes")
+        .select("id, class_code, class_name, academic_year")
+        .eq("is_active", true)
+        .order("academic_year", { ascending: false })
+        .order("class_code", { ascending: true });
+
+    if (error) {
+        console.error("Lỗi tải danh sách lớp:", error);
+        alert("Không thể tải danh sách lớp.");
+        return;
+    }
+
+    allClasses = classes || [];
+
+    // Đổ dữ liệu vào ô chọn lớp khi thêm học sinh
+    const studentClass = document.getElementById("studentClass");
+
+    studentClass.replaceChildren();
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Chọn lớp";
+    studentClass.appendChild(defaultOption);
+
+    allClasses.forEach(classItem => {
+        const option = document.createElement("option");
+
+        option.value = classItem.id;
+        option.textContent =
+            `${classItem.class_name} (${classItem.academic_year})`;
+
+        studentClass.appendChild(option);
+    });
+
+    // Đổ dữ liệu vào bộ lọc lớp
+    const classFilter = document.getElementById("classFilter");
+
+    classFilter.replaceChildren();
+
+    const allOption = document.createElement("option");
+    allOption.value = "";
+    allOption.textContent = "Tất cả các lớp";
+    classFilter.appendChild(allOption);
+
+    allClasses.forEach(classItem => {
+        const option = document.createElement("option");
+
+        option.value = classItem.id;
+        option.textContent =
+            `${classItem.class_name} (${classItem.academic_year})`;
+
+        classFilter.appendChild(option);
+    });
+}
 
 // Kiểm tra quyền quản trị viên
 async function initManageStudents() {
@@ -54,6 +111,7 @@ if (
 
     document.getElementById("adminName").textContent =
         profile.full_name || "Quản trị viên";
+        await loadClasses();
 }
 
 // Đăng xuất
