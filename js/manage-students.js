@@ -242,5 +242,53 @@ document.getElementById("logoutButton").addEventListener(
     }
 );
 
+// Mở biểu mẫu thêm học sinh
+document.getElementById("addStudentButton").addEventListener(
+    "click",
+    () => {
+        document.getElementById("studentForm").reset();
+        document.getElementById("studentFormMessage").textContent = "";
+        document.getElementById("studentModal").style.display = "flex";
+    }
+);
+
+// Đóng biểu mẫu thêm học sinh
+// Mở biểu mẫu nhập học sinh từ Excel
+document.getElementById("importStudentsButton").addEventListener(
+    "click",
+    () => {
+        document.getElementById("importStudentForm").reset();
+        document.getElementById("importStudentMessage").textContent = "";
+        document.getElementById("importStudentModal").style.display = "flex";
+    }
+);
+
+// Đóng biểu mẫu nhập Excel
+document.getElementById("closeImportStudentModal").addEventListener(
+    "click",
+    () => {
+        document.getElementById("importStudentModal").style.display = "none";
+    }
+);
+
+document.getElementById("cancelImportStudentModal").addEventListener(
+    "click",
+    () => {
+        document.getElementById("importStudentModal").style.display = "none";
+    }
+);
+document.getElementById("closeStudentModal").addEventListener(
+    "click",
+    () => {
+        document.getElementById("studentModal").style.display = "none";
+    }
+);
+
+document.getElementById("cancelStudentModal").addEventListener(
+    "click",
+    () => {
+        document.getElementById("studentModal").style.display = "none";
+    }
+);
 // Khởi chạy
 initManageStudents();
