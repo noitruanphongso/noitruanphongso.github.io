@@ -14,6 +14,13 @@ async function loadPost() {
 
     const params = new URLSearchParams(window.location.search);
     const postId = params.get("id");
+    // Điều chỉnh đường dẫn quay lại theo nơi truy cập
+const backLink = document.querySelector(".post-back-link");
+
+if (backLink && params.get("from") === "teacher") {
+    backLink.href = "my-posts.html";
+    backLink.textContent = "← Quay lại bài viết của tôi";
+}
 
     if (!postId) {
         postDetail.innerHTML = "<p>Không tìm thấy mã bài viết.</p>";

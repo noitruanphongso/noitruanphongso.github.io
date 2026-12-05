@@ -177,7 +177,7 @@ if (post.status === "draft" || post.status === "revision") {
     viewButton.textContent = "Xem";
 
     viewButton.href =
-        "post.html?id=" + encodeURIComponent(post.id);
+    "post.html?id=" + encodeURIComponent(post.id) + "&from=teacher";
 
     viewButton.className = "edit-post-button";
 
