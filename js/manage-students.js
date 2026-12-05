@@ -13,6 +13,7 @@ let allClasses = [];
 let currentAcademicYear = null;
 let excelImportRows = [];
 // Chuyển ngày sinh từ Excel sang định dạng YYYY-MM-DD
+
 function normalizeExcelDate(value) {
     if (!value) return null;
 
@@ -26,13 +27,20 @@ function normalizeExcelDate(value) {
 
     const text = String(value).trim();
 
-    // Định dạng ngày/tháng/năm
-    const match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    // Định dạng ngày/tháng/năm: 12/5/2008 hoặc 12/5/08
+    const match = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
 
     if (match) {
         const day = Number(match[1]);
         const month = Number(match[2]);
-        const year = Number(match[3]);
+        let year = Number(match[3]);
+
+        // Quy ước năm 2 chữ số:
+        // 00–29 tương ứng 2000–2029
+        // 30–99 tương ứng 1930–1999
+        if (match[3].length === 2) {
+            year += year <= 29 ? 2000 : 1900;
+        }
 
         const date = new Date(year, month - 1, day);
 
@@ -63,6 +71,7 @@ function normalizeExcelDate(value) {
 
     return null;
 }
+
 // Chuẩn hóa giới tính từ Excel
 function normalizeExcelGender(value) {
     const gender = String(value || "").trim().toLowerCase();
