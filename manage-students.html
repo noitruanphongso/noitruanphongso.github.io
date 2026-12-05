@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý học sinh - NTAnphongso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>QUẢN LÝ HỌC SINH</p>
+        </div>
+
+        <div class="admin-user">
+            <span>Quản trị viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Danh sách học sinh</h2>
+
+        <p>Quản lý hồ sơ, lớp học và thông tin học sinh trong hệ thống.</p>
+
+        <!-- THANH CÔNG CỤ -->
+        <div class="teacher-toolbar">
+
+            <button id="addStudentButton" type="button">
+                + Thêm học sinh
+            </button>
+
+            <button id="importStudentsButton" type="button">
+                ↑ Nhập danh sách Excel
+            </button>
+
+        </div>
+
+        <!-- BỘ LỌC -->
+        <div class="post-filters">
+
+            <input
+                type="search"
+                id="studentSearch"
+                placeholder="Tìm theo họ tên hoặc số báo danh...">
+
+            <select id="classFilter">
+                <option value="">Tất cả các lớp</option>
+            </select>
+
+            <select id="studentStatusFilter">
+                <option value="">Tất cả trạng thái</option>
+                <option value="active">Đang học</option>
+                <option value="inactive">Ngừng học</option>
+            </select>
+
+        </div>
+
+        <!-- BẢNG HỌC SINH -->
+        <div class="teacher-table-wrapper">
+
+            <table class="teacher-table">
+
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Số báo danh</th>
+                        <th>Họ và tên</th>
+                        <th>Ngày sinh</th>
+                        <th>Giới tính</th>
+                        <th>Lớp</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentList">
+                    <tr>
+                        <td colspan="8">
+                            Danh sách học sinh sẽ được tải tại đây.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <!-- MODAL THÊM HỌC SINH -->
+    <div id="studentModal" class="teacher-modal" hidden>
+
+        <div class="teacher-modal-content">
+
+            <button
+                type="button"
+                id="closeStudentModal"
+                class="teacher-modal-close"
+                aria-label="Đóng">
+                &times;
+            </button>
+
+            <h2>Thêm học sinh</h2>
+
+            <p>Nhập thông tin hồ sơ học sinh.</p>
+
+            <form id="studentForm">
+
+                <div class="teacher-form-group">
+                    <label for="studentFullName">Họ và tên</label>
+                    <input
+                        type="text"
+                        id="studentFullName"
+                        maxlength="150"
+                        required
+                        placeholder="Nhập họ và tên học sinh">
+                </div>
+
+                <div class="teacher-form-group">
+                    <label for="studentDob">Ngày sinh</label>
+                    <input
+                     type="date"
+                     id="studentDob">
+                </div>
+
+                <div class="teacher-form-group">
+                    <label for="studentGender">Giới tính</label>
+                    <select id="studentGender" required>
+                        <option value="">Chọn giới tính</option>
+                        <option value="male">Nam</option>
+                        <option value="female">Nữ</option>
+                        <option value="other">Khác</option>
+                    </select>
+                </div>
+
+                <div class="teacher-form-group">
+                    <label for="studentClass">Lớp</label>
+                    <select id="studentClass" required>
+                        <option value="">Chọn lớp</option>
+                    </select>
+                </div>
+
+                <p id="studentFormMessage" role="status"></p>
+
+                <div class="teacher-form-actions">
+
+                    <button type="button" id="cancelStudentModal">
+                        Hủy
+                    </button>
+
+                    <button type="submit" id="saveStudentButton">
+                        Lưu học sinh
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL NHẬP EXCEL -->
+    <div id="importStudentModal" class="teacher-modal" hidden>
+
+        <div class="teacher-modal-content">
+
+            <button
+                type="button"
+                id="closeImportStudentModal"
+                class="teacher-modal-close"
+                aria-label="Đóng">
+                &times;
+            </button>
+
+            <h2>Nhập danh sách học sinh</h2>
+
+            <p>
+                Chọn tệp Excel chứa danh sách học sinh để nhập vào hệ thống.
+            </p>
+
+            <form id="importStudentForm">
+
+                <div class="teacher-form-group">
+                    <label for="studentExcelFile">Tệp Excel</label>
+
+                    <input
+                        type="file"
+                        id="studentExcelFile"
+                        accept=".xlsx,.xls"
+                        required>
+                </div>
+
+                <p>
+                    Tệp Excel dự kiến gồm các cột:
+                    Số báo danh, Họ và tên, Ngày sinh, Giới tính, Lớp,
+                    Trạng thái.
+                </p>
+
+                <p id="importStudentMessage" role="status"></p>
+
+                <div class="teacher-form-actions">
+
+                    <button type="button" id="cancelImportStudentModal">
+                        Hủy
+                    </button>
+
+                    <button type="submit" id="confirmImportStudentsButton">
+                        Kiểm tra và nhập
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/manage-students.js"></script>
+
+</body>
+</html>
