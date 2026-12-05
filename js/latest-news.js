@@ -14,7 +14,7 @@ async function loadLatestNews() {
         .select("id, title, summary, created_at, cover_image")
         .eq("status", "approved")
         .order("created_at", { ascending: false })
-        .limit(3);
+        .limit(4);
 
     if (error) {
         console.error("Lỗi tải tin tức:", error);
