@@ -2858,3 +2858,432 @@ body.admin-page {
         font-size: 16px;
     }
 }
+
+/* =====================================
+   ẢNH BÌA TIN TỨC TRANG CHỦ
+   ===================================== */
+
+.news-card-image {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.news-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #999999;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.news-image-placeholder[hidden] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .news-card-image {
+        height: 200px;
+    }
+}
+/* =====================================
+   ẢNH BÌA TIN TỨC TRANG CHỦ
+   ===================================== */
+
+.news-card-image {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.news-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #999999;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.news-image-placeholder[hidden] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .news-card-image {
+        height: 200px;
+    }
+}
+
+/* ẢNH BÌA TRANG CHI TIẾT BÀI VIẾT */
+
+.post-detail-cover {
+    width: 100%;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.post-detail-cover img {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 768px) {
+    .post-detail-cover {
+        margin-bottom: 22px;
+    }
+
+    .post-detail-cover img {
+        max-height: 280px;
+    }
+}
+
+/* =====================================
+   TRANG TIN TỨC - CHUYÊN MỤC
+   ===================================== */
+
+.news-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.news-category-card {
+    background: var(--white);
+    padding: 28px 20px;
+    border-bottom: 3px solid var(--gold);
+    border-radius: 3px;
+    box-shadow: 0 5px 20px rgba(20, 43, 73, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(20, 43, 73, 0.12);
+}
+
+.news-category-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.news-category-card p {
+    color: var(--light-text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   TRANG TIN TỨC - DANH SÁCH BÀI VIẾT
+   ===================================== */
+
+.news-list-section {
+    display: block;
+    width: 100%;
+    padding: 65px 8%;
+    box-sizing: border-box;
+    background: var(--cream);
+}
+
+.news-list-heading {
+    max-width: 850px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.news-list-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 34px;
+    margin: 10px 0 15px;
+}
+
+.news-list-heading p {
+    color: var(--light-text);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.news-list-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.news-list-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--white);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 20px rgba(20, 43, 73, 0.06);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-list-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 13px 28px rgba(20, 43, 73, 0.13);
+}
+
+.news-list-image {
+    width: 100%;
+    height: 210px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.news-list-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-list-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #999999;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.news-list-placeholder[hidden] {
+    display: none;
+}
+
+.news-list-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.news-list-label {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.news-list-card-content h3 {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.news-list-card-content p {
+    color: var(--light-text);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+
+.news-list-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.news-list-date {
+    color: var(--light-text);
+    font-size: 12px;
+}
+
+.news-list-read-more {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.news-list-card:hover .news-list-read-more {
+    color: var(--navy);
+}
+
+.news-list-message {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+    text-align: center;
+    color: var(--light-text);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+
+/* =====================================
+   RESPONSIVE - TRANG TIN TỨC
+   ===================================== */
+
+@media (max-width: 900px) {
+    .news-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .news-list-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .news-category-grid,
+    .news-list-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-list-section {
+        padding: 45px 5%;
+    }
+
+    .news-list-heading h2 {
+        font-size: 27px;
+    }
+
+    .news-list-image {
+        height: 200px;
+    }
+
+    .news-list-card-content {
+        padding: 18px;
+    }
+}
+
+/* =====================================
+   ẢNH BÌA TIN TỨC TRANG CHỦ
+   ===================================== */
+
+.news-card-image {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.news-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.news-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    color: #999999;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+
+.news-image-placeholder[hidden] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .news-card-image {
+        height: 200px;
+    }
+}
+
+/* =====================================
+   ẢNH BÌA TRANG CHI TIẾT BÀI VIẾT
+   ===================================== */
+
+.post-detail-cover {
+    width: 100%;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #FFFFFF;
+}
+
+.post-detail-cover img {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 768px) {
+    .post-detail-cover {
+        margin-bottom: 22px;
+    }
+
+    .post-detail-cover img {
+        max-height: 280px;
+    }
+}

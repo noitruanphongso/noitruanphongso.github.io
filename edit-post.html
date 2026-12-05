@@ -57,6 +57,26 @@
                     placeholder="Nhập nội dung tóm tắt"
                 ></textarea>
             </div>
+            <div class="teacher-form-group">
+    <label for="postCoverImage">Ảnh bìa bài viết (không bắt buộc)</label>
+
+    <input
+        type="file"
+        id="postCoverImage"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <div style="margin-top: 12px;">
+        <img
+            id="coverImagePreviewImg"
+            src=""
+            alt="Ảnh bìa bài viết"
+            style="display:none; max-width:300px; max-height:180px; object-fit:cover; border-radius:8px;"
+        >
+    </div>
+
+    <small>Chấp nhận JPG, PNG, WebP; dung lượng tối đa 5 MB.</small>
+</div>
 
             <div class="teacher-form-group">
                 <label for="postContent">Nội dung bài viết</label>

@@ -22,7 +22,7 @@ async function loadPost() {
 
     const { data: post, error } = await supabaseClient
         .from("posts")
-        .select("id, title, summary, content, created_at")
+        .select("id, title, summary, content, created_at, cover_image")
         .eq("id", postId)
         .eq("status", "approved")
         .single();
@@ -35,14 +35,27 @@ async function loadPost() {
         return;
     }
 
+    const date = post.created_at
+        ? new Date(post.created_at).toLocaleDateString("vi-VN")
+        : "";
+
+    const coverHTML = post.cover_image
+        ? `
+            <div class="post-detail-cover">
+                <img
+                    src="${escapeHTML(post.cover_image)}"
+                    alt="${escapeHTML(post.title || "Ảnh bìa bài viết")}"
+                >
+            </div>
+        `
+        : "";
+
     postDetail.innerHTML = `
+        ${coverHTML}
+
         <h1>${escapeHTML(post.title || "Không có tiêu đề")}</h1>
 
-        <p class="post-detail-date">
-            ${post.created_at
-                ? new Date(post.created_at).toLocaleDateString("vi-VN")
-                : ""}
-        </p>
+        <p class="post-detail-date">${date}</p>
 
         ${post.summary ? `
             <div class="post-detail-summary">
@@ -54,6 +67,15 @@ async function loadPost() {
             ${post.content || ""}
         </div>
     `;
+
+    // Nếu ảnh bìa không tải được, ẩn khung ảnh
+    const coverImage = postDetail.querySelector(".post-detail-cover img");
+
+    if (coverImage) {
+        coverImage.addEventListener("error", function () {
+            this.parentElement.remove();
+        });
+    }
 }
 
 function escapeHTML(value) {

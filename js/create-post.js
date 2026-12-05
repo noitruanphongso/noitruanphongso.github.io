@@ -8,6 +8,42 @@ const supabaseClient = window.supabase.createClient(
 );
 
 let currentUser = null;
+const postCoverImage = document.getElementById("postCoverImage");
+const coverImagePreviewImg = document.getElementById("coverImagePreviewImg");
+
+// Xem trước ảnh bìa
+postCoverImage.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (!file) {
+        coverImagePreviewImg.src = "";
+        coverImagePreviewImg.style.display = "none";
+        return;
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Chỉ chấp nhận ảnh JPG, PNG hoặc WebP.");
+        this.value = "";
+        coverImagePreviewImg.style.display = "none";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Ảnh bìa không được vượt quá 5 MB.");
+        this.value = "";
+        coverImagePreviewImg.style.display = "none";
+        return;
+    }
+
+    coverImagePreviewImg.src = URL.createObjectURL(file);
+    coverImagePreviewImg.style.display = "block";
+});
 
 
 // Khởi tạo trang soạn bài
@@ -44,10 +80,12 @@ async function initCreatePost() {
         window.location.href = "teacher-dashboard.html";
         return;
     }
-    currentUser = user;
+        currentUser = user;
 
     document.getElementById("teacherName").textContent =
         profile.full_name || "Giáo viên";
+
+    await editorReady;
 
     await loadCategories();
 }
@@ -125,11 +163,29 @@ if (!title || (!plainText && !hasImage)) {
         return;
     }
 
-    // Luôn tạo bài viết ở trạng thái bản nháp
-    const postData = {
+    // Tải ảnh bìa lên Supabase nếu giáo viên đã chọn
+let coverImageUrl = null;
+
+const coverFile = postCoverImage.files[0];
+
+if (coverFile) {
+    try {
+        showMessage("Đang tải ảnh bìa lên...");
+
+        coverImageUrl = await uploadPostImage(coverFile);
+
+    } catch (error) {
+        showMessage(error.message, true);
+        return;
+    }
+}
+
+// Luôn tạo bài viết ở trạng thái bản nháp
+const postData = {
         title: title,
         summary: summary,
         content: content,
+        cover_image: coverImageUrl,
         category_id: categoryId,
         author_id: currentUser.id,
         status: "draft",
@@ -182,6 +238,8 @@ if (!title || (!plainText && !hasImage)) {
 if (tinymce.get("postContent")) {
     tinymce.get("postContent").setContent("");
 }
+coverImagePreviewImg.src = "";
+coverImagePreviewImg.style.display = "none";
 }
 
 

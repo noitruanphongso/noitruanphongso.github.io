@@ -11,7 +11,6 @@
 
 <body>
 
-
 <header class="header">
     <div class="brand">
         <img src="images/logo-anphongso.png"
@@ -39,7 +38,6 @@
     </nav>
 </header>
 
-
 <main>
     <section class="page-banner">
         <div>
@@ -65,27 +63,40 @@
         <div>
             <h2>Các chuyên mục</h2>
 
-            <div class="values-grid">
-                <article class="value-card">
+            <div class="news-category-grid">
+                <article class="news-category-card">
                     <h3>Thông báo</h3>
                     <p>Các thông tin và thông báo chính thức dành cho cộng đồng.</p>
                 </article>
 
-                <article class="value-card">
+                <article class="news-category-card">
                     <h3>Hoạt động</h3>
                     <p>Những thông tin về các hoạt động giáo dục và sinh hoạt.</p>
                 </article>
 
-                <article class="value-card">
+                <article class="news-category-card">
                     <h3>Giáo dục</h3>
                     <p>Những nội dung liên quan đến học tập và phát triển toàn diện.</p>
                 </article>
 
-                <article class="value-card">
+                <article class="news-category-card">
                     <h3>Câu chuyện</h3>
                     <p>Những chia sẻ và góc nhìn về hành trình trưởng thành.</p>
                 </article>
             </div>
+        </div>
+    </section>
+
+    <!-- DANH SÁCH BÀI VIẾT ĐƯỢC DUYỆT -->
+    <section class="news-list-section">
+        <div class="news-list-heading">
+            <span class="eyebrow">CẬP NHẬT MỚI NHẤT</span>
+            <h2>Bài viết</h2>
+            <p>Những thông tin và hoạt động mới nhất từ Nhà Nội Trú Anphongsô.</p>
+        </div>
+
+        <div id="newsList" class="news-list-grid">
+            <p class="news-list-message">Đang tải bài viết...</p>
         </div>
     </section>
 
@@ -102,6 +113,9 @@
     <p>© 2026 Nhà Nội Trú Anphongsô. All rights reserved.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/main.js"></script>
+<script src="js/news.js"></script>
+
 </body>
 </html>
