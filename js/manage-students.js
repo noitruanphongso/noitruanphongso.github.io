@@ -10,6 +10,7 @@ const supabaseClient = window.supabase.createClient(
 // Danh sách dữ liệu học sinh và lớp
 let allStudents = [];
 let allClasses = [];
+let currentAcademicYear = null;
 // Tải danh sách lớp từ Supabase
 async function loadClasses() {
     const { data: classes, error } = await supabaseClient
@@ -26,6 +27,12 @@ async function loadClasses() {
     }
 
     allClasses = classes || [];
+    // Xác định năm học mới nhất
+currentAcademicYear = allClasses.length > 0
+    ? allClasses[0].academic_year
+    : null;
+
+console.log("Năm học hiện tại:", currentAcademicYear);
 
     // Đổ dữ liệu vào ô chọn lớp khi thêm học sinh
     const studentClass = document.getElementById("studentClass");
@@ -68,6 +75,117 @@ async function loadClasses() {
     });
 }
 
+// Tải danh sách học sinh của năm học hiện tại
+async function loadStudents() {
+    if (!currentAcademicYear) {
+        allStudents = [];
+        renderStudents();
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("student_enrollments")
+        .select(`
+            id,
+            student_id,
+            class_id,
+            academic_year,
+            exam_number
+        `)
+        .eq("academic_year", currentAcademicYear)
+        .order("exam_number", { ascending: true });
+
+    if (error) {
+        console.error("Lỗi tải danh sách học sinh:", error);
+        alert("Không thể tải danh sách học sinh.");
+        return;
+    }
+
+    const studentIds = data.map(item => item.student_id);
+
+    if (studentIds.length === 0) {
+        allStudents = [];
+        renderStudents();
+        return;
+    }
+
+    const { data: students, error: studentError } = await supabaseClient
+        .from("students")
+        .select("id, student_code, full_name, date_of_birth, gender, status")
+        .in("id", studentIds);
+
+    if (studentError) {
+        console.error("Lỗi tải thông tin học sinh:", studentError);
+        alert("Không thể tải thông tin học sinh.");
+        return;
+    }
+
+    allStudents = data.map(enrollment => {
+        const student = students.find(
+            item => item.id === enrollment.student_id
+        );
+
+        const classInfo = allClasses.find(
+            item => item.id === enrollment.class_id
+        );
+
+        return {
+            ...student,
+            exam_number: enrollment.exam_number,
+            class_id: enrollment.class_id,
+            class_name: classInfo?.class_name || "Chưa xác định",
+            academic_year: enrollment.academic_year
+        };
+    }).filter(student => student.id);
+
+    renderStudents();
+}
+// Hiển thị danh sách học sinh lên bảng
+function renderStudents() {
+    const studentList = document.getElementById("studentList");
+    studentList.replaceChildren();
+
+    if (allStudents.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 8;
+        cell.textContent = "Chưa có học sinh trong năm học này.";
+        cell.style.textAlign = "center";
+
+        row.appendChild(cell);
+        studentList.appendChild(row);
+        return;
+    }
+
+    allStudents.forEach((student, index) => {
+        const row = document.createElement("tr");
+
+        const values = [
+            index + 1,
+            student.exam_number,
+            student.full_name,
+            student.date_of_birth || "—",
+            student.gender === "male" ? "Nam" :
+                student.gender === "female" ? "Nữ" :
+                student.gender === "other" ? "Khác" : "—",
+            student.class_name,
+            student.status === "active" ? "Đang học" :
+                student.status === "inactive" ? "Tạm nghỉ" :
+                student.status === "graduated" ? "Đã tốt nghiệp" :
+                student.status === "transferred" ? "Đã chuyển trường" : "—",
+            "—"
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        studentList.appendChild(row);
+    });
+}
 // Kiểm tra quyền quản trị viên
 async function initManageStudents() {
     const { data: userData, error: userError } =
@@ -112,6 +230,7 @@ if (
     document.getElementById("adminName").textContent =
         profile.full_name || "Quản trị viên";
         await loadClasses();
+        await loadStudents();
 }
 
 // Đăng xuất
