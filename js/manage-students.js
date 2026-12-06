@@ -515,6 +515,7 @@ document.getElementById("studentExcelFile").addEventListener(
             });
 
             const sheet = workbook.Sheets["Danh sách học sinh"];
+            console.log("Giá trị gốc ô C2:", sheet["C2"]);
 
             if (!sheet) {
                 message.textContent =
@@ -637,5 +638,98 @@ document.getElementById("studentExcelFile").addEventListener(
         }
     }
 );
+
+// Xác nhận nhập hàng loạt học sinh từ Excel
+document.getElementById("importStudentForm").addEventListener(
+    "submit",
+    async (event) => {
+        event.preventDefault();
+
+        const message = document.getElementById("importStudentMessage");
+        const confirmButton = document.getElementById("confirmImportStudentsButton");
+
+        message.textContent = "";
+
+        // Kiểm tra danh sách trước khi gửi
+        if (excelImportRows.length === 0) {
+            message.textContent = "Vui lòng chọn file Excel trước.";
+            return;
+        }
+
+        const invalidRows = excelImportRows.filter(
+            item => item.errors.length > 0
+        );
+
+        if (invalidRows.length > 0) {
+            message.textContent =
+                "Danh sách còn dữ liệu chưa hợp lệ. Vui lòng kiểm tra lại.";
+            return;
+        }
+
+        if (!currentAcademicYear) {
+            message.textContent = "Không xác định được năm học hiện tại.";
+            return;
+        }
+
+        const confirmed = window.confirm(
+            `Bạn có chắc chắn muốn nhập ${excelImportRows.length} học sinh vào năm học ${currentAcademicYear}?`
+        );
+
+        if (!confirmed) return;
+
+        confirmButton.disabled = true;
+        confirmButton.textContent = "Đang nhập dữ liệu...";
+
+        try {
+            const students = excelImportRows.map(item => ({
+                full_name: item.fullName,
+                class_id: item.classId,
+                date_of_birth: item.dateOfBirth,
+                gender: item.gender
+            }));
+            console.log("Dữ liệu chuẩn bị gửi lên Supabase:", students);
+
+            const { data, error } = await supabaseClient.rpc(
+                "import_students_bulk",
+                {
+                    p_students: students,
+                    p_academic_year: currentAcademicYear
+                }
+            );
+
+            if (error) {
+                console.error("Lỗi nhập hàng loạt:", error);
+                message.textContent =
+                    "Không thể nhập danh sách: " + error.message;
+                return;
+            }
+
+            const importedCount = Array.isArray(data) ? data.length : 0;
+
+            message.textContent =
+                `Nhập thành công ${importedCount} học sinh!`;
+
+            console.table(data);
+
+            excelImportRows = [];
+
+            await loadStudents();
+
+            setTimeout(() => {
+                document.getElementById("importStudentModal").hidden = true;
+                message.textContent = "";
+            }, 1800);
+
+        } catch (error) {
+            console.error("Lỗi hệ thống khi nhập Excel:", error);
+            message.textContent =
+                "Đã xảy ra lỗi hệ thống. Vui lòng thử lại.";
+        } finally {
+            confirmButton.disabled = false;
+            confirmButton.textContent = "Xác nhận nhập danh sách";
+        }
+    }
+);
+
 // Khởi chạy
 initManageStudents();

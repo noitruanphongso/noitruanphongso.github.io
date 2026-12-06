@@ -207,9 +207,9 @@
                 </div>
 
                 <p>
-                    Tệp Excel dự kiến gồm các cột:
-                    Số báo danh, Họ và tên, Ngày sinh, Giới tính, Lớp,
-                    Trạng thái.
+                   Tệp Excel cần có trang tính "Danh sách học sinh" với các cột:
+                   STT, Họ và tên, Ngày sinh, Giới tính, Lớp.
+                   Số báo danh được tự động cấp; trạng thái mặc định là Đang học.
                 </p>
 
                 <p id="importStudentMessage" role="status"></p>
@@ -242,9 +242,12 @@
                         Hủy
                     </button>
 
-                    <button type="submit" id="confirmImportStudentsButton">
-                        Kiểm tra và nhập
-                    </button>
+                    <button
+    type="submit"
+    id="confirmImportStudentsButton"
+    disabled>
+    Xác nhận nhập danh sách
+</button>
 
                 </div>
 
