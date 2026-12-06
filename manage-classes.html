@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý lớp học - NTAnphongso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>QUẢN LÝ LỚP HỌC</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="adminName">Quản trị viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Danh sách lớp học</h2>
+
+        <p>Quản lý lớp học và năm học trong hệ thống.</p>
+
+        <div class="teacher-toolbar">
+            <button type="button" id="addClassButton">
+                + Thêm lớp học
+            </button>
+        </div>
+
+        <div class="post-filters">
+            <select id="academicYearFilter">
+                <option value="">Tất cả năm học</option>
+            </select>
+
+            <select id="classStatusFilter">
+                <option value="">Tất cả trạng thái</option>
+                <option value="true">Đang hoạt động</option>
+                <option value="false">Ngừng hoạt động</option>
+            </select>
+        </div>
+
+        <div class="teacher-table-wrapper">
+            <table class="teacher-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã lớp</th>
+                        <th>Tên lớp</th>
+                        <th>Năm học</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody id="classList">
+                    <tr>
+                        <td colspan="6">
+                            Danh sách lớp học sẽ được tải tại đây.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    
+    <!-- MODAL THÊM / SỬA LỚP HỌC -->
+    <div id="classModal" class="student-modal" style="display: none;">
+        <div class="student-modal-content">
+
+            <div class="modal-header">
+                <h2 id="classModalTitle">Thêm lớp học</h2>
+                <button type="button" id="closeClassModal">×</button>
+            </div>
+
+            <form id="classForm">
+
+                <div class="form-group">
+                    <label for="classCode">Mã lớp</label>
+                    <input
+                        type="text"
+                        id="classCode"
+                        placeholder="Ví dụ: 10A1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="className">Tên lớp</label>
+                    <input
+                        type="text"
+                        id="className"
+                        placeholder="Ví dụ: Lớp 10A1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="classAcademicYear">Năm học</label>
+                    <input
+                        type="text"
+                        id="classAcademicYear"
+                        placeholder="Ví dụ: 2026-2027"
+                        pattern="[0-9]{4}-[0-9]{4}"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="classIsActive">Trạng thái</label>
+                    <select id="classIsActive">
+                        <option value="true">Đang hoạt động</option>
+                        <option value="false">Ngừng hoạt động</option>
+                    </select>
+                </div>
+
+                <p id="classFormMessage"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelClassModal">
+                        Hủy
+                    </button>
+
+                    <button type="submit" id="saveClassButton">
+                        Lưu lớp học
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/manage-classes.js"></script>
+
+</body>
+</html>
