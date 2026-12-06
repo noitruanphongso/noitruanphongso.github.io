@@ -3642,3 +3642,23 @@ body.admin-page {
         padding: 22px 18px;
     }
 }
+/* FIX CHIỀU CAO MODAL LỚP HỌC */
+#classModal .student-modal-content {
+    height: fit-content !important;
+    min-height: unset !important;
+    max-height: 85vh !important;
+    overflow-y: auto !important;
+    align-self: flex-start;
+}
+
+#classModal {
+    align-items: flex-start;
+}
+
+#classModal .modal-header {
+    margin-bottom: 20px;
+}
+
+#classModal .modal-actions {
+    margin-bottom: 0;
+}
