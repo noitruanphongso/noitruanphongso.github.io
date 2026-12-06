@@ -3502,3 +3502,141 @@ body.admin-page {
         max-height: 95vh;
     }
 }
+/* =====================================
+   MODAL THÊM / SỬA LỚP HỌC
+===================================== */
+
+#classModal.student-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 29, 48, 0.55);
+    padding: 24px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+#classModal .student-modal-content {
+    width: 100%;
+    max-width: 520px;
+    margin: 6vh auto;
+    padding: 28px 30px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+#classModal .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+#classModal .modal-header h2 {
+    margin: 0;
+    color: #17365d;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+#classModal #closeClassModal {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #f1f3f6;
+    color: #555;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+#classModal .form-group {
+    margin-bottom: 19px;
+}
+
+#classModal .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #26364a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#classModal .form-group input,
+#classModal .form-group select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    box-sizing: border-box;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    background: #fff;
+    color: #26364a;
+    font-size: 15px;
+    outline: none;
+}
+
+#classModal .form-group input:focus,
+#classModal .form-group select:focus {
+    border-color: #17365d;
+    box-shadow: 0 0 0 3px rgba(23, 54, 93, 0.1);
+}
+
+#classModal .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid #e5e9ef;
+}
+
+#classModal .modal-actions button {
+    min-height: 42px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#classModal #cancelClassModal {
+    background: #edf0f4;
+    color: #39485a;
+}
+
+#classModal #saveClassButton {
+    background: #17365d;
+    color: #ffffff;
+}
+
+#classModal #saveClassButton:hover {
+    background: #244b78;
+}
+
+#classModal #cancelClassModal:hover {
+    background: #dfe4eb;
+}
+
+#classModal #classFormMessage {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+@media (max-width: 500px) {
+    #classModal.student-modal {
+        padding: 12px;
+    }
+
+    #classModal .student-modal-content {
+        margin: 5vh auto;
+        padding: 22px 18px;
+    }
+}
