@@ -394,7 +394,55 @@ document.getElementById("studentList").addEventListener(
         openEditStudentModal(button.dataset.studentId);
     }
 );
+document.getElementById("studentList").addEventListener("click", (event) => {
+    const button = event.target.closest(".student-action-transfer");
+    if (!button) return;
 
+    openTransferStudentModal(button.dataset.studentId);
+});
+
+// Mở biểu mẫu chuyển lớp
+function openTransferStudentModal(studentId) {
+    const student = allStudents.find(item => item.id === studentId);
+
+    if (!student) {
+        alert("Không tìm thấy thông tin học sinh.");
+        return;
+    }
+
+    selectedStudentForTransfer = student;
+
+    document.getElementById("transferStudentName").value =
+        student.full_name || "";
+
+    document.getElementById("transferStudentExamNumber").value =
+        student.exam_number || "";
+
+    document.getElementById("transferStudentCurrentClass").value =
+        student.class_name || "";
+
+    const classSelect = document.getElementById("transferStudentNewClass");
+
+    classSelect.innerHTML = `
+        <option value="">-- Chọn lớp mới --</option>
+    `;
+
+    const availableClasses = allClasses.filter(classItem =>
+        classItem.academic_year === currentAcademicYear &&
+        classItem.id !== student.class_id
+    );
+
+    availableClasses.forEach(classItem => {
+        const option = document.createElement("option");
+        option.value = classItem.id;
+        option.textContent = classItem.class_name;
+        classSelect.appendChild(option);
+    });
+
+    document.getElementById("transferStudentMessage").textContent = "";
+
+    document.getElementById("transferStudentModal").hidden = false;
+}
 // Kiểm tra quyền quản trị viên
 async function initManageStudents() {
     const { data: userData, error: userError } =
@@ -470,6 +518,107 @@ document.getElementById("closeEditStudentModal").addEventListener(
 document.getElementById("cancelEditStudentModal").addEventListener(
     "click",
     closeEditStudentModal
+);
+// Đóng biểu mẫu chuyển lớp
+function closeTransferStudentModal() {
+    document.getElementById("transferStudentModal").hidden = true;
+    document.getElementById("transferStudentForm").reset();
+    document.getElementById("transferStudentMessage").textContent = "";
+    selectedStudentForTransfer = null;
+}
+
+document.getElementById("closeTransferStudentModal").addEventListener(
+    "click",
+    closeTransferStudentModal
+);
+
+document.getElementById("cancelTransferStudentModal").addEventListener(
+    "click",
+    closeTransferStudentModal
+);
+
+// Xác nhận chuyển lớp học sinh
+document.getElementById("transferStudentForm").addEventListener(
+    "submit",
+    async (event) => {
+        event.preventDefault();
+
+        if (!selectedStudentForTransfer) {
+            alert("Không xác định được học sinh cần chuyển lớp.");
+            return;
+        }
+
+        const student = selectedStudentForTransfer;
+
+        const newClassId =
+            document.getElementById("transferStudentNewClass").value;
+
+        const message =
+            document.getElementById("transferStudentMessage");
+
+        const confirmButton =
+            document.getElementById("confirmTransferStudentButton");
+
+        message.textContent = "";
+
+        const newClass = allClasses.find(
+            item => item.id === newClassId
+        );
+
+        if (!newClass || newClass.academic_year !== currentAcademicYear) {
+            message.textContent = "Vui lòng chọn lớp mới hợp lệ.";
+            return;
+        }
+
+        if (newClass.id === student.class_id) {
+            message.textContent = "Học sinh đang thuộc lớp này.";
+            return;
+        }
+
+        const confirmed = window.confirm(
+            `Bạn có chắc chắn muốn chuyển học sinh ${student.full_name} ` +
+            `từ lớp ${student.class_name} sang lớp ${newClass.class_name}?`
+        );
+
+        if (!confirmed) return;
+
+        confirmButton.disabled = true;
+        confirmButton.textContent = "Đang chuyển lớp...";
+
+        try {
+            const { error } = await supabaseClient.rpc(
+                "transfer_student_class",
+                {
+                    p_student_id: student.id,
+                    p_new_class_id: newClassId,
+                    p_academic_year: currentAcademicYear
+                }
+            );
+
+            if (error) {
+                console.error("Lỗi chuyển lớp:", error);
+                message.textContent =
+                    "Không thể chuyển lớp: " + error.message;
+                return;
+            }
+
+            message.textContent =
+                `Đã chuyển ${student.full_name} sang lớp ${newClass.class_name} thành công! Số báo danh được giữ nguyên.`;
+
+            await loadStudents();
+
+            setTimeout(() => {
+                closeTransferStudentModal();
+            }, 1500);
+
+        } catch (error) {
+            console.error("Lỗi hệ thống khi chuyển lớp:", error);
+            message.textContent = "Đã xảy ra lỗi khi chuyển lớp.";
+        } finally {
+            confirmButton.disabled = false;
+            confirmButton.textContent = "Xác nhận chuyển lớp";
+        }
+    }
 );
 
 // Lưu thay đổi hồ sơ học sinh
