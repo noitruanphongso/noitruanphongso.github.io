@@ -12,6 +12,8 @@ let allStudents = [];
 let allClasses = [];
 let currentAcademicYear = null;
 let excelImportRows = [];
+let selectedStudentForEdit = null;
+let selectedStudentForTransfer = null;
 // Chuyển ngày sinh từ Excel sang định dạng YYYY-MM-DD
 
 function normalizeExcelDate(value) {
@@ -270,12 +272,13 @@ async function loadStudents() {
         );
 
         return {
-            ...student,
-            exam_number: enrollment.exam_number,
-            class_id: enrollment.class_id,
-            class_name: classInfo?.class_name || "Chưa xác định",
-            academic_year: enrollment.academic_year
-        };
+    ...student,
+    enrollment_id: enrollment.id,
+    exam_number: enrollment.exam_number,
+    class_id: enrollment.class_id,
+    class_name: classInfo?.class_name || "Chưa xác định",
+    academic_year: enrollment.academic_year
+};
     }).filter(student => student.id);
 
     renderStudents();
@@ -313,19 +316,85 @@ function renderStudents() {
             student.status === "active" ? "Đang học" :
                 student.status === "inactive" ? "Tạm nghỉ" :
                 student.status === "graduated" ? "Đã tốt nghiệp" :
-                student.status === "transferred" ? "Đã chuyển trường" : "—",
-            "—"
+                            student.status === "transferred" ? "Đã chuyển trường" : "—",
+            ""
         ];
 
-        values.forEach(value => {
+        
+        values.forEach((value, index) => {
             const cell = document.createElement("td");
+
             cell.textContent = value;
+
+            // Cột cuối dành cho các thao tác
+            if (index === 7) {
+                const editButton = document.createElement("button");
+                editButton.type = "button";
+                editButton.textContent = "Chỉnh sửa";
+                editButton.className = "student-action-edit";
+                editButton.dataset.studentId = student.id;
+
+                const transferButton = document.createElement("button");
+                transferButton.type = "button";
+                transferButton.textContent = "Chuyển lớp";
+                transferButton.className = "student-action-transfer";
+                transferButton.dataset.studentId = student.id;
+
+                cell.appendChild(editButton);
+                cell.appendChild(transferButton);
+            }
+
             row.appendChild(cell);
         });
 
         studentList.appendChild(row);
+
     });
 }
+
+// Mở cửa sổ chỉnh sửa hồ sơ học sinh
+function openEditStudentModal(studentId) {
+    const student = allStudents.find(
+        item => item.id === studentId
+    );
+
+    if (!student) {
+        alert("Không tìm thấy thông tin học sinh.");
+        return;
+    }
+
+    selectedStudentForEdit = student;
+
+    document.getElementById("editStudentFullName").value =
+        student.full_name || "";
+
+    document.getElementById("editStudentDob").value =
+        student.date_of_birth || "";
+
+    document.getElementById("editStudentGender").value =
+        student.gender || "";
+
+    document.getElementById("editStudentStatus").value =
+        student.status || "active";
+
+    document.getElementById("editStudentMessage").textContent = "";
+
+    document.getElementById("editStudentModal").hidden = false;
+}
+
+
+// Xử lý nút Chỉnh sửa trong bảng học sinh
+document.getElementById("studentList").addEventListener(
+    "click",
+    (event) => {
+        const button = event.target.closest(".student-action-edit");
+
+        if (!button) return;
+
+        openEditStudentModal(button.dataset.studentId);
+    }
+);
+
 // Kiểm tra quyền quản trị viên
 async function initManageStudents() {
     const { data: userData, error: userError } =
@@ -381,6 +450,116 @@ document.getElementById("logoutButton").addEventListener(
         window.location.href = "index.html";
     }
 );
+
+
+// Đóng cửa sổ chỉnh sửa hồ sơ học sinh
+function closeEditStudentModal() {
+    document.getElementById("editStudentModal").hidden = true;
+    document.getElementById("editStudentForm").reset();
+    document.getElementById("editStudentMessage").textContent = "";
+    selectedStudentForEdit = null;
+}
+
+// Nút X đóng cửa sổ chỉnh sửa
+document.getElementById("closeEditStudentModal").addEventListener(
+    "click",
+    closeEditStudentModal
+);
+
+// Nút Hủy chỉnh sửa
+document.getElementById("cancelEditStudentModal").addEventListener(
+    "click",
+    closeEditStudentModal
+);
+
+// Lưu thay đổi hồ sơ học sinh
+document.getElementById("editStudentForm").addEventListener(
+    "submit",
+    async (event) => {
+        event.preventDefault();
+
+        if (!selectedStudentForEdit) {
+            alert("Không xác định được học sinh cần chỉnh sửa.");
+            return;
+        }
+
+        const studentId = selectedStudentForEdit.id;
+
+        const fullName = document
+            .getElementById("editStudentFullName")
+            .value.trim();
+
+        const dateOfBirth =
+            document.getElementById("editStudentDob").value || null;
+
+        const gender =
+            document.getElementById("editStudentGender").value;
+
+        const status =
+            document.getElementById("editStudentStatus").value;
+
+        const message =
+            document.getElementById("editStudentMessage");
+
+        const saveButton =
+            document.getElementById("updateStudentButton");
+
+        message.textContent = "";
+
+        if (!fullName || fullName.length > 150) {
+            message.textContent = "Họ tên không hợp lệ.";
+            return;
+        }
+
+        if (!["male", "female", "other"].includes(gender)) {
+            message.textContent = "Vui lòng chọn giới tính hợp lệ.";
+            return;
+        }
+
+        if (!["active", "inactive", "graduated", "transferred"].includes(status)) {
+            message.textContent = "Trạng thái không hợp lệ.";
+            return;
+        }
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Đang lưu...";
+
+        try {
+            const { error } = await supabaseClient
+                .from("students")
+                .update({
+                    full_name: fullName,
+                    date_of_birth: dateOfBirth,
+                    gender: gender,
+                    status: status
+                })
+                .eq("id", studentId);
+
+            if (error) {
+                console.error("Lỗi cập nhật hồ sơ:", error);
+                message.textContent =
+                    "Không thể cập nhật: " + error.message;
+                return;
+            }
+
+            message.textContent = "Cập nhật hồ sơ thành công!";
+
+            await loadStudents();
+
+            setTimeout(() => {
+                closeEditStudentModal();
+            }, 1000);
+
+        } catch (error) {
+            console.error("Lỗi hệ thống:", error);
+            message.textContent = "Đã xảy ra lỗi khi cập nhật hồ sơ.";
+        } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = "Lưu thay đổi";
+        }
+    }
+);
+
 
 // Mở biểu mẫu thêm học sinh
 document.getElementById("addStudentButton").addEventListener(

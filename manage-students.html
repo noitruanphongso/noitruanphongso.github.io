@@ -175,7 +175,158 @@
 
     </div>
 
-    <!-- MODAL NHẬP EXCEL -->
+    
+<!-- MODAL CHỈNH SỬA HỒ SƠ HỌC SINH -->
+<div id="editStudentModal" class="teacher-modal" hidden>
+
+    <div class="teacher-modal-content student-modal-content">
+
+        <button
+            type="button"
+            id="closeEditStudentModal"
+            class="teacher-modal-close"
+            aria-label="Đóng">
+            &times;
+        </button>
+
+        <h2>Chỉnh sửa hồ sơ học sinh</h2>
+
+        <p>Cập nhật thông tin cá nhân và trạng thái học sinh.</p>
+
+        <form id="editStudentForm">
+
+            <div class="teacher-form-group">
+                <label for="editStudentFullName">Họ và tên</label>
+                <input
+                    type="text"
+                    id="editStudentFullName"
+                    maxlength="150"
+                    required
+                    placeholder="Nhập họ và tên học sinh">
+            </div>
+
+            <div class="teacher-form-group">
+                <label for="editStudentDob">Ngày sinh</label>
+                <input
+                    type="date"
+                    id="editStudentDob">
+            </div>
+
+            <div class="teacher-form-group">
+                <label for="editStudentGender">Giới tính</label>
+                <select id="editStudentGender" required>
+                    <option value="">Chọn giới tính</option>
+                    <option value="male">Nam</option>
+                    <option value="female">Nữ</option>
+                    <option value="other">Khác</option>
+                </select>
+            </div>
+
+            <div class="teacher-form-group">
+                <label for="editStudentStatus">Trạng thái</label>
+                <select id="editStudentStatus" required>
+                    <option value="active">Đang học</option>
+                    <option value="inactive">Ngừng học</option>
+                    <option value="graduated">Đã tốt nghiệp</option>
+                    <option value="transferred">Đã chuyển trường</option>
+                </select>
+            </div>
+
+            <p id="editStudentMessage" role="status"></p>
+
+            <div class="teacher-form-actions">
+
+                <button type="button" id="cancelEditStudentModal">
+                    Hủy
+                </button>
+
+                <button type="submit" id="updateStudentButton">
+                    Lưu thay đổi
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    
+<!-- MODAL CHUYỂN LỚP HỌC SINH -->
+<div id="transferStudentModal" class="teacher-modal" hidden>
+
+    <div class="teacher-modal-content student-modal-content">
+
+        <button
+            type="button"
+            id="closeTransferStudentModal"
+            class="teacher-modal-close"
+            aria-label="Đóng">
+            &times;
+        </button>
+
+        <h2>Chuyển lớp học sinh</h2>
+
+        <p>Chọn lớp mới cho học sinh trong năm học hiện tại.</p>
+
+        <div class="teacher-form-group">
+            <label>Học sinh</label>
+            <input
+                type="text"
+                id="transferStudentName"
+                readonly>
+        </div>
+
+        <div class="teacher-form-group">
+            <label>Số báo danh hiện tại</label>
+            <input
+                type="text"
+                id="transferStudentExamNumber"
+                readonly>
+        </div>
+
+        <div class="teacher-form-group">
+            <label>Lớp hiện tại</label>
+            <input
+                type="text"
+                id="transferStudentCurrentClass"
+                readonly>
+        </div>
+
+        <form id="transferStudentForm">
+
+            <div class="teacher-form-group">
+                <label for="transferStudentNewClass">
+                    Chọn lớp mới
+                </label>
+
+                <select id="transferStudentNewClass" required>
+                    <option value="">Chọn lớp mới</option>
+                </select>
+            </div>
+
+            <p id="transferStudentMessage" role="status"></p>
+
+            <div class="teacher-form-actions">
+
+                <button type="button" id="cancelTransferStudentModal">
+                    Hủy
+                </button>
+
+                <button type="submit" id="confirmTransferStudentButton">
+                    Xác nhận chuyển lớp
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- MODAL NHẬP EXCEL -->
     <div id="importStudentModal" class="teacher-modal" hidden>
 
         <div class="teacher-modal-content">

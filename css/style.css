@@ -3442,3 +3442,63 @@ body.admin-page {
 .admin-download-button:hover {
     background: #146c43;
 }
+@media (max-width: 500px) {
+    .teacher-modal-content {
+        padding: 25px 20px;
+    }
+
+    .teacher-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .teacher-form-actions button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   MODAL QUẢN LÝ HỌC SINH
+===================================== */
+
+.student-modal-content {
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.student-modal-content .teacher-form-group input,
+.student-modal-content .teacher-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-size: 15px;
+    outline: none;
+}
+
+.student-modal-content .teacher-form-group input:focus,
+.student-modal-content .teacher-form-group select:focus {
+    border-color: #17365D;
+    box-shadow: 0 0 0 3px rgba(23, 54, 93, 0.1);
+}
+
+.student-modal-content .teacher-form-actions button {
+    transition: background 0.2s ease;
+}
+
+.student-modal-content .teacher-form-actions button:hover {
+    opacity: 0.9;
+}
+
+.student-modal-content .teacher-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+    .student-modal-content {
+        max-height: 95vh;
+    }
+}
