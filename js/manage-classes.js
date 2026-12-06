@@ -165,6 +165,12 @@ function renderClasses() {
         data-id="${item.id}">
         Sửa
     </button>
+    <button
+    type="button"
+    class="toggle-class-status-button"
+    data-id="${item.id}">
+    ${item.is_active ? "Ngừng hoạt động" : "Kích hoạt lại"}
+</button>
 </td>
         </tr>
     `).join("");
@@ -288,15 +294,57 @@ function closeClassModal() {
 
 document.getElementById("addClassButton")
     .addEventListener("click", openClassModal);
+    async function toggleClassStatus(classId) {
+    const classItem = allClasses.find(item => item.id === classId);
+
+    if (!classItem) {
+        alert("Không tìm thấy lớp học.");
+        return;
+    }
+
+    const newStatus = !classItem.is_active;
+
+    const action = newStatus
+        ? "kích hoạt lại"
+        : "ngừng hoạt động";
+
+    const confirmed = confirm(
+        `Bạn có chắc chắn muốn ${action} lớp ${classItem.class_name}?`
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await supabaseClient
+        .from("school_classes")
+        .update({ is_active: newStatus })
+        .eq("id", classId);
+
+    if (error) {
+        console.error("Lỗi cập nhật trạng thái lớp:", error);
+        alert("Không thể cập nhật trạng thái lớp học.");
+        return;
+    }
+
+    alert(`Đã ${action} lớp học thành công!`);
+
+    await loadClasses();
+}
     document.getElementById("classList")
     .addEventListener("click", function (event) {
         const editButton = event.target.closest(".edit-class-button");
 
-        if (!editButton) return;
+if (editButton) {
+    const classId = editButton.dataset.id;
+    openEditClassModal(classId);
+    return;
+}
 
-        const classId = editButton.dataset.id;
+const toggleButton = event.target.closest(".toggle-class-status-button");
 
-        openEditClassModal(classId);
+if (toggleButton) {
+    const classId = toggleButton.dataset.id;
+    toggleClassStatus(classId);
+}
     });
 
 document.getElementById("closeClassModal")
