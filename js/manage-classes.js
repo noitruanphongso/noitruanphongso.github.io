@@ -7,8 +7,8 @@
 // SUPABASE_URL và SUPABASE_ANON_KEY trong file
 // js/manage-students.js của dự án.
 
-const SUPABASE_URL = "DAN_SUPABASE_URL_VAO_DAY";
-const SUPABASE_ANON_KEY = "DAN_SUPABASE_PUBLISHABLE_KEY_VAO_DAY";
+const SUPABASE_URL = "https://gcgrdmgzspexwxclzarn.supabase.co";
+const SUPABASE_ANON_KEY = "DÁN GIÁ TRỊ SUPABASE_KEY Ở FILE manage-students.js VÀO ĐÂY";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
