@@ -73,7 +73,40 @@ function normalizeExcelDate(value) {
 
     return null;
 }
+// Chuyển ngày sinh nhập thủ công DD/MM/YYYY sang YYYY-MM-DD
+function normalizeManualDate(value) {
+    if (!value || !value.trim()) return null;
 
+    const match = value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+    if (!match) return null;
+
+    const day = Number(match[1]);
+    const month = Number(match[2]);
+    const year = Number(match[3]);
+
+    const date = new Date(year, month - 1, day);
+
+    if (
+        date.getFullYear() !== year ||
+        date.getMonth() !== month - 1 ||
+        date.getDate() !== day
+    ) {
+        return null;
+    }
+
+    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+// Hiển thị ngày sinh theo định dạng DD/MM/YYYY
+function formatStudentDate(value) {
+    if (!value) return "—";
+
+    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+    if (!match) return value;
+
+    return `${match[3]}/${match[2]}/${match[1]}`;
+}
 // Chuẩn hóa giới tính từ Excel
 function normalizeExcelGender(value) {
     const gender = String(value || "").trim().toLowerCase();
@@ -308,7 +341,7 @@ function renderStudents() {
             index + 1,
             student.exam_number,
             student.full_name,
-            student.date_of_birth || "—",
+            formatStudentDate(student.date_of_birth),
             student.gender === "male" ? "Nam" :
                 student.gender === "female" ? "Nữ" :
                 student.gender === "other" ? "Khác" : "—",
@@ -765,7 +798,13 @@ document.getElementById("studentForm").addEventListener(
         event.preventDefault();
 
         const fullName = document.getElementById("studentFullName").value.trim();
-        const dateOfBirth = document.getElementById("studentDob").value || null;
+        const dateInput = document.getElementById("studentDob").value;
+        const dateOfBirth = normalizeManualDate(dateInput);
+        if (dateInput && !dateOfBirth) {
+        document.getElementById("studentFormMessage").textContent =
+        "Ngày sinh không hợp lệ. Vui lòng nhập theo định dạng DD/MM/YYYY (VD: 01/12/2008).";
+        return;
+        }
         const gender = document.getElementById("studentGender").value;
         const classId = document.getElementById("studentClass").value;
 
