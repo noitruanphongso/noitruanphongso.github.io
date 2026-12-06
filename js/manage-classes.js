@@ -8,7 +8,7 @@
 // js/manage-students.js của dự án.
 
 const SUPABASE_URL = "https://gcgrdmgzspexwxclzarn.supabase.co";
-const SUPABASE_ANON_KEY = "DÁN GIÁ TRỊ SUPABASE_KEY Ở FILE manage-students.js VÀO ĐÂY";
+const SUPABASE_ANON_KEY = "sb_publishable_8NUqkqoW1dqw7r7FJZqZCA_cY9vVS_8";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
