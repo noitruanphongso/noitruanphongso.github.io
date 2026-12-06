@@ -92,6 +92,16 @@ function normalizeExcelHeader(value) {
         .replace(/đ/g, "d")
         .replace(/\s+/g, " ");
 }
+// Chuẩn hóa họ tên để kiểm tra học sinh trùng
+function normalizeStudentName(value) {
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/\s+/g, " ");
+}
 // Hiển thị danh sách học sinh xem trước từ Excel
 function renderExcelPreview() {
     const preview = document.getElementById("excelPreview");
@@ -552,6 +562,7 @@ document.getElementById("studentExcelFile").addEventListener(
                 return;
             }
 
+            const importedStudentKeys = new Set();
             rows.slice(1).forEach((row, index) => {
                 if (row.every(value => String(value).trim() === "")) {
                     return;
@@ -585,6 +596,34 @@ document.getElementById("studentExcelFile").addEventListener(
                 );
 
                 const errors = [];
+// Kiểm tra học sinh trùng trong cùng file Excel
+if (fullName && selectedClass) {
+    const studentKey = [
+        normalizeStudentName(fullName),
+        dateOfBirth || "",
+        selectedClass.id
+    ].join("|");
+
+    if (importedStudentKeys.has(studentKey)) {
+        errors.push("Học sinh bị trùng trong file Excel");
+    } else {
+        importedStudentKeys.add(studentKey);
+    }
+}
+// Kiểm tra học sinh đã tồn tại trong hệ thống
+if (fullName && selectedClass) {
+    const existingStudent = allStudents.find(student =>
+        normalizeStudentName(student.full_name) === normalizeStudentName(fullName) &&
+        student.class_id === selectedClass.id &&
+        student.date_of_birth === dateOfBirth
+    );
+
+    if (existingStudent) {
+        errors.push(
+            `Học sinh đã tồn tại trong lớp này (SBD: ${existingStudent.exam_number})`
+        );
+    }
+}
 
                 if (!fullName) {
                     errors.push("Thiếu họ và tên");
