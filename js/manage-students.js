@@ -526,7 +526,7 @@ document.getElementById("studentExcelFile").addEventListener(
             const rows = XLSX.utils.sheet_to_json(sheet, {
                 header: 1,
                 defval: "",
-                raw: false
+                raw: true
             });
 
             if (rows.length < 2) {
