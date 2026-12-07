@@ -117,6 +117,40 @@
         </div>
     </section>
 
+    
+    <section class="student-lookup">
+        <div class="section-heading">
+            <span class="section-label">DÀNH CHO HỌC SINH</span>
+            <h2>Tra cứu kết quả học tập</h2>
+            <p>
+                Nhập số báo danh để xem kết quả học tập
+                các môn Toán, Ngữ văn và Tiếng Anh.
+            </p>
+        </div>
+
+        <div class="student-lookup-box">
+            <form id="studentLookupForm">
+                <label for="examNumber">Số báo danh</label>
+
+                <input
+                    type="text"
+                    id="examNumber"
+                    name="examNumber"
+                    placeholder="Ví dụ: 008"
+                    maxlength="20"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">TRA CỨU</button>
+            </form>
+
+            <p id="lookupMessage" role="status" aria-live="polite"></p>
+
+            <div id="lookupResult" hidden aria-live="polite"></div>
+        </div>
+    </section>
+
     <section class="closing-message">
         <span class="section-label">NHÀ NỘI TRÚ ANPHONGSÔ</span>
         <h2>Tri thức đi cùng nhân cách.</h2>
@@ -136,5 +170,12 @@
 </footer>
 
 <script src="js/main.js"></script>
+
+<!-- Thư viện Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Chức năng tra cứu kết quả học tập -->
+<script src="js/student-lookup.js"></script>
+
 </body>
 </html>

@@ -3662,3 +3662,122 @@ body.admin-page {
 #classModal .modal-actions {
     margin-bottom: 0;
 }
+
+/* =========================================
+   TRA CỨU KẾT QUẢ HỌC TẬP
+========================================= */
+
+.student-lookup {
+    max-width: 900px;
+    margin: 70px auto;
+    padding: 0 24px;
+}
+
+.student-lookup-box {
+    max-width: 620px;
+    margin: 30px auto 0;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e5e0d5;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(20, 43, 73, 0.07);
+}
+
+.student-lookup-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.student-lookup-box label {
+    color: #142B49;
+    font-weight: 600;
+}
+
+.student-lookup-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid #d6d6d6;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.student-lookup-box input:focus {
+    outline: none;
+    border-color: #B99A62;
+    box-shadow: 0 0 0 3px rgba(185, 154, 98, 0.13);
+}
+
+.student-lookup-box button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #142B49;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.student-lookup-box button:hover {
+    background: #24466d;
+}
+
+.student-lookup-box button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#lookupMessage {
+    margin-top: 18px;
+    text-align: center;
+}
+
+#lookupResult {
+    margin-top: 25px;
+    padding: 24px;
+    border: 1px solid #e5e0d5;
+    border-radius: 8px;
+    background: #faf9f6;
+}
+
+#lookupResult h3 {
+    margin-top: 0;
+    color: #142B49;
+    text-align: center;
+}
+
+.lookup-student-name {
+    margin-bottom: 20px;
+    color: #142B49;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.lookup-result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e5e0d5;
+}
+
+.lookup-result-row:last-child {
+    border-bottom: none;
+}
+
+.lookup-result-row strong {
+    color: #142B49;
+}
+
+@media (max-width: 600px) {
+    .student-lookup-box {
+        padding: 22px 18px;
+    }
+
+    .lookup-result-row {
+        font-size: 14px;
+    }
+}
