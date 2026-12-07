@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý điểm - NTAnphongso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>HỆ THỐNG QUẢN LÝ ĐIỂM</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="currentUserName">Đang tải...</span>
+            <button id="backButton" type="button">Quay lại</button>
+            <button id="logoutButton" type="button">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <h2>Quản lý điểm học sinh</h2>
+
+        <p>
+            Quản lý điểm ba môn Toán, Ngữ văn và Tiếng Anh
+            của học sinh.
+        </p>
+
+        <section class="admin-menu">
+
+            <div class="grade-toolbar">
+
+                <div>
+                    <label for="classSelect">Chọn lớp học</label>
+
+                    <select id="classSelect">
+                        <option value="">Đang tải danh sách lớp...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <button id="loadGradesButton" type="button">
+                        Xem danh sách
+                    </button>
+                </div>
+
+            </div>
+
+            <p id="gradeMessage" role="status"></p>
+
+            <div class="teacher-table-wrapper">
+
+                <table class="teacher-table">
+
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Họ và tên</th>
+                            <th>Ngày sinh</th>
+                            <th>Toán</th>
+                            <th>Ngữ văn</th>
+                            <th>Tiếng Anh</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="gradesTableBody">
+                        <tr>
+                            <td colspan="7">
+                                Vui lòng chọn lớp học.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/manage-grades.js"></script>
+
+</body>
+</html>
