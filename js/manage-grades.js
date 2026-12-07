@@ -4,7 +4,7 @@
 // ==========================================
 
 const SUPABASE_URL = "https://gcgrdmgzspexwxclzarn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_8NUqkqo1W1dqw7r7FJZqZCA_cY9vVS_8";
+const SUPABASE_KEY = "sb_publishable_8NUqkqoW1dqw7r7FJZqZCA_cY9vVS_8";
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
