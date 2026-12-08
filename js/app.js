@@ -111,7 +111,7 @@ function showLoginSuccess(fullName, role) {
             window.location.href = "teacher-dashboard.html";
         }
     }, 3400);
-
+}
 
 // Làm sạch tên người dùng
 function escapeSuccessHTML(value) {
