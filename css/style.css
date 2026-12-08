@@ -4235,3 +4235,52 @@ body.admin-page {
     }
 }
 
+/* =================================
+   HEADER LOGIN BUTTON
+================================= */
+
+.header-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 22px;
+
+    background: #142B49;
+    color: #FFFFFF;
+
+    border: 1px solid #B99A62;
+    border-radius: 6px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.header-login .login-icon {
+    color: #D8BD86;
+    font-size: 19px;
+    transition: transform 0.3s ease;
+}
+
+.header-login:hover {
+    background: #B99A62;
+    color: #142B49;
+    box-shadow: 0 5px 16px rgba(20, 43, 73, 0.18);
+    transform: translateY(-2px);
+}
+
+.header-login:hover .login-icon {
+    color: #142B49;
+    transform: translate(2px, -2px);
+}
+
+.header-login:focus-visible {
+    outline: 3px solid #B99A62;
+    outline-offset: 4px;
+}
