@@ -3940,3 +3940,224 @@ body.admin-page {
         padding: 16px;
     }
 }
+
+/* =========================================
+   NTANPHONGSO - LOGIN SUCCESS ANIMATION
+========================================= */
+
+.success-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.success-modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 24, 43, 0.72);
+    backdrop-filter: blur(6px);
+}
+
+.success-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 410px;
+    padding: 38px 30px 28px;
+    background: #ffffff;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+    transform: translateY(25px) scale(0.94);
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+}
+
+.success-modal.show .success-modal-box {
+    transform: translateY(0) scale(1);
+}
+
+/* VÒNG TRÒN VÀ DẤU TÍCH */
+
+.success-animation {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 22px;
+}
+
+.success-checkmark {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.success-circle {
+    fill: none;
+    stroke: #16A34A;
+    stroke-width: 5;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    stroke-linecap: round;
+}
+
+.success-check {
+    fill: none;
+    stroke: #16A34A;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 65;
+    stroke-dashoffset: 65;
+}
+
+.success-checkmark.animate .success-circle {
+    animation: drawSuccessCircle 0.8s ease forwards;
+}
+
+.success-checkmark.animate .success-check {
+    animation: drawSuccessCheck 0.5s ease forwards;
+    animation-delay: 0.75s;
+}
+
+@keyframes drawSuccessCircle {
+    0% {
+        stroke-dashoffset: 283;
+        transform: rotate(-90deg);
+        transform-origin: center;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        transform: rotate(270deg);
+        transform-origin: center;
+    }
+}
+
+@keyframes drawSuccessCheck {
+    from {
+        stroke-dashoffset: 65;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* NỘI DUNG THÔNG BÁO */
+
+.success-modal-box h2 {
+    color: #142B49;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 13px;
+}
+
+.success-user {
+    color: #334155;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.success-user strong {
+    color: #16A34A;
+}
+
+.success-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+/* TRẠNG THÁI CHUYỂN TRANG */
+
+.success-loading {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 30px;
+    background: #ecfdf5;
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.success-brand {
+    margin-top: 27px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f3;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* HIỆU ỨNG XUẤT HIỆN NỘI DUNG */
+
+.success-modal-box h2,
+.success-user,
+.success-description,
+.success-loading,
+.success-brand {
+    animation: successTextAppear 0.5s ease both;
+    animation-delay: 0.3s;
+}
+
+@keyframes successTextAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ĐIỆN THOẠI */
+
+@media (max-width: 480px) {
+    .success-modal-box {
+        padding: 32px 22px 24px;
+        border-radius: 18px;
+    }
+
+    .success-animation {
+        width: 85px;
+        height: 85px;
+    }
+
+    .success-modal-box h2 {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .success-modal,
+    .success-modal-box,
+    .success-checkmark.animate .success-circle,
+    .success-checkmark.animate .success-check,
+    .success-modal-box h2,
+    .success-user,
+    .success-description,
+    .success-loading,
+    .success-brand {
+        animation: none;
+        transition: none;
+    }
+
+    .success-circle,
+    .success-check {
+        stroke-dashoffset: 0;
+    }
+}
