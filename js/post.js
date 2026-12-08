@@ -7,6 +7,7 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_KEY
 );
 
+// TẢI BÀI VIẾT CHI TIẾT
 async function loadPost() {
     const postDetail = document.getElementById("postDetail");
 
@@ -14,13 +15,13 @@ async function loadPost() {
 
     const params = new URLSearchParams(window.location.search);
     const postId = params.get("id");
-    // Điều chỉnh đường dẫn quay lại theo nơi truy cập
-const backLink = document.querySelector(".post-back-link");
 
-if (backLink && params.get("from") === "teacher") {
-    backLink.href = "my-posts.html";
-    backLink.textContent = "← Quay lại bài viết của tôi";
-}
+    const backLink = document.querySelector(".post-back-link");
+
+    if (backLink && params.get("from") === "teacher") {
+        backLink.href = "my-posts.html";
+        backLink.textContent = "← Quay lại bài viết của tôi";
+    }
 
     if (!postId) {
         postDetail.innerHTML = "<p>Không tìm thấy mã bài viết.</p>";
@@ -73,18 +74,124 @@ if (backLink && params.get("from") === "teacher") {
         <div class="post-detail-content">
             ${post.content || ""}
         </div>
+
+        <div id="relatedPosts"></div>
     `;
 
-    // Nếu ảnh bìa không tải được, ẩn khung ảnh
-    const coverImage = postDetail.querySelector(".post-detail-cover img");
+    const coverImage = postDetail.querySelector(
+        ".post-detail-cover img"
+    );
 
     if (coverImage) {
         coverImage.addEventListener("error", function () {
             this.parentElement.remove();
         });
     }
+
+    // TẢI 3 BÀI VIẾT KHÁC
+    await loadRelatedPosts(postId);
 }
 
+
+// TẢI DANH SÁCH BÀI VIẾT KHÁC
+async function loadRelatedPosts(currentPostId) {
+    const container = document.getElementById("relatedPosts");
+
+    if (!container) return;
+
+    const { data: posts, error } = await supabaseClient
+        .from("posts")
+        .select("id, title, summary, created_at, cover_image")
+        .eq("status", "approved")
+        .neq("id", currentPostId)
+        .order("created_at", { ascending: false })
+        .limit(3);
+
+    if (error) {
+        console.error("Lỗi tải bài viết khác:", error);
+        return;
+    }
+
+    if (!posts || posts.length === 0) return;
+
+    const fromTeacher =
+        new URLSearchParams(window.location.search).get("from") === "teacher";
+
+    const articlesHTML = posts.map(post => {
+        const date = post.created_at
+            ? new Date(post.created_at).toLocaleDateString("vi-VN")
+            : "";
+
+        const imageHTML = post.cover_image
+            ? `
+                <img
+                    src="${escapeHTML(post.cover_image)}"
+                    alt="${escapeHTML(post.title)}"
+                    onerror="this.style.display='none'"
+                >
+            `
+            : `
+                <div class="related-post-placeholder">
+                    ANPHONGSÔ
+                </div>
+            `;
+
+        const url = new URL(window.location.href);
+        url.search = "";
+        url.searchParams.set("id", post.id);
+
+        if (fromTeacher) {
+            url.searchParams.set("from", "teacher");
+        }
+
+        return `
+            <a href="${escapeHTML(url.toString())}"
+               class="related-post-card">
+
+                <div class="related-post-image">
+                    ${imageHTML}
+                </div>
+
+                <div class="related-post-info">
+                    <span class="related-post-date">${date}</span>
+
+                    <h3>${escapeHTML(post.title || "Không có tiêu đề")}</h3>
+
+                    <span class="related-post-link">
+                        Đọc tiếp →
+                    </span>
+                </div>
+
+            </a>
+        `;
+    }).join("");
+
+    container.innerHTML = `
+        <section class="related-posts">
+
+            <div class="related-posts-heading">
+                <span class="related-posts-label">
+                    KHÁM PHÁ THÊM
+                </span>
+
+                <h2>Bài viết khác</h2>
+
+                <p>
+                    Tiếp tục theo dõi những tin tức và hoạt động
+                    khác từ Nhà Nội Trú Anphongsô.
+                </p>
+            </div>
+
+            <div class="related-posts-grid">
+                ${articlesHTML}
+            </div>
+
+        </section>
+    `;
+}
+
+
+// LÀM SẠCH NỘI DUNG HTML
 function escapeHTML(value) {
     return String(value || "").replace(/[&<>"']/g, char => ({
         "&": "&amp;",
