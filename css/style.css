@@ -3990,9 +3990,44 @@ body.admin-page {
 /* VÒNG TRÒN VÀ DẤU TÍCH */
 
 .success-animation {
+    position: relative;
     width: 100px;
     height: 100px;
     margin: 0 auto 22px;
+}
+
+.success-animation::before {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    background: #16A34A;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+}
+
+.success-modal.show .success-animation::before {
+    animation: successDotExpand 0.4s ease-out forwards;
+}
+
+@keyframes successDotExpand {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+
+    70% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
 }
 
 .success-checkmark {
@@ -4022,11 +4057,12 @@ body.admin-page {
 
 .success-checkmark.animate .success-circle {
     animation: drawSuccessCircle 0.8s ease forwards;
+    animation-delay: 0.35s;
 }
 
 .success-checkmark.animate .success-check {
     animation: drawSuccessCheck 0.5s ease forwards;
-    animation-delay: 0.75s;
+    animation-delay: 1.2s;
 }
 
 @keyframes drawSuccessCircle {
@@ -4103,13 +4139,29 @@ body.admin-page {
 
 /* HIỆU ỨNG XUẤT HIỆN NỘI DUNG */
 
-.success-modal-box h2,
-.success-user,
-.success-description,
-.success-loading,
+.success-modal-box h2 {
+    animation: successTextAppear 0.5s ease both;
+    animation-delay: 1.75s;
+}
+
+.success-user {
+    animation: successTextAppear 0.5s ease both;
+    animation-delay: 1.9s;
+}
+
+.success-description {
+    animation: successTextAppear 0.5s ease both;
+    animation-delay: 2.05s;
+}
+
+.success-loading {
+    animation: successTextAppear 0.5s ease both;
+    animation-delay: 2.2s;
+}
+
 .success-brand {
     animation: successTextAppear 0.5s ease both;
-    animation-delay: 0.3s;
+    animation-delay: 2.35s;
 }
 
 @keyframes successTextAppear {

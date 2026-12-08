@@ -103,15 +103,14 @@ function showLoginSuccess(fullName, role) {
              .classList.add("animate");
     });
 
-    // Chuyển trang theo vai trò
+        // Chuyển trang theo vai trò sau khi hoàn tất hiệu ứng
     setTimeout(() => {
         if (role === "admin") {
             window.location.href = "admin.html";
         } else {
             window.location.href = "teacher-dashboard.html";
         }
-    }, 2200);
-}
+    }, 3400);
 
 
 // Làm sạch tên người dùng
