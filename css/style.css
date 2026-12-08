@@ -4195,21 +4195,12 @@ body.admin-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .success-modal,
-    .success-modal-box,
-    .success-checkmark.animate .success-circle,
-    .success-checkmark.animate .success-check,
-    .success-modal-box h2,
-    .success-user,
-    .success-description,
-    .success-loading,
-    .success-brand {
-        animation: none;
+    .success-modal {
         transition: none;
     }
 
-    .success-circle,
-    .success-check {
-        stroke-dashoffset: 0;
+    .success-modal-box {
+        transition: none;
     }
 }
+
