@@ -285,9 +285,9 @@ async function loadStudents() {
     }
 
     const { data: students, error: studentError } = await supabaseClient
-        .from("students")
-        .select("id, student_code, full_name, date_of_birth, gender, status")
-        .in("id", studentIds);
+    .from("students")
+    .select("id, student_code, full_name, date_of_birth, gender, status, auth_user_id")
+    .in("id", studentIds);
 
     if (studentError) {
         console.error("Lỗi tải thông tin học sinh:", studentError);
@@ -360,22 +360,35 @@ function renderStudents() {
             cell.textContent = value;
 
             // Cột cuối dành cho các thao tác
-            if (index === 7) {
-                const editButton = document.createElement("button");
-                editButton.type = "button";
-                editButton.textContent = "Chỉnh sửa";
-                editButton.className = "student-action-edit";
-                editButton.dataset.studentId = student.id;
+if (index === 7) {
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.textContent = "Chỉnh sửa";
+    editButton.className = "student-action-edit";
+    editButton.dataset.studentId = student.id;
 
-                const transferButton = document.createElement("button");
-                transferButton.type = "button";
-                transferButton.textContent = "Chuyển lớp";
-                transferButton.className = "student-action-transfer";
-                transferButton.dataset.studentId = student.id;
+    const transferButton = document.createElement("button");
+    transferButton.type = "button";
+    transferButton.textContent = "Chuyển lớp";
+    transferButton.className = "student-action-transfer";
+    transferButton.dataset.studentId = student.id;
 
-                cell.appendChild(editButton);
-                cell.appendChild(transferButton);
-            }
+    const accountButton = document.createElement("button");
+    accountButton.type = "button";
+    accountButton.dataset.studentId = student.id;
+
+    if (student.auth_user_id) {
+        accountButton.textContent = "Đã cấp tài khoản";
+        accountButton.disabled = true;
+    } else {
+        accountButton.textContent = "Tạo tài khoản";
+        accountButton.className = "student-action-account";
+    }
+
+    cell.appendChild(editButton);
+    cell.appendChild(transferButton);
+    cell.appendChild(accountButton);
+}
 
             row.appendChild(cell);
         });
@@ -433,6 +446,81 @@ document.getElementById("studentList").addEventListener("click", (event) => {
 
     openTransferStudentModal(button.dataset.studentId);
 });
+// Xử lý tạo tài khoản học sinh
+document.getElementById("studentList").addEventListener(
+    "click",
+    async (event) => {
+        const button = event.target.closest(".student-action-account");
+
+        if (!button) return;
+
+        const studentId = button.dataset.studentId;
+
+        const student = allStudents.find(
+            item => item.id === studentId
+        );
+
+        if (!student) {
+            alert("Không tìm thấy thông tin học sinh.");
+            return;
+        }
+
+        const confirmed = window.confirm(
+            `Bạn có chắc chắn muốn tạo tài khoản cho học sinh ${student.full_name}?\n\n` +
+            `Tên đăng nhập: ${student.student_code}`
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+        button.textContent = "Đang tạo...";
+
+        try {
+            const { data, error } = await supabaseClient.functions.invoke(
+                "manage-students",
+                {
+                    body: {
+                        action: "create_account",
+                        student_id: studentId
+                    }
+                }
+            );
+
+            if (error) {
+                console.error("Lỗi gọi Edge Function:", error);
+                alert("Không thể tạo tài khoản: " + error.message);
+                return;
+            }
+
+            if (!data || !data.success) {
+                alert(
+                    data?.message ||
+                    "Không thể tạo tài khoản học sinh."
+                );
+                return;
+            }
+
+            await loadStudents();
+
+            alert(
+                "TẠO TÀI KHOẢN THÀNH CÔNG!\n\n" +
+                "Học sinh: " + data.student.full_name + "\n" +
+                "Tên đăng nhập: " + data.account.username + "\n" +
+                "Email: " + data.account.email + "\n" +
+                "Mật khẩu tạm: " + data.account.temporary_password + "\n\n" +
+                "Học sinh phải đổi mật khẩu khi đăng nhập lần đầu.\n\n" +
+                "Hãy lưu lại thông tin tài khoản này."
+            );
+
+        } catch (error) {
+            console.error("Lỗi tạo tài khoản:", error);
+            alert("Đã xảy ra lỗi khi tạo tài khoản.");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Tạo tài khoản";
+        }
+    }
+);
 
 // Mở biểu mẫu chuyển lớp
 function openTransferStudentModal(studentId) {
