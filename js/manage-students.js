@@ -378,12 +378,12 @@ if (index === 7) {
     accountButton.dataset.studentId = student.id;
 
     if (student.auth_user_id) {
-        accountButton.textContent = "Đã cấp tài khoản";
-        accountButton.disabled = true;
-    } else {
-        accountButton.textContent = "Tạo tài khoản";
-        accountButton.className = "student-action-account";
-    }
+    accountButton.textContent = "Cấp lại mật khẩu";
+    accountButton.className = "student-action-reset-password";
+} else {
+    accountButton.textContent = "Tạo tài khoản";
+    accountButton.className = "student-action-account";
+}
 
     cell.appendChild(editButton);
     cell.appendChild(transferButton);
@@ -622,7 +622,84 @@ document.getElementById("studentList").addEventListener(
         }
     }
 );
+// Xử lý cấp lại mật khẩu học sinh
+document.getElementById("studentList").addEventListener(
+    "click",
+    async (event) => {
+        const button = event.target.closest(
+            ".student-action-reset-password"
+        );
 
+        if (!button) return;
+
+        const studentId = button.dataset.studentId;
+
+        const student = allStudents.find(
+            item => item.id === studentId
+        );
+
+        if (!student) {
+            alert("Không tìm thấy thông tin học sinh.");
+            return;
+        }
+
+        const confirmed = window.confirm(
+            `Bạn có chắc chắn muốn cấp lại mật khẩu cho học sinh ${student.full_name}?\n\n` +
+            `Mã học sinh: ${student.student_code}\n\n` +
+            `Mật khẩu hiện tại sẽ bị thay thế và học sinh phải đổi mật khẩu khi đăng nhập lại.`
+        );
+
+        if (!confirmed) return;
+
+        button.disabled = true;
+        button.textContent = "Đang cấp lại...";
+
+        try {
+            const { data, error } =
+                await supabaseClient.functions.invoke(
+                    "manage-students",
+                    {
+                        body: {
+                            action: "reset_student_password",
+                            student_id: studentId
+                        }
+                    }
+                );
+
+            if (error) {
+                console.error("Lỗi cấp lại mật khẩu:", error);
+                alert("Không thể cấp lại mật khẩu: " + error.message);
+                return;
+            }
+
+            if (!data || !data.success) {
+                alert(
+                    data?.message ||
+                    "Không thể cấp lại mật khẩu học sinh."
+                );
+                return;
+            }
+
+            showStudentAccountModal({
+                student: data.student || student,
+                account: {
+                    username: data.account.username,
+                    email:
+                        `${data.account.username.toLowerCase()}@students.noitruanphongso.id.vn`,
+                    temporary_password:
+                        data.account.temporary_password
+                }
+            });
+
+        } catch (error) {
+            console.error("Lỗi hệ thống:", error);
+            alert("Đã xảy ra lỗi khi cấp lại mật khẩu.");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Cấp lại mật khẩu";
+        }
+    }
+);
 // Mở biểu mẫu chuyển lớp
 function openTransferStudentModal(studentId) {
     const student = allStudents.find(item => item.id === studentId);
