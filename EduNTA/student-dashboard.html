@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trang học sinh | EduNTA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="student-header">
+        <div class="student-brand">
+            <span class="brand-logo">E</span>
+            <div>
+                <h1>EduNTA</h1>
+                <p>NỀN TẢNG HỌC TẬP</p>
+            </div>
+        </div>
+
+        <div class="student-user">
+            <span id="studentName">Học sinh</span>
+            <button id="logoutButton" type="button">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="student-main">
+
+        <section class="welcome-section">
+            <p class="section-label">KHÔNG GIAN HỌC TẬP</p>
+            <h2>Xin chào, <span id="welcomeName">bạn</span>!</h2>
+            <p>Chúc bạn có một ngày học tập hiệu quả.</p>
+        </section>
+
+        <section class="student-section">
+            <h2>Không gian học tập</h2>
+
+            <div class="learning-grid">
+
+                <article class="learning-card">
+                    <div class="card-icon">01</div>
+                    <h3>Toán học</h3>
+                    <p>Kiến thức, bài học và tài liệu môn Toán.</p>
+                    <span>ĐANG PHÁT TRIỂN</span>
+                </article>
+
+                <article class="learning-card">
+                    <div class="card-icon">02</div>
+                    <h3>Ngữ văn</h3>
+                    <p>Bài học và tài liệu môn Ngữ văn.</p>
+                    <span>ĐANG PHÁT TRIỂN</span>
+                </article>
+
+                <article class="learning-card">
+                    <div class="card-icon">03</div>
+                    <h3>Tiếng Anh</h3>
+                    <p>Bài học và tài liệu môn Tiếng Anh.</p>
+                    <span>ĐANG PHÁT TRIỂN</span>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="student-section">
+            <h2>Thông tin học tập</h2>
+
+            <div class="information-card">
+                <p>Hệ thống học tập EduNTA</p>
+                <p>Chào mừng bạn đến với không gian học tập trực tuyến.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="student-footer">
+        © 2026 EduNTA – Nhà Nội Trú Anphongsô
+    </footer>
+
+    <!-- MODAL ĐỔI MẬT KHẨU -->
+    <div id="passwordModal" class="password-modal" hidden>
+        <div class="password-modal-content">
+
+            <div class="password-modal-header">
+                <span class="section-label">BẢO MẬT TÀI KHOẢN</span>
+                <h2>Đổi mật khẩu</h2>
+                <p>
+                    Đây là lần đăng nhập đầu tiên của bạn.
+                    Vui lòng đổi mật khẩu trước khi tiếp tục sử dụng hệ thống.
+                </p>
+            </div>
+
+            <form id="studentPasswordForm">
+
+                <div class="form-group">
+                    <label for="currentPassword">Mật khẩu hiện tại</label>
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">Mật khẩu mới</label>
+                    <input
+                        type="password"
+                        id="newPassword"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Xác nhận mật khẩu mới</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <p id="passwordMessage" role="alert" aria-live="polite"></p>
+
+                <button id="changePasswordButton" type="submit">
+                    Xác nhận đổi mật khẩu
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/student-dashboard.js"></script>
+
+</body>
+</html>

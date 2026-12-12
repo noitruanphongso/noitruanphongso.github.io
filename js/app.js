@@ -138,8 +138,12 @@ loginForm.addEventListener("submit", async function (event) {
         'button[type="submit"]'
     );
 
-    const email = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
+    const username = document.getElementById("username").value.trim();
+const password = document.getElementById("password").value;
+
+const email = username.includes("@")
+    ? username
+    : `${username}@students.noitruanphongso.id.vn`;
 
     if (submitButton) {
         submitButton.disabled = true;
@@ -180,14 +184,14 @@ loginForm.addEventListener("submit", async function (event) {
 
         // KIỂM TRA VAI TRÒ
         if (
-            profile.role !== "admin" &&
-            profile.role !== "teacher"
-        ) {
-            await supabaseClient.auth.signOut();
-
-            alert("Vai trò tài khoản không hợp lệ.");
-            return;
-        }
+    profile.role !== "admin" &&
+    profile.role !== "teacher" &&
+    profile.role !== "student"
+) {
+    await supabaseClient.auth.signOut();
+    alert("Vai trò tài khoản không hợp lệ.");
+    return;
+}
 
         console.log("Đăng nhập thành công!");
         console.log("Họ tên:", profile.full_name);
