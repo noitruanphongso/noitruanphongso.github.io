@@ -46,9 +46,12 @@ loginForm.addEventListener("submit", async function (event) {
     const password = passwordInput.value;
 
     // Chuyển mã học sinh thành email nội bộ.
-    const email = username.includes("@")
-        ? username
-        : `${username}@students.noitruanphongso.id.vn`;
+    if (!/^[a-zA-Z0-9._-]+$/.test(username)) {
+    throw new Error("Mã học sinh không hợp lệ.");
+}
+
+const email =
+    `${username.toLowerCase()}@students.noitruanphongso.id.vn`;
 
     submitButton.disabled = true;
     submitButton.textContent = "ĐANG ĐĂNG NHẬP...";
