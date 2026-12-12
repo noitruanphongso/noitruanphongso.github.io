@@ -4395,3 +4395,182 @@ button#openLogin.header-login:hover {
         height: 20px;
     }
 }
+/* =========================================
+   MODAL CẤP TÀI KHOẢN HỌC SINH
+========================================= */
+
+.student-account-modal {
+    max-width: 560px;
+    width: 95%;
+    padding: 32px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 15px 50px rgba(20, 43, 73, 0.18);
+}
+
+.account-success-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #e8f5ed;
+    color: #218653;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.student-account-modal h2 {
+    text-align: center;
+    color: #142B49;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.account-success-description {
+    text-align: center;
+    color: #687586;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.account-student-info {
+    padding: 16px 18px;
+    background: #f3f6fa;
+    border-left: 4px solid #B99A62;
+    border-radius: 8px;
+    margin-bottom: 22px;
+}
+
+.account-student-info span {
+    display: block;
+    color: #788596;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.account-student-info strong {
+    color: #142B49;
+    font-size: 18px;
+}
+
+.account-detail-group label {
+    display: block;
+    color: #526174;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 14px 0 7px;
+}
+
+.account-detail-box {
+    min-height: 46px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #e1e7ee;
+    border-radius: 7px;
+}
+
+.account-detail-box span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #142B49;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.account-detail-box button {
+    flex-shrink: 0;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 10px;
+    background: #e9eef5;
+    color: #142B49;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-detail-box button:hover {
+    background: #dce5f0;
+}
+
+.account-security-notice {
+    margin-top: 22px;
+    padding: 14px 16px;
+    background: #fff9eb;
+    border: 1px solid #ead9ae;
+    border-radius: 8px;
+}
+
+.account-security-notice strong {
+    color: #85651e;
+    font-size: 13px;
+}
+
+.account-security-notice p {
+    color: #756743;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 6px 0 0;
+}
+
+.account-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.account-modal-actions button {
+    flex: 1;
+    min-height: 44px;
+    border: none;
+    border-radius: 7px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#copyAllAccountInfo {
+    background: #edf1f6;
+    color: #142B49;
+}
+
+#closeStudentAccountModal {
+    background: #142B49;
+    color: #ffffff;
+}
+
+#closeStudentAccountModal:hover {
+    background: #203d60;
+}
+
+#accountModalMessage {
+    color: #218653;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .student-account-modal {
+        padding: 22px 17px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .account-modal-actions {
+        flex-direction: column;
+    }
+
+    .account-detail-box {
+        flex-wrap: wrap;
+    }
+}

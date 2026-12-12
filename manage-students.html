@@ -411,6 +411,84 @@
 
     </div>
 
+<!-- MODAL CẤP TÀI KHOẢN THÀNH CÔNG -->
+<div id="studentAccountModal" class="teacher-modal" hidden>
+
+    <div class="teacher-modal-content student-account-modal">
+
+        <div class="account-success-icon">
+            ✓
+        </div>
+
+        <h2>Cấp tài khoản thành công!</h2>
+
+        <p class="account-success-description">
+            Tài khoản học sinh đã được tạo trong hệ thống NTAnphongso.
+        </p>
+
+        <div class="account-student-info">
+            <span>HỌC SINH</span>
+            <strong id="accountStudentName">—</strong>
+        </div>
+
+        <div class="account-detail-group">
+
+            <label>Mã học sinh</label>
+            <div class="account-detail-box">
+                <span id="accountStudentCode">—</span>
+            </div>
+
+            <label>Tên đăng nhập</label>
+            <div class="account-detail-box">
+                <span id="accountUsername">—</span>
+                <button type="button" class="account-copy-button"
+                    data-copy="accountUsername">Sao chép</button>
+            </div>
+
+            <label>Email nội bộ</label>
+            <div class="account-detail-box">
+                <span id="accountEmail">—</span>
+                <button type="button" class="account-copy-button"
+                    data-copy="accountEmail">Sao chép</button>
+            </div>
+
+            <label>Mật khẩu tạm</label>
+            <div class="account-detail-box">
+                <span id="accountPassword">••••••••••</span>
+                <button type="button" id="toggleAccountPassword">
+                    Hiện
+                </button>
+                <button type="button" class="account-copy-button"
+                    data-copy="accountPassword">Sao chép</button>
+            </div>
+
+        </div>
+
+        <div class="account-security-notice">
+            <strong>Lưu ý bảo mật</strong>
+            <p>
+                Học sinh bắt buộc phải đổi mật khẩu khi đăng nhập lần đầu.
+                Vui lòng lưu lại thông tin tài khoản và cung cấp riêng cho học sinh.
+            </p>
+        </div>
+
+        <p id="accountModalMessage" role="status"></p>
+
+        <div class="account-modal-actions">
+
+            <button type="button" id="copyAllAccountInfo">
+                Sao chép toàn bộ thông tin
+            </button>
+
+            <button type="button" id="closeStudentAccountModal">
+                Hoàn tất
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 <script src="js/manage-students.js"></script>

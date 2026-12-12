@@ -446,6 +446,115 @@ document.getElementById("studentList").addEventListener("click", (event) => {
 
     openTransferStudentModal(button.dataset.studentId);
 });
+// =========================================
+// MODAL THÔNG TIN TÀI KHOẢN HỌC SINH
+// =========================================
+
+let currentAccountPassword = "";
+
+function showStudentAccountModal(data) {
+    document.getElementById("accountStudentName").textContent =
+        data.student.full_name || "—";
+
+    document.getElementById("accountStudentCode").textContent =
+        data.student.student_code || "—";
+
+    document.getElementById("accountUsername").textContent =
+        data.account.username || "—";
+
+    document.getElementById("accountEmail").textContent =
+        data.account.email || "—";
+
+    currentAccountPassword =
+        data.account.temporary_password || "";
+
+    document.getElementById("accountPassword").textContent =
+        "••••••••••";
+
+    document.getElementById("toggleAccountPassword").textContent =
+        "Hiện";
+
+    document.getElementById("accountModalMessage").textContent = "";
+
+    document.getElementById("studentAccountModal").hidden = false;
+}
+
+// Hiện hoặc ẩn mật khẩu
+document.getElementById("toggleAccountPassword").addEventListener(
+    "click",
+    () => {
+        const password = document.getElementById("accountPassword");
+        const button = document.getElementById("toggleAccountPassword");
+
+        if (button.textContent === "Hiện") {
+            password.textContent = currentAccountPassword;
+            button.textContent = "Ẩn";
+        } else {
+            password.textContent = "••••••••••";
+            button.textContent = "Hiện";
+        }
+    }
+);
+
+// Sao chép từng thông tin
+document.querySelectorAll(".account-copy-button").forEach(button => {
+    button.addEventListener("click", async () => {
+        const element = document.getElementById(button.dataset.copy);
+        const value = button.dataset.copy === "accountPassword"
+            ? currentAccountPassword
+            : element.textContent;
+
+        try {
+            await navigator.clipboard.writeText(value);
+
+            document.getElementById("accountModalMessage").textContent =
+                "Đã sao chép thông tin thành công!";
+
+        } catch (error) {
+            document.getElementById("accountModalMessage").textContent =
+                "Không thể sao chép. Vui lòng thử lại.";
+        }
+    });
+});
+
+// Sao chép toàn bộ thông tin tài khoản
+document.getElementById("copyAllAccountInfo").addEventListener(
+    "click",
+    async () => {
+        const information =
+            "THÔNG TIN TÀI KHOẢN HỌC SINH\n\n" +
+            "Học sinh: " +
+            document.getElementById("accountStudentName").textContent + "\n" +
+            "Mã học sinh: " +
+            document.getElementById("accountStudentCode").textContent + "\n" +
+            "Tên đăng nhập: " +
+            document.getElementById("accountUsername").textContent + "\n" +
+            "Email: " +
+            document.getElementById("accountEmail").textContent + "\n" +
+            "Mật khẩu tạm: " + currentAccountPassword + "\n\n" +
+            "Học sinh phải đổi mật khẩu khi đăng nhập lần đầu.";
+
+        try {
+            await navigator.clipboard.writeText(information);
+
+            document.getElementById("accountModalMessage").textContent =
+                "Đã sao chép toàn bộ thông tin tài khoản!";
+
+        } catch (error) {
+            document.getElementById("accountModalMessage").textContent =
+                "Không thể sao chép thông tin.";
+        }
+    }
+);
+
+// Đóng modal
+document.getElementById("closeStudentAccountModal").addEventListener(
+    "click",
+    () => {
+        document.getElementById("studentAccountModal").hidden = true;
+        currentAccountPassword = "";
+    }
+);
 // Xử lý tạo tài khoản học sinh
 document.getElementById("studentList").addEventListener(
     "click",
@@ -502,15 +611,7 @@ document.getElementById("studentList").addEventListener(
 
             await loadStudents();
 
-            alert(
-                "TẠO TÀI KHOẢN THÀNH CÔNG!\n\n" +
-                "Học sinh: " + data.student.full_name + "\n" +
-                "Tên đăng nhập: " + data.account.username + "\n" +
-                "Email: " + data.account.email + "\n" +
-                "Mật khẩu tạm: " + data.account.temporary_password + "\n\n" +
-                "Học sinh phải đổi mật khẩu khi đăng nhập lần đầu.\n\n" +
-                "Hãy lưu lại thông tin tài khoản này."
-            );
+            showStudentAccountModal(data);
 
         } catch (error) {
             console.error("Lỗi tạo tài khoản:", error);
