@@ -252,3 +252,40 @@ navigationItems.forEach(item => {
 // 6. KHỞI ĐỘNG TRANG HỌC SINH
 
 initializeStudentDashboard();
+// ==========================================
+// 8. HIỆU ỨNG TÊN LỬA BAY VÚT NGANG QUA
+// ==========================================
+
+function startCosmicRocket() {
+    const rocket = document.getElementById("cosmicRocket");
+    if (!rocket) return;
+
+    function launchRocket() {
+        // Reset trạng thái cũ
+        rocket.classList.remove("fly");
+        void rocket.offsetWidth; // Ép trình duyệt khởi động lại animation
+
+        // Chọn độ cao xuất phát ngẫu nhiên (từ 15% đến 80% màn hình)
+        const startTop = Math.floor(Math.random() * 65) + 15;
+        // Chọn độ lệch bay chéo lên hoặc chéo xuống (-220px đến +180px)
+        const deltaY = Math.floor(Math.random() * 400) - 220;
+        // Tính góc nghiêng mũi tên lửa khớp với quỹ đạo bay
+        const angle = Math.atan2(deltaY, window.innerWidth) * (180 / Math.PI);
+
+        rocket.style.top = `${startTop}%`;
+        rocket.style.setProperty("--rocket-dy", `${deltaY}px`);
+        rocket.style.setProperty("--rocket-angle", `${angle.toFixed(1)}deg`);
+
+        // Kích hoạt bay vút
+        rocket.classList.add("fly");
+
+        // Lên lịch cho lần phóng tiếp theo ngẫu nhiên sau 10 đến 18 giây
+        const nextDelay = Math.floor(Math.random() * 8000) + 10000;
+        setTimeout(launchRocket, nextDelay);
+    }
+
+    // Phóng chiếc đầu tiên sau 3 giây kể từ khi vào trang
+    setTimeout(launchRocket, 3000);
+}
+
+startCosmicRocket();
