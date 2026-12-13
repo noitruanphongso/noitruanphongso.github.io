@@ -660,7 +660,6 @@
             const star = document.createElement("div");
             star.className = "edunta-shooting-star";
 
-            // Xuất phát từ phía trên hoặc bên trái màn hình để bay chéo xuống góc phải
             const startX = Math.random() * (window.innerWidth * 0.85) - 120;
             const startY = Math.random() * (window.innerHeight * 0.45) - 40;
             const length = Math.floor(Math.random() * 90) + 130;
@@ -676,20 +675,142 @@
         }
 
         function triggerMeteorShower() {
-            // Mỗi đợt mưa sao băng gồm 3 đến 5 ngôi sao bay nối tiếp lệch nhịp
             const count = Math.floor(Math.random() * 3) + 3;
             for (let i = 0; i < count; i++) {
                 setTimeout(spawnSingleShootingStar, i * (Math.floor(Math.random() * 250) + 180));
             }
 
-            // Lên lịch cho đợt mưa sao băng tiếp theo sau 9 - 15 giây
             const nextShower = Math.floor(Math.random() * 6000) + 9000;
             setTimeout(triggerMeteorShower, nextShower);
         }
 
+        // ==========================================
+        // HỆ THỐNG ĐĨA BAY UFO (BAY MỌI HƯỚNG & DỪNG BẤT CỨ ĐÂU)
+        // ==========================================
+        const UFO_VALUES = ["SỨC KHOẺ", "NHÂN BẢN", "TRI THỨC", "KỸ NĂNG", "ĐỨC TIN"];
+
+        function getRandomPerimeterPoint() {
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+            const edge = Math.floor(Math.random() * 4); // 0: Trên, 1: Phải, 2: Dưới, 3: Trái
+            const pad = 130;
+
+            if (edge === 0) return { x: Math.random() * W, y: -pad };
+            if (edge === 1) return { x: W + pad, y: Math.random() * H };
+            if (edge === 2) return { x: Math.random() * W, y: H + pad };
+            return { x: -pad, y: Math.random() * H };
+        }
+
+        function launchUfo() {
+            const ufo = document.createElement("div");
+            ufo.className = "edunta-ufo";
+
+            const dome = document.createElement("div");
+            dome.className = "edunta-ufo-dome";
+
+            const body = document.createElement("div");
+            body.className = "edunta-ufo-body";
+            for (let i = 0; i < 4; i++) {
+                const light = document.createElement("span");
+                light.className = "edunta-ufo-light";
+                body.appendChild(light);
+            }
+
+            const beam = document.createElement("div");
+            beam.className = "edunta-ufo-beam";
+
+            const wordEl = document.createElement("span");
+            wordEl.className = "edunta-ufo-word";
+            wordEl.textContent = UFO_VALUES[Math.floor(Math.random() * UFO_VALUES.length)];
+            beam.appendChild(wordEl);
+
+            ufo.appendChild(dome);
+            ufo.appendChild(body);
+            ufo.appendChild(beam);
+            stage.appendChild(ufo);
+
+            const W = window.innerWidth;
+            const H = window.innerHeight;
+
+            // 1. Điểm xuất phát từ bất kỳ cạnh nào quanh màn hình
+            const start = getRandomPerimeterPoint();
+            let ux = start.x;
+            let uy = start.y;
+
+            // 2. Điểm dừng ngẫu nhiên ở BẤT CỨ ĐÂU trên màn hình (chừa khoảng cho tia sáng bên dưới)
+            const targetX = Math.random() * (W - 220) + 60;
+            const targetY = Math.random() * (H - 250) + 40;
+
+            // 3. Điểm thoát ra cũng chọn ngẫu nhiên ở bất kỳ cạnh nào
+            const exit = getRandomPerimeterPoint();
+
+            const shouldStop = Math.random() < 0.7; // 70% dừng lại chiếu sáng, 30% bay vút qua luôn
+            let state = "FLY_IN"; // FLY_IN -> HOVER_BEAM -> FLY_OUT
+
+            const inAngle = Math.atan2(targetY - ux ? targetY - uy : 1, targetX - ux);
+            const inSpeed = 4.4;
+            let vx = Math.cos(inAngle) * inSpeed;
+            let vy = Math.sin(inAngle) * inSpeed;
+
+            function animateUfo() {
+                if (state === "FLY_IN") {
+                    ux += vx;
+                    uy += vy;
+
+                    const distToTarget = Math.hypot(targetX - ux, targetY - uy);
+                    const tilt = Math.max(-10, Math.min(10, vx * 2.2));
+                    ufo.style.transform = `translate3d(${ux}px, ${uy}px, 0) rotate(${tilt}deg)`;
+
+                    if (distToTarget <= inSpeed * 1.5) {
+                        ux = targetX;
+                        uy = targetY;
+
+                        // Tính hướng bay thoát ngẫu nhiên
+                        const outAngle = Math.atan2(exit.y - uy, exit.x - ux);
+                        const outSpeed = 5.6;
+                        vx = Math.cos(outAngle) * outSpeed;
+                        vy = Math.sin(outAngle) * outSpeed;
+
+                        if (shouldStop) {
+                            state = "HOVER_BEAM";
+                            ufo.style.transform = `translate3d(${ux}px, ${uy}px, 0) rotate(0deg)`;
+
+                            setTimeout(() => beam.classList.add("active"), 180);
+
+                            setTimeout(() => {
+                                beam.classList.remove("active");
+                                setTimeout(() => {
+                                    state = "FLY_OUT";
+                                }, 350);
+                            }, 3200);
+                        } else {
+                            state = "FLY_OUT";
+                        }
+                    }
+                } else if (state === "FLY_OUT") {
+                    ux += vx;
+                    uy += vy;
+                    const tilt = Math.max(-12, Math.min(12, vx * 2.2));
+                    ufo.style.transform = `translate3d(${ux}px, ${uy}px, 0) rotate(${tilt}deg)`;
+
+                    // Khi bay ra ngoài màn hình theo bất kỳ hướng nào
+                    if (ux < -180 || ux > W + 180 || uy < -180 || uy > H + 180) {
+                        ufo.remove();
+                        const nextUfoDelay = Math.floor(Math.random() * 6000) + 8000;
+                        setTimeout(launchUfo, nextUfoDelay);
+                        return;
+                    }
+                }
+
+                requestAnimationFrame(animateUfo);
+            }
+
+            requestAnimationFrame(animateUfo);
+        }
+
         setTimeout(launchRocket, 1200);
-        // Đợt mưa sao băng đầu tiên xuất hiện sau 3 giây
         setTimeout(triggerMeteorShower, 3000);
+        setTimeout(launchUfo, 4000);
     })();
     </script>
 
