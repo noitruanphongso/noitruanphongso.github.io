@@ -5410,3 +5410,33 @@ button#openLogin.header-login:hover {
 .learning-card p {
     color: rgba(255, 255, 255, 0.9) !important;
 }
+/* HIỆU ỨNG CHUYỂN ĐỘNG CHO CÁC CHỮ NỀN COSMIC */
+@keyframes eduntaCosmicFloat {
+    0% {
+        transform: translate3d(0px, 0px, 0px) rotate(-1.5deg);
+    }
+    50% {
+        transform: translate3d(22px, -25px, 0px) rotate(1.5deg);
+    }
+    100% {
+        transform: translate3d(-15px, -40px, 0px) rotate(-1deg);
+    }
+}
+
+.cosmic-background .cosmic-word {
+    display: inline-block;
+    will-change: transform;
+    animation: eduntaCosmicFloat 14s ease-in-out infinite alternate !important;
+}
+
+/* Tạo độ trễ khác nhau để các chữ bay lệch nhịp tự nhiên */
+.cosmic-background .word-1  { animation-duration: 13s !important; animation-delay: 0s !important; }
+.cosmic-background .word-2  { animation-duration: 16s !important; animation-delay: -2s !important; }
+.cosmic-background .word-3  { animation-duration: 14s !important; animation-delay: -4s !important; }
+.cosmic-background .word-4  { animation-duration: 17s !important; animation-delay: -6s !important; }
+.cosmic-background .word-5  { animation-duration: 15s !important; animation-delay: -8s !important; }
+.cosmic-background .word-6  { animation-duration: 18s !important; animation-delay: -3s !important; }
+.cosmic-background .word-7  { animation-duration: 14s !important; animation-delay: -5s !important; }
+.cosmic-background .word-8  { animation-duration: 16s !important; animation-delay: -7s !important; }
+.cosmic-background .word-9  { animation-duration: 15s !important; animation-delay: -9s !important; }
+.cosmic-background .word-10 { animation-duration: 17s !important; animation-delay: -1s !important; }
