@@ -1198,3 +1198,146 @@ body {
     font-size: 15px;
     font-weight: 600;
 }
+/* =========================================
+   EDUNTA - ANIMATED WELCOME BANNER
+========================================= */
+
+.welcome-content {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+/* CHỮ E BÊN TRÁI */
+
+.welcome-decoration {
+    order: -1;
+    width: 210px;
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.welcome-symbol {
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Georgia, serif;
+    font-size: 160px;
+    font-weight: bold;
+    line-height: 1;
+
+    color: #E8CE91;
+
+    text-shadow:
+        0 0 10px rgba(232,206,145,.8),
+        0 0 30px rgba(232,206,145,.7),
+        0 0 60px rgba(232,206,145,.5);
+
+    animation:
+        eduntaEGlow 3s ease-in-out infinite,
+        eduntaEFloat 4s ease-in-out infinite;
+}
+
+.welcome-decoration span {
+    color: #E8CE91;
+    font-size: 9px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+/* HIỆU ỨNG PHÁT SÁNG */
+
+@keyframes eduntaEGlow {
+    0%, 100% {
+        text-shadow:
+            0 0 10px rgba(232,206,145,.5),
+            0 0 25px rgba(232,206,145,.4),
+            0 0 45px rgba(232,206,145,.3);
+    }
+
+    50% {
+        text-shadow:
+            0 0 15px rgba(255,239,190,1),
+            0 0 40px rgba(255,215,120,.9),
+            0 0 80px rgba(255,190,70,.7),
+            0 0 110px rgba(255,190,70,.4);
+    }
+}
+
+/* CHUYỂN ĐỘNG NHẸ */
+
+@keyframes eduntaEFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* LỜI CHÀO */
+
+.welcome-text h2 {
+    font-size: 42px;
+    line-height: 1.4;
+}
+
+.welcome-text h2 span {
+    color: #E8CE91;
+}
+
+/* ÁNH SÁNG NỀN CHUYỂN ĐỘNG */
+
+.welcome-section {
+    background-size: 200% 200%;
+    animation: eduntaBackground 8s ease infinite;
+}
+
+@keyframes eduntaBackground {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .welcome-content {
+        grid-template-columns: 105px 1fr;
+        gap: 15px;
+    }
+
+    .welcome-decoration {
+        display: flex;
+        width: 105px;
+        height: 130px;
+    }
+
+    .welcome-symbol {
+        width: 100px;
+        height: 100px;
+        font-size: 90px;
+    }
+
+    .welcome-decoration span {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .welcome-text h2 {
+        font-size: 27px;
+    }
+}
