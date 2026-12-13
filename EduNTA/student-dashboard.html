@@ -453,11 +453,10 @@
         document.body.appendChild(stage);
 
         const meteors = [];
-        const MAX_METEORS = 4; // Giữ tối đa 4 viên để không gian thoáng đãng
+        const MAX_METEORS = 3; // Giảm còn 3 viên để khoảng không rộng hơn, khó vô tình trúng hơn
 
-        // Tìm tọa độ ngẫu nhiên khắp màn hình nhưng không đứng gần viên khác
         function getSpacedPosition(size) {
-            const minDistance = 240; // Khoảng cách tối thiểu giữa 2 thiên thạch (px)
+            const minDistance = 280;
             let x, y;
 
             for (let attempt = 0; attempt < 25; attempt++) {
@@ -480,7 +479,7 @@
             const el = document.createElement("div");
             el.className = "edunta-meteor";
 
-            const size = Math.floor(Math.random() * 22) + 34;
+            const size = Math.floor(Math.random() * 20) + 34;
             const pos = getSpacedPosition(size);
 
             el.style.width = size + "px";
@@ -493,7 +492,6 @@
 
             stage.appendChild(el);
 
-            // Hiệu ứng hiện dần mềm mại
             requestAnimationFrame(() => {
                 el.style.opacity = "1";
                 el.style.transform = "scale(1)";
@@ -504,9 +502,8 @@
             return m;
         }
 
-        // Cho xuất hiện rải rác ngẫu nhiên từng viên một
         for (let i = 0; i < MAX_METEORS; i++) {
-            const randomAppearDelay = i * 1800 + Math.floor(Math.random() * 1200);
+            const randomAppearDelay = i * 2000 + Math.floor(Math.random() * 1200);
             setTimeout(spawnMeteor, randomAppearDelay);
         }
 
@@ -532,8 +529,8 @@
 
             const greeting = document.createElement("div");
             greeting.className = "edunta-greeting";
-            greeting.textContent = "Hello Nội Trú Anphongsô";
-            const safeX = Math.min(Math.max(x, 180), window.innerWidth - 180);
+            greeting.textContent = "Nội Trú Angphongsô";
+            const safeX = Math.min(Math.max(x, 160), window.innerWidth - 160);
             greeting.style.left = safeX + "px";
             greeting.style.top = y + "px";
             stage.appendChild(greeting);
@@ -551,12 +548,11 @@
             let rx = -80;
             let ry = Math.random() * (window.innerHeight - 200) + 100;
 
-            // Chỉ nhắm vào những thiên thạch nằm đủ xa mép trái (x > 250px) để thấy tên lửa bay
             const activeMeteors = meteors.filter(m => m.active && m.x > 250);
-            let vy = (Math.random() - 0.5) * 3.2;
+            let vy = (Math.random() - 0.5) * 3.8;
 
-            // 45% tỷ lệ khóa mục tiêu -> cân bằng giữa bắn trúng và bay trượt qua
-            if (activeMeteors.length > 0 && Math.random() < 0.45) {
+            // Giảm tỷ lệ khóa mục tiêu xuống 25% để bắn trượt nhiều hơn bắn trúng
+            if (activeMeteors.length > 0 && Math.random() < 0.25) {
                 const target = activeMeteors[Math.floor(Math.random() * activeMeteors.length)];
                 const tx = target.x + target.size / 2;
                 const ty = target.y + target.size / 2;
@@ -580,16 +576,15 @@
                     const mx = m.x + m.size / 2;
                     const my = m.y + m.size / 2;
 
-                    // Vùng va chạm gọn sát thân thiên thạch để tránh vô tình chạm sớm
-                    if (Math.hypot(noseX - mx, noseY - my) < m.size * 0.48) {
+                    // Thu gọn vùng va chạm để chỉ nổ khi mũi tên lửa chạm thật sự vào thiên thạch
+                    if (Math.hypot(noseX - mx, noseY - my) < m.size * 0.42) {
                         m.active = false;
                         m.el.style.opacity = "0";
                         m.el.style.transform = "scale(0)";
                         rocket.remove();
                         triggerExplosion(mx, my);
 
-                        // Thiên thạch mới mọc lại sau khoảng thời gian ngẫu nhiên (3 - 7 giây)
-                        const respawnDelay = Math.floor(Math.random() * 4000) + 3000;
+                        const respawnDelay = Math.floor(Math.random() * 4000) + 3500;
                         setTimeout(() => {
                             m.el.remove();
                             const idx = meteors.indexOf(m);
