@@ -45,13 +45,45 @@ loginForm.addEventListener("submit", async function (event) {
     const username = document.getElementById("username").value.trim();
     const password = passwordInput.value;
 
-    // Chuyển mã học sinh thành email nội bộ.
-    if (!/^[a-zA-Z0-9._-]+$/.test(username)) {
-    throw new Error("Mã học sinh không hợp lệ.");
-}
+    // Xác định email đăng nhập
+let email;
 
-const email =
-    `${username.toLowerCase()}@students.noitruanphongso.id.vn`;
+if (username.includes("@")) {
+    email = username.toLowerCase();
+} else {
+    // Tra cứu số báo danh
+    const { data: enrollment, error: enrollmentError } =
+        await supabaseClient
+            .from("student_enrollments")
+            .select("student_id")
+            .eq("exam_number", username)
+            .eq("academic_year", "2026-2027")
+            .maybeSingle();
+
+    if (enrollmentError) {
+        throw new Error("Không thể tra cứu thông tin học sinh.");
+    }
+
+    if (!enrollment) {
+        throw new Error("Không tìm thấy học sinh với số báo danh này.");
+    }
+
+    // Lấy mã hồ sơ và tài khoản Auth
+    const { data: student, error: studentError } =
+        await supabaseClient
+            .from("students")
+            .select("student_code, auth_user_id")
+            .eq("id", enrollment.student_id)
+            .maybeSingle();
+
+    if (studentError || !student || !student.auth_user_id) {
+        throw new Error("Tài khoản học sinh chưa được thiết lập.");
+    }
+
+    email =
+        `${student.student_code.toLowerCase()}@students.noitruanphongso.id.vn`;
+        console.log("Email đăng nhập:", email);
+}
 
     submitButton.disabled = true;
     submitButton.textContent = "ĐANG ĐĂNG NHẬP...";
