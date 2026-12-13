@@ -453,30 +453,62 @@
         document.body.appendChild(stage);
 
         const meteors = [];
-        const METEOR_COUNT = 6;
+        const MAX_METEORS = 4; // Giữ tối đa 4 viên để không gian thoáng đãng
+
+        // Tìm tọa độ ngẫu nhiên khắp màn hình nhưng không đứng gần viên khác
+        function getSpacedPosition(size) {
+            const minDistance = 240; // Khoảng cách tối thiểu giữa 2 thiên thạch (px)
+            let x, y;
+
+            for (let attempt = 0; attempt < 25; attempt++) {
+                x = Math.random() * (window.innerWidth - 160) + 80;
+                y = Math.random() * (window.innerHeight - 200) + 100;
+
+                const tooClose = meteors.some(m => {
+                    if (!m.active) return false;
+                    return Math.hypot(x - m.x, y - m.y) < minDistance;
+                });
+
+                if (!tooClose) break;
+            }
+            return { x, y };
+        }
 
         function spawnMeteor() {
+            if (meteors.filter(m => m.active).length >= MAX_METEORS) return;
+
             const el = document.createElement("div");
             el.className = "edunta-meteor";
 
-            const size = Math.floor(Math.random() * 24) + 38;
-            // Đặt thiên thạch nằm ở nửa phải và vùng giữa màn hình để tên lửa có quãng đường bay dài
-            const x = Math.random() * (window.innerWidth * 0.65) + (window.innerWidth * 0.25);
-            const y = Math.random() * (window.innerHeight - 220) + 110;
+            const size = Math.floor(Math.random() * 22) + 34;
+            const pos = getSpacedPosition(size);
 
             el.style.width = size + "px";
             el.style.height = size + "px";
-            el.style.left = x + "px";
-            el.style.top = y + "px";
+            el.style.left = pos.x + "px";
+            el.style.top = pos.y + "px";
+            el.style.opacity = "0";
+            el.style.transform = "scale(0.3)";
             el.style.animationDuration = (Math.floor(Math.random() * 8) + 10) + "s";
 
             stage.appendChild(el);
-            const m = { el, x, y, size, active: true };
+
+            // Hiệu ứng hiện dần mềm mại
+            requestAnimationFrame(() => {
+                el.style.opacity = "1";
+                el.style.transform = "scale(1)";
+            });
+
+            const m = { el, x: pos.x, y: pos.y, size, active: true };
             meteors.push(m);
             return m;
         }
 
-        for (let i = 0; i < METEOR_COUNT; i++) spawnMeteor();
+        // Cho xuất hiện rải rác ngẫu nhiên từng viên một
+        for (let i = 0; i < MAX_METEORS; i++) {
+            const randomAppearDelay = i * 1800 + Math.floor(Math.random() * 1200);
+            setTimeout(spawnMeteor, randomAppearDelay);
+        }
 
         function triggerExplosion(x, y) {
             const blast = document.createElement("div");
@@ -515,13 +547,16 @@
             rocket.className = "edunta-rocket";
             stage.appendChild(rocket);
 
-            const vx = 5.5; // Tốc độ vừa phải để nhìn rõ thân tên lửa và đuôi lửa
+            const vx = 5.5;
             let rx = -80;
             let ry = Math.random() * (window.innerHeight - 200) + 100;
-            const activeMeteors = meteors.filter(m => m.active);
-            let vy = (Math.random() - 0.5) * 2.5;
 
-            if (activeMeteors.length > 0 && Math.random() < 0.85) {
+            // Chỉ nhắm vào những thiên thạch nằm đủ xa mép trái (x > 250px) để thấy tên lửa bay
+            const activeMeteors = meteors.filter(m => m.active && m.x > 250);
+            let vy = (Math.random() - 0.5) * 3.2;
+
+            // 45% tỷ lệ khóa mục tiêu -> cân bằng giữa bắn trúng và bay trượt qua
+            if (activeMeteors.length > 0 && Math.random() < 0.45) {
                 const target = activeMeteors[Math.floor(Math.random() * activeMeteors.length)];
                 const tx = target.x + target.size / 2;
                 const ty = target.y + target.size / 2;
@@ -545,28 +580,31 @@
                     const mx = m.x + m.size / 2;
                     const my = m.y + m.size / 2;
 
-                    if (Math.hypot(noseX - mx, noseY - my) < m.size * 0.65 + 16) {
+                    // Vùng va chạm gọn sát thân thiên thạch để tránh vô tình chạm sớm
+                    if (Math.hypot(noseX - mx, noseY - my) < m.size * 0.48) {
                         m.active = false;
                         m.el.style.opacity = "0";
                         m.el.style.transform = "scale(0)";
                         rocket.remove();
                         triggerExplosion(mx, my);
 
+                        // Thiên thạch mới mọc lại sau khoảng thời gian ngẫu nhiên (3 - 7 giây)
+                        const respawnDelay = Math.floor(Math.random() * 4000) + 3000;
                         setTimeout(() => {
                             m.el.remove();
                             const idx = meteors.indexOf(m);
                             if (idx > -1) meteors.splice(idx, 1);
                             spawnMeteor();
-                        }, 3500);
+                        }, respawnDelay);
 
-                        setTimeout(launchRocket, 4000);
+                        setTimeout(launchRocket, Math.floor(Math.random() * 3000) + 3500);
                         return;
                     }
                 }
 
                 if (rx > window.innerWidth + 180) {
                     rocket.remove();
-                    setTimeout(launchRocket, 3500);
+                    setTimeout(launchRocket, Math.floor(Math.random() * 3000) + 3500);
                     return;
                 }
                 requestAnimationFrame(animateFlight);
@@ -574,8 +612,7 @@
             requestAnimationFrame(animateFlight);
         }
 
-        // Phóng chiếc đầu tiên ngay sau 0.8 giây
-        setTimeout(launchRocket, 800);
+        setTimeout(launchRocket, 1200);
     })();
     </script>
 
