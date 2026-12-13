@@ -4653,3 +4653,701 @@ button#openLogin.header-login:hover {
         font-size: 24px;
     }
 }
+/* =========================================================
+   EDUNTA STUDENT DASHBOARD - RAINBOW GALAXY & VIBRANT UI
+========================================================= */
+
+/* 1. NỀN THIÊN HÀ CẦU VỒNG RỰC RỠ (RAINBOW GALAXY) */
+.cosmic-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background: 
+        radial-gradient(circle at 12% 18%, rgba(255, 0, 128, 0.35), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(0, 210, 255, 0.38), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(121, 40, 202, 0.32), transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(255, 196, 0, 0.28), transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(0, 245, 160, 0.30), transparent 45%),
+        linear-gradient(135deg, #090617 0%, #140B33 48%, #0B1938 100%);
+    background-size: 140% 140%;
+    animation: galaxyShift 16s ease-in-out infinite alternate;
+}
+
+@keyframes galaxyShift {
+    0%   { background-position: 0% 0%; }
+    50%  { background-position: 50% 100%; }
+    100% { background-position: 100% 20%; }
+}
+
+/* Bầu trời sao lấp lánh đa tầng */
+.cosmic-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 15% 25%, #FFFFFF, transparent),
+        radial-gradient(2.5px 2.5px at 32% 68%, #00F5D4, transparent),
+        radial-gradient(2px 2px at 58% 18%, #FFD166, transparent),
+        radial-gradient(3px 3px at 74% 52%, #FF6B9D, transparent),
+        radial-gradient(2px 2px at 88% 82%, #72EFDD, transparent),
+        radial-gradient(1.5px 1.5px at 42% 88%, #FFFFFF, transparent),
+        radial-gradient(2px 2px at 66% 36%, #C77DFF, transparent);
+    background-size: 320px 320px;
+    animation: starsTwinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes starsTwinkle {
+    0%   { opacity: 0.55; transform: scale(1); }
+    100% { opacity: 1;    transform: scale(1.03); }
+}
+
+/* Chữ bay phát sáng đa sắc */
+.cosmic-word {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    letter-spacing: 4px;
+    user-select: none;
+    white-space: nowrap;
+    background: linear-gradient(90deg, rgba(255, 107, 157, 0.16), rgba(0, 245, 212, 0.16), rgba(255, 209, 102, 0.16));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 12px rgba(155, 93, 229, 0.25));
+    animation: cosmicWordFloat 18s ease-in-out infinite alternate;
+}
+
+.word-1  { top: 7%;  left: 5%;  font-size: 46px; animation-delay: 0s; }
+.word-2  { top: 16%; right: 7%; font-size: 34px; animation-delay: -2s; }
+.word-3  { top: 32%; left: 10%; font-size: 30px; animation-delay: -4s; }
+.word-4  { top: 45%; right: 9%; font-size: 38px; animation-delay: -6s; }
+.word-5  { top: 60%; left: 4%;  font-size: 52px; animation-delay: -8s; }
+.word-6  { top: 73%; right: 14%;font-size: 32px; animation-delay: -10s; }
+.word-7  { top: 84%; left: 18%; font-size: 36px; animation-delay: -12s; }
+.word-8  { top: 24%; left: 45%; font-size: 28px; animation-delay: -3s; }
+.word-9  { top: 66%; left: 48%; font-size: 44px; animation-delay: -7s; }
+.word-10 { top: 89%; right: 5%; font-size: 30px; animation-delay: -11s; }
+
+@keyframes cosmicWordFloat {
+    0%   { transform: translate3d(0, 0, 0) rotate(-1deg); }
+    100% { transform: translate3d(18px, -22px, 0) rotate(1.5deg); }
+}
+
+/* Đưa toàn bộ nội dung nổi lên trên nền thiên hà */
+.student-header,
+.student-navigation,
+.student-main,
+.student-footer {
+    position: relative;
+    z-index: 2;
+}
+
+/* 2. HEADER KÍNH MỜ PHÁT SÁNG */
+.student-header {
+    background: rgba(15, 12, 41, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 16px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.student-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FF0080 0%, #7928CA 50%, #00DFD8 100%);
+    color: #FFFFFF;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 22px rgba(121, 40, 202, 0.65);
+    animation: logoPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes logoPulse {
+    0%   { box-shadow: 0 0 16px rgba(255, 0, 128, 0.6); }
+    100% { box-shadow: 0 0 26px rgba(0, 223, 216, 0.75); }
+}
+
+.student-brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #FFFFFF, #72EFDD, #FFD166);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.student-brand p {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: #00F5D4;
+    margin: 3px 0 0;
+}
+
+.student-user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+#studentName {
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 245, 212, 0.45);
+    box-shadow: 0 0 15px rgba(0, 245, 212, 0.18);
+}
+
+#logoutButton {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FF416C, #FF4B2B);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255, 65, 108, 0.45);
+    transition: all 0.25s ease;
+}
+
+#logoutButton:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 22px rgba(255, 75, 43, 0.7);
+}
+
+/* 3. THANH ĐIỀU HƯỚNG 5 TAB NEON RỰC RỠ */
+.student-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(18, 15, 52, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.student-nav-item {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: #E2E8F0;
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.student-nav-item:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    border-color: rgba(0, 245, 212, 0.6);
+    transform: translateY(-2px);
+}
+
+.student-nav-item.active {
+    background: linear-gradient(135deg, #FF0080 0%, #7928CA 50%, #0070F3 100%);
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: 0 4px 20px rgba(121, 40, 202, 0.65);
+}
+
+/* 4. NỘI DUNG CHÍNH & BANNER CHÀO MỪNG CẦU VỒNG */
+.student-main {
+    max-width: 1180px;
+    margin: 34px auto 65px;
+    padding: 0 5%;
+}
+
+.student-main section {
+    padding: 0;
+}
+
+.welcome-section {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 40px 44px !important;
+    margin-bottom: 38px;
+    background: linear-gradient(135deg, rgba(255, 0, 128, 0.24) 0%, rgba(121, 40, 202, 0.32) 50%, rgba(0, 210, 255, 0.26) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35),
+                inset 0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+.welcome-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.welcome-text .section-label {
+    color: #FFD166;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px rgba(255, 209, 102, 0.45);
+}
+
+.welcome-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.28;
+    color: #FFFFFF;
+    margin-bottom: 14px;
+}
+
+.welcome-text h2 span {
+    background: linear-gradient(90deg, #FFD166, #FF6B9D, #00F5D4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+}
+
+.welcome-text p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    max-width: 600px;
+    line-height: 1.75;
+}
+
+.welcome-decoration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.welcome-symbol {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00F5D4, #7928CA, #FF0080);
+    color: #FFFFFF;
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(0, 245, 212, 0.5);
+    animation: symbolSpinGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes symbolSpinGlow {
+    0%   { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-6px) scale(1.06); }
+}
+
+.welcome-decoration span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #72EFDD;
+}
+
+.welcome-bottom {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* 5. NỘI DUNG CÁC TAB & THẺ KÍNH MỜ ĐA SẮC */
+.student-tab-content {
+    display: none;
+    animation: vibrantTabAppear 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.student-tab-content.active {
+    display: block;
+}
+
+@keyframes vibrantTabAppear {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.student-section {
+    margin-bottom: 36px;
+}
+
+.student-section > h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.student-section > h2::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 26px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #00F5D4, #FF0080);
+}
+
+.information-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-left: 5px solid #00F5D4;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.information-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(0, 245, 212, 0.16);
+}
+
+.information-card p:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFD166;
+    margin-bottom: 10px;
+}
+
+.information-card p:last-child {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+/* LƯỚI MÔN HỌC RỰC RỠ RIÊNG TỪNG MÀU */
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.learning-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.learning-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Thẻ 1: Toán học - Xanh ngọc & Xanh dương */
+.learning-card:nth-child(1) {
+    border-top: 4px solid #00F5D4;
+}
+.learning-card:nth-child(1):hover {
+    box-shadow: 0 16px 38px rgba(0, 245, 212, 0.28);
+}
+.learning-card:nth-child(1) .card-icon {
+    background: linear-gradient(135deg, #00F5D4, #0070F3);
+    box-shadow: 0 6px 18px rgba(0, 245, 212, 0.4);
+}
+
+/* Thẻ 2: Ngữ văn - Hồng Neon & Cam Vàng */
+.learning-card:nth-child(2) {
+    border-top: 4px solid #FF6B9D;
+}
+.learning-card:nth-child(2):hover {
+    box-shadow: 0 16px 38px rgba(255, 107, 157, 0.28);
+}
+.learning-card:nth-child(2) .card-icon {
+    background: linear-gradient(135deg, #FF0080, #FF8C00);
+    box-shadow: 0 6px 18px rgba(255, 0, 128, 0.4);
+}
+
+/* Thẻ 3: Tiếng Anh - Tím Vũ Trụ & Xanh Tím */
+.learning-card:nth-child(3) {
+    border-top: 4px solid #C77DFF;
+}
+.learning-card:nth-child(3):hover {
+    box-shadow: 0 16px 38px rgba(199, 125, 255, 0.32);
+}
+.learning-card:nth-child(3) .card-icon {
+    background: linear-gradient(135deg, #9B5DE5, #4361EE);
+    box-shadow: 0 6px 18px rgba(155, 93, 229, 0.45);
+}
+
+.learning-card .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.learning-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+}
+
+.learning-card p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.learning-card span {
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFD166;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* 6. FOOTER KÍNH MỜ */
+.student-footer {
+    background: rgba(9, 6, 23, 0.82);
+    backdrop-filter: blur(12px);
+    color: rgba(255, 255, 255, 0.78);
+    text-align: center;
+    padding: 22px 5%;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* 7. MODAL ĐỔI MẬT KHẨU LẦN ĐẦU */
+.password-modal[hidden] {
+    display: none !important;
+}
+
+.password-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(9, 6, 23, 0.84);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.password-modal-content {
+    width: 100%;
+    max-width: 440px;
+    background: linear-gradient(160deg, #1A1242 0%, #101E42 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-top: 4px solid #00F5D4;
+    border-radius: 20px;
+    padding: 36px 32px;
+    color: #FFFFFF;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55),
+                0 0 35px rgba(121, 40, 202, 0.35);
+    animation: vibrantTabAppear 0.35s ease;
+}
+
+.password-modal-header {
+    margin-bottom: 22px;
+}
+
+.password-modal-header .section-label {
+    color: #00F5D4;
+}
+
+.password-modal-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #FFFFFF;
+    margin: 6px 0 10px;
+}
+
+.password-modal-header p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.65;
+}
+
+.password-modal .form-group {
+    margin-bottom: 16px;
+}
+
+.password-modal .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #E2E8F0;
+    margin-bottom: 7px;
+}
+
+.password-modal .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.password-modal .form-group input:focus {
+    border-color: #00F5D4;
+    box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.22);
+}
+
+#passwordMessage {
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 10px 0 14px;
+}
+
+#changePasswordButton {
+    width: 100%;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #FF0080 0%, #7928CA 50%, #00DFD8 100%);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(121, 40, 202, 0.5);
+    transition: all 0.25s ease;
+}
+
+#changePasswordButton:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 223, 216, 0.55);
+}
+
+#changePasswordButton:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* 8. RESPONSIVE CHO ĐIỆN THOẠI & TABLET */
+@media (max-width: 900px) {
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .student-header {
+        flex-wrap: wrap;
+        padding: 15px 5%;
+    }
+
+    .student-user {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .welcome-section {
+        padding: 28px 22px !important;
+    }
+
+    .welcome-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .welcome-text h2 {
+        font-size: 28px;
+    }
+
+    .welcome-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .password-modal-content {
+        padding: 28px 20px;
+    }
+}
