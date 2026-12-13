@@ -619,7 +619,7 @@
 
     .nta-speech-bubble {
         position: relative;
-        max-width: 310px;
+        max-width: 325px;
         background: rgba(15, 23, 42, 0.94);
         backdrop-filter: blur(12px);
         border: 1.5px solid #38BDF8;
@@ -659,11 +659,30 @@
 
     .nta-speech-text {
         font-size: 13.5px;
-        line-height: 1.55;
+        line-height: 1.65;
         font-weight: 600;
         color: #FFFFFF;
         margin: 0 0 10px 0;
-        min-height: 62px;
+        min-height: 70px;
+    }
+
+    /* LÀM NỔI BẬT RỰC RỠ CHỮ NỘI TRÚ ANPHONGSÔ */
+    .nta-highlight-brand {
+        display: inline-block;
+        font-size: 18px;
+        font-weight: 900;
+        letter-spacing: 0.7px;
+        background: linear-gradient(90deg, #FFF700, #FF6B00, #FF2A5F, #00F5D4, #FFF700);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8)) drop-shadow(0 0 14px rgba(255, 42, 95, 0.6));
+        animation: ntaBrandShine 2.4s linear infinite;
+    }
+
+    @keyframes ntaBrandShine {
+        0%   { background-position: 0% center; }
+        100% { background-position: 200% center; }
     }
 
     .nta-speech-close {
@@ -1091,7 +1110,11 @@
             const bubble = document.getElementById("ntaSpeechBubble");
             const textEl = document.getElementById("ntaSpeechText");
             const closeBtn = document.getElementById("ntaSpeechClose");
-            const fullMessage = "XIN CHÀO! MÌNH LÀ NTA, CHÀO MỪNG BẠN ĐẾN VỚI HỆ THỐNG HỌC TẬP THÔNG MINH CỦA NỘI TRÚ ANPHONGSÔ NHA!";
+
+            const prefixMsg = "XIN CHÀO! MÌNH LÀ NTA, CHÀO MỪNG BẠN ĐẾN VỚI HỆ THỐNG HỌC TẬP THÔNG MINH CỦA ";
+            const highlightMsg = "NỘI TRÚ ANPHONGSÔ";
+            const suffixMsg = " NHA!";
+            const totalLen = prefixMsg.length + highlightMsg.length + suffixMsg.length;
 
             let dismissTimer = null;
 
@@ -1113,10 +1136,21 @@
                 setTimeout(() => {
                     bubble.classList.add("visible");
                     let charIndex = 0;
+
                     const typeInterval = setInterval(() => {
-                        textEl.textContent += fullMessage.charAt(charIndex);
                         charIndex++;
-                        if (charIndex >= fullMessage.length) {
+
+                        if (charIndex <= prefixMsg.length) {
+                            textEl.textContent = prefixMsg.slice(0, charIndex);
+                        } else if (charIndex <= prefixMsg.length + highlightMsg.length) {
+                            const hPart = highlightMsg.slice(0, charIndex - prefixMsg.length);
+                            textEl.innerHTML = `${prefixMsg}<span class="nta-highlight-brand">${hPart}</span>`;
+                        } else {
+                            const sPart = suffixMsg.slice(0, charIndex - prefixMsg.length - highlightMsg.length);
+                            textEl.innerHTML = `${prefixMsg}<span class="nta-highlight-brand">${highlightMsg}</span>${sPart}`;
+                        }
+
+                        if (charIndex >= totalLen) {
                             clearInterval(typeInterval);
                             dismissTimer = setTimeout(dismissAstronaut, 6500);
                         }
