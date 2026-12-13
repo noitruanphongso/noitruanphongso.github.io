@@ -1341,3 +1341,100 @@ body {
         font-size: 27px;
     }
 }
+/* =========================================
+   EDUNTA - RAINBOW COSMIC BACKGROUND
+========================================= */
+
+body {
+    background: transparent !important;
+    position: relative;
+    isolation: isolate;
+}
+
+/* NỀN VŨ TRỤ CẦU VỒNG */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(255,80,180,.35), transparent 35%),
+        radial-gradient(ellipse at 85% 25%, rgba(90,100,255,.35), transparent 35%),
+        radial-gradient(ellipse at 50% 85%, rgba(40,220,220,.3), transparent 40%),
+        linear-gradient(135deg,
+            #17244F,
+            #49317C,
+            #8B438C,
+            #315D9A,
+            #17244F
+        );
+
+    background-size: 200% 200%;
+    animation: cosmicRainbow 18s ease infinite;
+}
+
+@keyframes cosmicRainbow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* CÁC KÝ TỰ TRI THỨC CHUYỂN ĐỘNG */
+
+body::after {
+    content: "E     A       M      T       1       0       E       ∑       π       A       M       7       E       T";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    display: block;
+    padding: 30px;
+    overflow: hidden;
+
+    color: rgba(255,255,255,.18);
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: bold;
+    letter-spacing: 38px;
+    line-height: 125px;
+    word-spacing: 15px;
+
+    animation: cosmicLetters 25s linear infinite;
+}
+
+@keyframes cosmicLetters {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(35px, -35px, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* GIỮ NỘI DUNG TRÊN NỀN */
+
+.student-header,
+.student-navigation,
+.student-main,
+.student-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* HỖ TRỢ NGƯỜI KHÔNG MUỐN HIỆU ỨNG CHUYỂN ĐỘNG */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
