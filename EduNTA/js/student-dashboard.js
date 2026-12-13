@@ -75,6 +75,8 @@ async function initializeStudentDashboard() {
             window.location.href = "index.html";
             return;
         }
+        // Chỉ hiển thị trang sau khi xác thực thành công
+document.body.style.visibility = "visible";
 
         // Hiển thị tên học sinh
 
