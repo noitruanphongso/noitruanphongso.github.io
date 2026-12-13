@@ -5444,21 +5444,21 @@ button#openLogin.header-login:hover {
    TÊN LỬA, THIÊN THẠCH, VỤ NỔ & DÒNG CHỮ CHÀO EDUNTA
 ========================================================= */
 .cosmic-stage {
-    position: absolute;
+    position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
-    z-index: 1;
+    z-index: 999;
 }
 
 /* 1. THIÊN THẠCH */
 .cosmic-meteor {
     position: absolute;
     border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%;
-    background: radial-gradient(circle at 30% 30%, #94A3B8, #475569 55%, #1E293B 100%);
+    background: radial-gradient(circle at 30% 30%, #E2E8F0, #64748B 50%, #1E293B 100%);
     box-shadow:
         inset -6px -6px 12px rgba(15, 23, 42, 0.85),
-        0 0 18px rgba(255, 165, 0, 0.35);
+        0 0 22px rgba(255, 209, 102, 0.55);
     animation: meteorSpin 14s linear infinite;
     transition: opacity 0.25s ease, transform 0.25s ease;
 }
@@ -5471,8 +5471,8 @@ button#openLogin.header-login:hover {
     width: 24%;
     height: 24%;
     border-radius: 50%;
-    background: rgba(15, 23, 42, 0.45);
-    box-shadow: 14px 12px 0 -2px rgba(15, 23, 42, 0.35);
+    background: rgba(15, 23, 42, 0.5);
+    box-shadow: 14px 12px 0 -2px rgba(15, 23, 42, 0.4);
 }
 
 @keyframes meteorSpin {
@@ -5490,7 +5490,7 @@ button#openLogin.header-login:hover {
     height: 18px;
     background: linear-gradient(90deg, #CBD5E1 0%, #FFFFFF 65%, #38BDF8 100%);
     border-radius: 4px 50% 50% 4px;
-    box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.95);
     will-change: transform;
 }
 
@@ -5516,8 +5516,8 @@ button#openLogin.header-login:hover {
     background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(255, 0, 128, 0.3) 35%,
-        rgba(255, 140, 0, 0.9) 75%,
+        rgba(255, 0, 128, 0.35) 35%,
+        rgba(255, 140, 0, 0.95) 75%,
         #FFF700 100%
     );
     border-radius: 50%;
@@ -5595,11 +5595,11 @@ button#openLogin.header-login:hover {
     letter-spacing: 1px;
     padding: 10px 22px;
     border-radius: 999px;
-    background: rgba(15, 12, 41, 0.82);
+    background: rgba(15, 12, 41, 0.9);
     border: 1.5px solid #FFD166;
     color: #FFF700;
     text-shadow: 0 0 14px rgba(255, 209, 102, 0.9), 0 0 28px rgba(255, 0, 128, 0.75);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 245, 212, 0.45);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 245, 212, 0.55);
     z-index: 4;
     animation: greetingPopUp 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
