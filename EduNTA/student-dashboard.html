@@ -453,14 +453,15 @@
         document.body.appendChild(stage);
 
         const meteors = [];
-        const METEOR_COUNT = 5;
+        const METEOR_COUNT = 6;
 
         function spawnMeteor() {
             const el = document.createElement("div");
             el.className = "edunta-meteor";
 
-            const size = Math.floor(Math.random() * 26) + 36;
-            const x = Math.random() * (window.innerWidth - 200) + 120;
+            const size = Math.floor(Math.random() * 24) + 38;
+            // Đặt thiên thạch nằm ở nửa phải và vùng giữa màn hình để tên lửa có quãng đường bay dài
+            const x = Math.random() * (window.innerWidth * 0.65) + (window.innerWidth * 0.25);
             const y = Math.random() * (window.innerHeight - 220) + 110;
 
             el.style.width = size + "px";
@@ -484,13 +485,13 @@
             blast.style.top = y + "px";
             stage.appendChild(blast);
 
-            for (let i = 0; i < 12; i++) {
+            for (let i = 0; i < 14; i++) {
                 const spark = document.createElement("div");
                 spark.className = "edunta-spark";
                 spark.style.left = x + "px";
                 spark.style.top = y + "px";
-                const angle = (Math.PI * 2 * i) / 12;
-                const dist = Math.random() * 75 + 45;
+                const angle = (Math.PI * 2 * i) / 14;
+                const dist = Math.random() * 80 + 45;
                 spark.style.setProperty("--sx", (Math.cos(angle) * dist) + "px");
                 spark.style.setProperty("--sy", (Math.sin(angle) * dist) + "px");
                 stage.appendChild(spark);
@@ -500,7 +501,7 @@
             const greeting = document.createElement("div");
             greeting.className = "edunta-greeting";
             greeting.textContent = "Hello Nội Trú Anphongsô";
-            const safeX = Math.min(Math.max(x, 175), window.innerWidth - 175);
+            const safeX = Math.min(Math.max(x, 180), window.innerWidth - 180);
             greeting.style.left = safeX + "px";
             greeting.style.top = y + "px";
             stage.appendChild(greeting);
@@ -514,20 +515,20 @@
             rocket.className = "edunta-rocket";
             stage.appendChild(rocket);
 
-            let rx = -140;
+            const vx = 5.5; // Tốc độ vừa phải để nhìn rõ thân tên lửa và đuôi lửa
+            let rx = -80;
             let ry = Math.random() * (window.innerHeight - 200) + 100;
             const activeMeteors = meteors.filter(m => m.active);
-            let vy = (Math.random() - 0.5) * 3.5;
+            let vy = (Math.random() - 0.5) * 2.5;
 
-            if (activeMeteors.length > 0 && Math.random() < 0.8) {
+            if (activeMeteors.length > 0 && Math.random() < 0.85) {
                 const target = activeMeteors[Math.floor(Math.random() * activeMeteors.length)];
                 const tx = target.x + target.size / 2;
                 const ty = target.y + target.size / 2;
-                const steps = (tx - rx) / 9;
+                const steps = (tx - rx) / vx;
                 if (steps > 0) vy = (ty - ry) / steps;
             }
 
-            const vx = 9;
             const angleDeg = Math.atan2(vy, vx) * (180 / Math.PI);
 
             function animateFlight() {
@@ -556,16 +557,16 @@
                             const idx = meteors.indexOf(m);
                             if (idx > -1) meteors.splice(idx, 1);
                             spawnMeteor();
-                        }, 4000);
+                        }, 3500);
 
-                        setTimeout(launchRocket, Math.floor(Math.random() * 5000) + 6000);
+                        setTimeout(launchRocket, 4000);
                         return;
                     }
                 }
 
                 if (rx > window.innerWidth + 180) {
                     rocket.remove();
-                    setTimeout(launchRocket, Math.floor(Math.random() * 5000) + 6000);
+                    setTimeout(launchRocket, 3500);
                     return;
                 }
                 requestAnimationFrame(animateFlight);
@@ -573,7 +574,8 @@
             requestAnimationFrame(animateFlight);
         }
 
-        setTimeout(launchRocket, 2000);
+        // Phóng chiếc đầu tiên ngay sau 0.8 giây
+        setTimeout(launchRocket, 800);
     })();
     </script>
 
