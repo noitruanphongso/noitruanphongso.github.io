@@ -5440,3 +5440,181 @@ button#openLogin.header-login:hover {
 .cosmic-background .word-8  { animation-duration: 16s !important; animation-delay: -7s !important; }
 .cosmic-background .word-9  { animation-duration: 15s !important; animation-delay: -9s !important; }
 .cosmic-background .word-10 { animation-duration: 17s !important; animation-delay: -1s !important; }
+/* =========================================================
+   TÊN LỬA, THIÊN THẠCH, VỤ NỔ & DÒNG CHỮ CHÀO EDUNTA
+========================================================= */
+.cosmic-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* 1. THIÊN THẠCH */
+.cosmic-meteor {
+    position: absolute;
+    border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%;
+    background: radial-gradient(circle at 30% 30%, #94A3B8, #475569 55%, #1E293B 100%);
+    box-shadow:
+        inset -6px -6px 12px rgba(15, 23, 42, 0.85),
+        0 0 18px rgba(255, 165, 0, 0.35);
+    animation: meteorSpin 14s linear infinite;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cosmic-meteor::before {
+    content: "";
+    position: absolute;
+    top: 22%;
+    left: 26%;
+    width: 24%;
+    height: 24%;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow: 14px 12px 0 -2px rgba(15, 23, 42, 0.35);
+}
+
+@keyframes meteorSpin {
+    0%   { transform: rotate(0deg) translateY(0px); }
+    50%  { transform: rotate(180deg) translateY(-12px); }
+    100% { transform: rotate(360deg) translateY(0px); }
+}
+
+/* 2. TÊN LỬA */
+.cosmic-rocket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 56px;
+    height: 18px;
+    background: linear-gradient(90deg, #CBD5E1 0%, #FFFFFF 65%, #38BDF8 100%);
+    border-radius: 4px 50% 50% 4px;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+    will-change: transform;
+}
+
+.cosmic-rocket::before {
+    content: "";
+    position: absolute;
+    right: -14px;
+    top: 0;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-left: 16px solid #FF2A5F;
+    filter: drop-shadow(0 0 8px rgba(255, 42, 95, 0.95));
+}
+
+.cosmic-rocket::after {
+    content: "";
+    position: absolute;
+    left: -135px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 135px;
+    height: 11px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 0, 128, 0.3) 35%,
+        rgba(255, 140, 0, 0.9) 75%,
+        #FFF700 100%
+    );
+    border-radius: 50%;
+    filter: blur(1.5px);
+}
+
+/* 3. HIỆU ỨNG VỤ NỔ */
+.cosmic-explosion {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #FFFFFF 0%, #FFF700 30%, #FF6B00 65%, transparent 75%);
+    animation: explosionBlast 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 3;
+}
+
+.cosmic-explosion::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 3px solid #FFD166;
+    animation: shockwaveRing 0.85s ease-out forwards;
+}
+
+@keyframes explosionBlast {
+    0% {
+        width: 16px;
+        height: 16px;
+        opacity: 1;
+        box-shadow: 0 0 25px #FFF700, 0 0 50px #FF2A5F;
+    }
+    60% {
+        width: 150px;
+        height: 150px;
+        opacity: 0.95;
+    }
+    100% {
+        width: 210px;
+        height: 210px;
+        opacity: 0;
+    }
+}
+
+@keyframes shockwaveRing {
+    0%   { transform: scale(0.4); opacity: 1; }
+    100% { transform: scale(2.6); opacity: 0; }
+}
+
+.explosion-spark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #FFD166;
+    box-shadow: 0 0 10px #FF6B00;
+    animation: sparkFly 0.8s ease-out forwards;
+}
+
+@keyframes sparkFly {
+    0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--sx), var(--sy)) scale(0.2); opacity: 0; }
+}
+
+/* 4. DÒNG CHỮ CHÀO XUẤT HIỆN SAU VỤ NỔ */
+.explosion-greeting {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(15, 12, 41, 0.82);
+    border: 1.5px solid #FFD166;
+    color: #FFF700;
+    text-shadow: 0 0 14px rgba(255, 209, 102, 0.9), 0 0 28px rgba(255, 0, 128, 0.75);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 245, 212, 0.45);
+    z-index: 4;
+    animation: greetingPopUp 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes greetingPopUp {
+    0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.5); }
+    15%  { opacity: 1; transform: translate(-50%, -65%) scale(1.08); }
+    25%  { transform: translate(-50%, -60%) scale(1); }
+    80%  { opacity: 1; transform: translate(-50%, -75%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -95%) scale(0.95); }
+}
+
+@media (max-width: 640px) {
+    .explosion-greeting {
+        font-size: 18px;
+        padding: 8px 16px;
+    }
+}

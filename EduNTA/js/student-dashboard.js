@@ -75,26 +75,22 @@ async function initializeStudentDashboard() {
             window.location.href = "index.html";
             return;
         }
+
         // Chỉ hiển thị trang sau khi xác thực thành công
-document.body.style.visibility = "visible";
+        document.body.style.visibility = "visible";
 
         // Hiển thị tên học sinh
-
         const name = profile.full_name || "Học sinh";
 
         studentName.textContent = name;
         welcomeName.textContent = name;
 
         // Kiểm tra yêu cầu đổi mật khẩu
-
         if (profile.must_change_password) {
-
             passwordModal.hidden = false;
 
             // Không cho thao tác ra ngoài modal
-
             document.body.style.overflow = "hidden";
-
         }
 
     } catch (error) {
@@ -179,7 +175,6 @@ passwordForm.addEventListener("submit", async function (event) {
         }
 
         // Thông báo thành công.
-
         passwordMessage.style.color = "#198754";
         passwordMessage.textContent =
             "Đổi mật khẩu thành công!";
@@ -187,7 +182,6 @@ passwordForm.addEventListener("submit", async function (event) {
         changePasswordButton.textContent = "HOÀN TẤT";
 
         // Xóa các trường mật khẩu.
-
         passwordForm.reset();
 
         setTimeout(() => {
@@ -211,8 +205,10 @@ passwordForm.addEventListener("submit", async function (event) {
     }
 
 });
+
+
 // ==========================================
-// 7. ĐIỀU HƯỚNG 5 TAB HỌC SINH
+// 6. ĐIỀU HƯỚNG 5 TAB HỌC SINH
 // ==========================================
 
 const navigationItems = document.querySelectorAll(".student-nav-item");
@@ -249,43 +245,163 @@ navigationItems.forEach(item => {
     });
 
 });
-// 6. KHỞI ĐỘNG TRANG HỌC SINH
+
+
+// ==========================================
+// 7. KHỞI ĐỘNG TRANG HỌC SINH
+// ==========================================
 
 initializeStudentDashboard();
+
+
 // ==========================================
-// 8. HIỆU ỨNG TÊN LỬA BAY VÚT NGANG QUA
+// 8. HỆ THỐNG TÊN LỬA, THIÊN THẠCH & VỤ NỔ
 // ==========================================
 
-function startCosmicRocket() {
-    const rocket = document.getElementById("cosmicRocket");
-    if (!rocket) return;
+function initCosmicSpace() {
+    const stage = document.getElementById("cosmicStage");
+    if (!stage) return;
 
-    function launchRocket() {
-        // Reset trạng thái cũ
-        rocket.classList.remove("fly");
-        void rocket.offsetWidth; // Ép trình duyệt khởi động lại animation
+    const meteors = [];
+    const METEOR_COUNT = 5;
 
-        // Chọn độ cao xuất phát ngẫu nhiên (từ 15% đến 80% màn hình)
-        const startTop = Math.floor(Math.random() * 65) + 15;
-        // Chọn độ lệch bay chéo lên hoặc chéo xuống (-220px đến +180px)
-        const deltaY = Math.floor(Math.random() * 400) - 220;
-        // Tính góc nghiêng mũi tên lửa khớp với quỹ đạo bay
-        const angle = Math.atan2(deltaY, window.innerWidth) * (180 / Math.PI);
+    function spawnMeteor() {
+        const el = document.createElement("div");
+        el.className = "cosmic-meteor";
 
-        rocket.style.top = `${startTop}%`;
-        rocket.style.setProperty("--rocket-dy", `${deltaY}px`);
-        rocket.style.setProperty("--rocket-angle", `${angle.toFixed(1)}deg`);
+        const size = Math.floor(Math.random() * 28) + 34;
+        const x = Math.random() * (window.innerWidth - 180) + 120;
+        const y = Math.random() * (window.innerHeight - 220) + 110;
 
-        // Kích hoạt bay vút
-        rocket.classList.add("fly");
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.animationDuration = `${Math.floor(Math.random() * 8) + 10}s`;
 
-        // Lên lịch cho lần phóng tiếp theo ngẫu nhiên sau 10 đến 18 giây
-        const nextDelay = Math.floor(Math.random() * 8000) + 10000;
-        setTimeout(launchRocket, nextDelay);
+        stage.appendChild(el);
+
+        const meteorObj = { el, x, y, size, active: true };
+        meteors.push(meteorObj);
+        return meteorObj;
     }
 
-    // Phóng chiếc đầu tiên sau 3 giây kể từ khi vào trang
-    setTimeout(launchRocket, 3000);
+    for (let i = 0; i < METEOR_COUNT; i++) {
+        spawnMeteor();
+    }
+
+    function triggerExplosion(x, y) {
+        const blast = document.createElement("div");
+        blast.className = "cosmic-explosion";
+        blast.style.left = `${x}px`;
+        blast.style.top = `${y}px`;
+        stage.appendChild(blast);
+
+        for (let i = 0; i < 12; i++) {
+            const spark = document.createElement("div");
+            spark.className = "explosion-spark";
+            spark.style.left = `${x}px`;
+            spark.style.top = `${y}px`;
+
+            const angle = (Math.PI * 2 * i) / 12;
+            const dist = Math.random() * 75 + 45;
+            spark.style.setProperty("--sx", `${Math.cos(angle) * dist}px`);
+            spark.style.setProperty("--sy", `${Math.sin(angle) * dist}px`);
+            stage.appendChild(spark);
+
+            setTimeout(() => spark.remove(), 850);
+        }
+
+        const greeting = document.createElement("div");
+        greeting.className = "explosion-greeting";
+        greeting.textContent = "Hello Nội Trú Anphongsô";
+        const safeX = Math.min(Math.max(x, 165), window.innerWidth - 165);
+        greeting.style.left = `${safeX}px`;
+        greeting.style.top = `${y}px`;
+        stage.appendChild(greeting);
+
+        setTimeout(() => blast.remove(), 900);
+        setTimeout(() => greeting.remove(), 3300);
+    }
+
+    function launchRocket() {
+        const rocket = document.createElement("div");
+        rocket.className = "cosmic-rocket";
+        stage.appendChild(rocket);
+
+        let rx = -140;
+        let ry = Math.random() * (window.innerHeight - 200) + 100;
+
+        const activeMeteors = meteors.filter(m => m.active);
+        let vy = (Math.random() - 0.5) * 3.5;
+
+        if (activeMeteors.length > 0 && Math.random() < 0.7) {
+            const target = activeMeteors[Math.floor(Math.random() * activeMeteors.length)];
+            const targetCenterX = target.x + target.size / 2;
+            const targetCenterY = target.y + target.size / 2;
+            const steps = (targetCenterX - rx) / 9;
+            if (steps > 0) {
+                vy = (targetCenterY - ry) / steps;
+            }
+        }
+
+        const vx = 9;
+        const angleDeg = Math.atan2(vy, vx) * (180 / Math.PI);
+
+        function animateFlight() {
+            rx += vx;
+            ry += vy;
+            rocket.style.transform = `translate3d(${rx}px, ${ry}px, 0) rotate(${angleDeg}deg)`;
+
+            const noseX = rx + 56;
+            const noseY = ry + 9;
+
+            for (let i = 0; i < meteors.length; i++) {
+                const m = meteors[i];
+                if (!m.active) continue;
+
+                const mx = m.x + m.size / 2;
+                const my = m.y + m.size / 2;
+                const distance = Math.hypot(noseX - mx, noseY - my);
+
+                if (distance < m.size * 0.65 + 14) {
+                    m.active = false;
+                    m.el.style.opacity = "0";
+                    m.el.style.transform = "scale(0)";
+                    rocket.remove();
+
+                    triggerExplosion(mx, my);
+
+                    setTimeout(() => {
+                        m.el.remove();
+                        const idx = meteors.indexOf(m);
+                        if (idx > -1) meteors.splice(idx, 1);
+                        spawnMeteor();
+                    }, 4000);
+
+                    scheduleNextRocket();
+                    return;
+                }
+            }
+
+            if (rx > window.innerWidth + 180) {
+                rocket.remove();
+                scheduleNextRocket();
+                return;
+            }
+
+            requestAnimationFrame(animateFlight);
+        }
+
+        requestAnimationFrame(animateFlight);
+    }
+
+    function scheduleNextRocket() {
+        const delay = Math.floor(Math.random() * 6000) + 7000;
+        setTimeout(launchRocket, delay);
+    }
+
+    setTimeout(launchRocket, 2500);
 }
 
-startCosmicRocket();
+initCosmicSpace();
