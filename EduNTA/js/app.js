@@ -45,62 +45,36 @@ loginForm.addEventListener("submit", async function (event) {
     const username = document.getElementById("username").value.trim();
     const password = passwordInput.value;
 
-    // Xác định email đăng nhập
-let email;
-
-if (username.includes("@")) {
-    email = username.toLowerCase();
-} else {
-    // Tra cứu số báo danh
-    const { data: enrollment, error: enrollmentError } =
-        await supabaseClient
-            .from("student_enrollments")
-            .select("student_id")
-            .eq("exam_number", username)
-            .eq("academic_year", "2026-2027")
-            .maybeSingle();
-
-    if (enrollmentError) {
-        throw new Error("Không thể tra cứu thông tin học sinh.");
-    }
-
-    if (!enrollment) {
-        throw new Error("Không tìm thấy học sinh với số báo danh này.");
-    }
-
-    // Lấy mã hồ sơ và tài khoản Auth
-    const { data: student, error: studentError } =
-        await supabaseClient
-            .from("students")
-            .select("student_code, auth_user_id")
-            .eq("id", enrollment.student_id)
-            .maybeSingle();
-
-    if (studentError || !student || !student.auth_user_id) {
-        throw new Error("Tài khoản học sinh chưa được thiết lập.");
-    }
-
-    email =
-        `${student.student_code.toLowerCase()}@students.noitruanphongso.id.vn`;
-        console.log("Email đăng nhập:", email);
-}
-
     submitButton.disabled = true;
     submitButton.textContent = "ĐANG ĐĂNG NHẬP...";
     loginMessage.textContent = "";
 
     try {
 
-        // Đăng nhập Supabase Auth.
-        const { data, error } =
-            await supabaseClient.auth.signInWithPassword({
-                email: email,
-                password: password
-            });
-
-        if (error) {
-            throw error;
+        // Đăng nhập học sinh bằng số báo danh
+const { data: loginResult, error: loginError } =
+    await supabaseClient.functions.invoke("student-login", {
+        body: {
+            exam_number: username,
+            password: password
         }
+    });
+
+if (loginError || !loginResult?.session) {
+    throw new Error(
+        loginResult?.error || "Thông tin đăng nhập không chính xác."
+    );
+}
+
+// Lưu phiên đăng nhập vào Supabase
+const { data, error } = await supabaseClient.auth.setSession({
+    access_token: loginResult.session.access_token,
+    refresh_token: loginResult.session.refresh_token
+});
+
+if (error) {
+    throw error;
+}
 
         // Lấy thông tin hồ sơ.
         const { data: profile, error: profileError } =
