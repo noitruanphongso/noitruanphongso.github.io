@@ -292,7 +292,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/student-dashboard.js"></script>
 
-    <!-- HIỆU ỨNG THIÊN THẠCH, TÊN LỬA & VỤ NỔ CHÀO EDUNTA -->
+    <!-- HIỆU ỨNG THIÊN THẠCH, TÊN LỬA, MƯA SAO BĂNG & VỤ NỔ CHÀO EDUNTA -->
     <style>
     #eduntaSpaceStage {
         position: fixed;
@@ -302,6 +302,7 @@
         z-index: 9999;
     }
 
+    /* 1. THIÊN THẠCH */
     .edunta-meteor {
         position: absolute;
         border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%;
@@ -329,6 +330,7 @@
         100% { transform: rotate(360deg) translateY(0px); }
     }
 
+    /* 2. TÊN LỬA */
     .edunta-rocket {
         position: absolute;
         left: 0;
@@ -365,6 +367,7 @@
         filter: blur(1.5px);
     }
 
+    /* 3. VỤ NỔ & CHỮ NỘI TRÚ ANGPHONGSÔ */
     .edunta-explosion {
         position: absolute;
         width: 16px;
@@ -438,6 +441,51 @@
         100% { opacity: 0; transform: translate(-50%, -95%) scale(0.95); }
     }
 
+    /* 4. MƯA SAO BĂNG BAY VÚT QUA */
+    .edunta-shooting-star {
+        position: absolute;
+        width: 170px;
+        height: 2.5px;
+        background: linear-gradient(90deg, transparent 0%, rgba(114, 239, 221, 0.45) 45%, #FFFFFF 100%);
+        border-radius: 999px;
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95));
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: eduntaShootingStreak 1.15s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+    }
+
+    /* Đầu ngôi sao băng phát sáng */
+    .edunta-shooting-star::after {
+        content: "";
+        position: absolute;
+        right: -2px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        box-shadow: 0 0 12px 3px #FFFFFF, 0 0 22px 6px #00F5D4;
+    }
+
+    @keyframes eduntaShootingStreak {
+        0% {
+            opacity: 0;
+            transform: rotate(32deg) translateX(0) scaleX(0.35);
+        }
+        15% {
+            opacity: 1;
+            transform: rotate(32deg) translateX(140px) scaleX(1);
+        }
+        85% {
+            opacity: 0.95;
+        }
+        100% {
+            opacity: 0;
+            transform: rotate(32deg) translateX(850px) scaleX(0.7);
+        }
+    }
+
     @media (max-width: 640px) {
         .edunta-greeting {
             font-size: 18px;
@@ -453,7 +501,7 @@
         document.body.appendChild(stage);
 
         const meteors = [];
-        const MAX_METEORS = 3; // Giảm còn 3 viên để khoảng không rộng hơn, khó vô tình trúng hơn
+        const MAX_METEORS = 3;
 
         function getSpacedPosition(size) {
             const minDistance = 280;
@@ -551,7 +599,6 @@
             const activeMeteors = meteors.filter(m => m.active && m.x > 250);
             let vy = (Math.random() - 0.5) * 3.8;
 
-            // Giảm tỷ lệ khóa mục tiêu xuống 25% để bắn trượt nhiều hơn bắn trúng
             if (activeMeteors.length > 0 && Math.random() < 0.25) {
                 const target = activeMeteors[Math.floor(Math.random() * activeMeteors.length)];
                 const tx = target.x + target.size / 2;
@@ -576,7 +623,6 @@
                     const mx = m.x + m.size / 2;
                     const my = m.y + m.size / 2;
 
-                    // Thu gọn vùng va chạm để chỉ nổ khi mũi tên lửa chạm thật sự vào thiên thạch
                     if (Math.hypot(noseX - mx, noseY - my) < m.size * 0.42) {
                         m.active = false;
                         m.el.style.opacity = "0";
@@ -607,7 +653,43 @@
             requestAnimationFrame(animateFlight);
         }
 
+        // ==========================================
+        // HỆ THỐNG MƯA SAO BĂNG NGẪU NHIÊN
+        // ==========================================
+        function spawnSingleShootingStar() {
+            const star = document.createElement("div");
+            star.className = "edunta-shooting-star";
+
+            // Xuất phát từ phía trên hoặc bên trái màn hình để bay chéo xuống góc phải
+            const startX = Math.random() * (window.innerWidth * 0.85) - 120;
+            const startY = Math.random() * (window.innerHeight * 0.45) - 40;
+            const length = Math.floor(Math.random() * 90) + 130;
+            const duration = (Math.random() * 0.45 + 0.85).toFixed(2);
+
+            star.style.left = startX + "px";
+            star.style.top = startY + "px";
+            star.style.width = length + "px";
+            star.style.animationDuration = duration + "s";
+
+            stage.appendChild(star);
+            setTimeout(() => star.remove(), 1500);
+        }
+
+        function triggerMeteorShower() {
+            // Mỗi đợt mưa sao băng gồm 3 đến 5 ngôi sao bay nối tiếp lệch nhịp
+            const count = Math.floor(Math.random() * 3) + 3;
+            for (let i = 0; i < count; i++) {
+                setTimeout(spawnSingleShootingStar, i * (Math.floor(Math.random() * 250) + 180));
+            }
+
+            // Lên lịch cho đợt mưa sao băng tiếp theo sau 9 - 15 giây
+            const nextShower = Math.floor(Math.random() * 6000) + 9000;
+            setTimeout(triggerMeteorShower, nextShower);
+        }
+
         setTimeout(launchRocket, 1200);
+        // Đợt mưa sao băng đầu tiên xuất hiện sau 3 giây
+        setTimeout(triggerMeteorShower, 3000);
     })();
     </script>
 
