@@ -1619,3 +1619,251 @@ body::after {
     .word-9 {font-size:17px;}
     .word-10 {font-size:19px;}
 }
+/* TẮT HAI LỚP NỀN CẦU VỒNG CŨ */
+body::before,
+body::after {
+    content: none !important;
+    display: none !important;
+}
+/* TẮT NỀN CŨ ĐỂ CHUẨN BỊ RAINBOW GALAXY */
+body::before,
+body::after {
+    content: none !important;
+    display: none !important;
+}
+/* =========================================
+   EDUNTA - RAINBOW GALAXY BACKGROUND
+========================================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #100B20 !important;
+}
+
+/* LỚP NỀN VŨ TRỤ */
+.cosmic-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #100B20;
+}
+
+/* CÁC ĐÁM MÂY CẦU VỒNG */
+.cosmic-background::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(255, 0, 128, .75), transparent 28%),
+        radial-gradient(ellipse at 80% 15%, rgba(255, 130, 0, .70), transparent 27%),
+        radial-gradient(ellipse at 50% 50%, rgba(120, 0, 255, .75), transparent 32%),
+        radial-gradient(ellipse at 85% 75%, rgba(0, 220, 255, .65), transparent 28%),
+        radial-gradient(ellipse at 15% 85%, rgba(0, 255, 150, .55), transparent 25%),
+        radial-gradient(ellipse at 55% 95%, rgba(255, 0, 220, .55), transparent 25%);
+    filter: blur(65px) saturate(170%);
+    animation: rainbowGalaxyFlow 18s ease-in-out infinite alternate;
+}
+
+/* ÁNH SÁNG CỰC QUANG */
+.cosmic-background::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background:
+        conic-gradient(
+            from 0deg at 50% 50%,
+            transparent,
+            rgba(255, 0, 100, .15),
+            rgba(255, 200, 0, .15),
+            rgba(0, 255, 200, .18),
+            rgba(0, 100, 255, .2),
+            rgba(180, 0, 255, .2),
+            transparent
+        );
+    filter: blur(75px);
+    mix-blend-mode: screen;
+    animation: galaxyRotate 35s linear infinite;
+}
+
+@keyframes rainbowGalaxyFlow {
+    0% {
+        transform: translate(-5%, -3%) scale(1) rotate(0deg);
+    }
+    50% {
+        transform: translate(5%, 4%) scale(1.12) rotate(8deg);
+    }
+    100% {
+        transform: translate(-3%, 6%) scale(1.05) rotate(-8deg);
+    }
+}
+
+@keyframes galaxyRotate {
+    from { transform: rotate(0deg) scale(1); }
+    to { transform: rotate(360deg) scale(1.15); }
+}
+
+/* CÁC CHỮ BAY TRONG KHÔNG GIAN */
+.cosmic-word {
+    position: absolute;
+    display: block;
+    font-family: Georgia, serif;
+    font-weight: 800;
+    letter-spacing: 3px;
+    white-space: nowrap;
+    opacity: .75;
+    text-shadow:
+        0 0 8px currentColor,
+        0 0 20px currentColor,
+        0 0 40px currentColor;
+}
+
+.word-1 {
+    top: 12%;
+    left: 8%;
+    color: #FF69C9;
+    font-size: 34px;
+    animation: floatOne 12s ease-in-out infinite;
+}
+
+.word-2 {
+    top: 25%;
+    right: 8%;
+    color: #FFD166;
+    font-size: 25px;
+    animation: floatTwo 16s ease-in-out infinite;
+}
+
+.word-3 {
+    top: 48%;
+    left: 5%;
+    color: #6EF3FF;
+    font-size: 27px;
+    animation: floatThree 14s ease-in-out infinite;
+}
+
+.word-4 {
+    top: 70%;
+    right: 10%;
+    color: #A98BFF;
+    font-size: 29px;
+    animation: floatFour 17s ease-in-out infinite;
+}
+
+.word-5 {
+    top: 85%;
+    left: 35%;
+    color: #FF8A65;
+    font-size: 31px;
+    animation: floatOne 15s ease-in-out infinite reverse;
+}
+
+.word-6 {
+    top: 60%;
+    left: 60%;
+    color: #72FFB6;
+    font-size: 22px;
+    animation: floatTwo 13s ease-in-out infinite reverse;
+}
+
+.word-7 {
+    top: 38%;
+    left: 42%;
+    color: #F8A5FF;
+    font-size: 24px;
+    animation: floatThree 18s ease-in-out infinite;
+}
+
+.word-8 {
+    top: 8%;
+    right: 35%;
+    color: #8DB8FF;
+    font-size: 20px;
+    animation: floatFour 15s ease-in-out infinite;
+}
+
+.word-9 {
+    top: 90%;
+    left: 8%;
+    color: #FFE66D;
+    font-size: 25px;
+    animation: floatThree 13s ease-in-out infinite reverse;
+}
+
+.word-10 {
+    top: 52%;
+    right: 5%;
+    color: #FF82B2;
+    font-size: 23px;
+    animation: floatOne 19s ease-in-out infinite;
+}
+
+/* CHUYỂN ĐỘNG RIÊNG */
+@keyframes floatOne {
+    0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+    50% { transform: translate(35px, -45px) rotate(8deg); }
+}
+
+@keyframes floatTwo {
+    0%, 100% { transform: translate(0, 0) rotate(5deg); }
+    50% { transform: translate(-45px, 35px) rotate(-8deg); }
+}
+
+@keyframes floatThree {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(25px, -35px) scale(1.15); }
+}
+
+@keyframes floatFour {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-30px, -40px) rotate(10deg); }
+}
+
+/* ÁNH SAO */
+.cosmic-stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, white 70%, transparent),
+        radial-gradient(2px 2px at 30% 70%, #FFD166 70%, transparent),
+        radial-gradient(3px 3px at 55% 30%, white 70%, transparent),
+        radial-gradient(2px 2px at 80% 60%, #8DB8FF 70%, transparent),
+        radial-gradient(2px 2px at 90% 15%, white 70%, transparent),
+        radial-gradient(2px 2px at 20% 90%, #FF69C9 70%, transparent);
+    background-size: 300px 300px;
+    animation: starsTwinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes starsTwinkle {
+    from { opacity: .25; }
+    to { opacity: .9; }
+}
+
+/* ĐẢM BẢO NỘI DUNG NẰM TRÊN NỀN */
+.student-header,
+.student-navigation,
+.student-main,
+.student-footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    .word-1 { top: 10%; left: 4%; font-size: 20px; }
+    .word-2 { top: 23%; right: 3%; font-size: 16px; }
+    .word-3 { top: 39%; left: 3%; font-size: 17px; }
+    .word-4 { top: 55%; right: 3%; font-size: 18px; }
+    .word-5 { top: 72%; left: 25%; font-size: 19px; }
+    .word-6 { top: 84%; left: 5%; font-size: 15px; }
+    .word-7 { top: 32%; left: 48%; font-size: 16px; }
+    .word-8 { top: 64%; right: 30%; font-size: 14px; }
+    .word-9 { top: 92%; left: 35%; font-size: 16px; }
+    .word-10 { top: 46%; right: 3%; font-size: 15px; }
+
+    .cosmic-background::before {
+        filter: blur(45px) saturate(180%);
+    }
+}
