@@ -5351,3 +5351,62 @@ button#openLogin.header-login:hover {
         padding: 28px 20px;
     }
 }
+/* LÀM RỰC RỠ VÀ KÍNH MỜ HÓA CÁC THẺ TRÊN NỀN THIÊN HÀ */
+.student-header {
+    background: rgba(13, 18, 43, 0.72) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.student-navigation {
+    background: rgba(18, 24, 56, 0.75) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.student-nav-item {
+    color: #E2E8F0 !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 999px !important;
+}
+
+.student-nav-item.active {
+    background: linear-gradient(135deg, #FF0080, #7928CA, #0070F3) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 18px rgba(121, 40, 202, 0.6);
+}
+
+.welcome-section {
+    background: linear-gradient(135deg, rgba(255, 0, 128, 0.22), rgba(121, 40, 202, 0.28), rgba(0, 210, 255, 0.22)) !important;
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.student-section > h2 {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.information-card,
+.learning-card {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-left: 5px solid #00F5D4 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.information-card p:first-child,
+.learning-card h3 {
+    color: #FFD166 !important;
+}
+
+.information-card p:last-child,
+.learning-card p {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
