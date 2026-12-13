@@ -211,6 +211,44 @@ passwordForm.addEventListener("submit", async function (event) {
     }
 
 });
+// ==========================================
+// 7. ĐIỀU HƯỚNG 5 TAB HỌC SINH
+// ==========================================
+
+const navigationItems = document.querySelectorAll(".student-nav-item");
+const tabContents = document.querySelectorAll(".student-tab-content");
+
+navigationItems.forEach(item => {
+
+    item.addEventListener("click", function () {
+
+        const selectedTab = this.dataset.tab;
+
+        // Bỏ trạng thái active ở tất cả nút
+        navigationItems.forEach(nav => {
+            nav.classList.remove("active");
+        });
+
+        // Ẩn tất cả nội dung
+        tabContents.forEach(content => {
+            content.classList.remove("active");
+        });
+
+        // Kích hoạt nút được chọn
+        this.classList.add("active");
+
+        // Hiển thị nội dung tương ứng
+        const selectedContent = document.querySelector(
+            `[data-tab-panel="${selectedTab}"]`
+        );
+
+        if (selectedContent) {
+            selectedContent.classList.add("active");
+        }
+
+    });
+
+});
 // 6. KHỞI ĐỘNG TRANG HỌC SINH
 
 initializeStudentDashboard();

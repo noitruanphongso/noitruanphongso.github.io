@@ -25,14 +25,66 @@
             <button id="logoutButton" type="button">Đăng xuất</button>
         </div>
     </header>
+    <!-- THANH ĐIỀU HƯỚNG HỌC SINH -->
+<nav class="student-navigation" aria-label="Điều hướng học tập">
+    <button type="button" class="student-nav-item active"
+            data-tab="documents">
+        Tài liệu
+    </button>
+
+    <button type="button" class="student-nav-item"
+            data-tab="learning">
+        Học tập
+    </button>
+
+    <button type="button" class="student-nav-item"
+            data-tab="exams">
+        Thi – Kiểm tra
+    </button>
+
+    <button type="button" class="student-nav-item"
+            data-tab="games">
+        Trò chơi
+    </button>
+
+    <button type="button" class="student-nav-item"
+            data-tab="news">
+        Tin tức
+    </button>
+</nav>
 
     <main class="student-main">
 
-        <section class="welcome-section">
-            <p class="section-label">KHÔNG GIAN HỌC TẬP</p>
-            <h2>Xin chào, <span id="welcomeName">bạn</span>!</h2>
-            <p>Chúc bạn có một ngày học tập hiệu quả.</p>
+    <!-- LỜI CHÀO -->
+    <section class="welcome-section">
+        <p class="section-label">KHÔNG GIAN HỌC TẬP</p>
+        <h2>Xin chào, <span id="welcomeName">bạn</span>!</h2>
+        <p>Chúc bạn có một ngày học tập hiệu quả.</p>
+    </section>
+
+
+    <!-- TAB 1: TÀI LIỆU -->
+    <section class="student-tab-content active"
+             data-tab-panel="documents">
+
+        <section class="student-section">
+            <h2>Thư viện tài liệu</h2>
+
+            <div class="information-card">
+                <p>Kho tài liệu học tập EduNTA</p>
+                <p>
+                    Nơi lưu trữ và cung cấp tài liệu phục vụ
+                    quá trình học tập, ôn luyện và nghiên cứu.
+                </p>
+            </div>
         </section>
+
+    </section>
+
+
+    <!-- TAB 2: HỌC TẬP -->
+    <section class="student-tab-content"
+             data-tab-panel="learning">
 
         <section class="student-section">
             <h2>Không gian học tập</h2>
@@ -68,11 +120,72 @@
 
             <div class="information-card">
                 <p>Hệ thống học tập EduNTA</p>
-                <p>Chào mừng bạn đến với không gian học tập trực tuyến.</p>
+                <p>
+                    Chào mừng bạn đến với không gian học tập trực tuyến.
+                </p>
             </div>
         </section>
 
-    </main>
+    </section>
+
+
+    <!-- TAB 3: THI - KIỂM TRA -->
+    <section class="student-tab-content"
+             data-tab-panel="exams">
+
+        <section class="student-section">
+            <h2>Thi – Kiểm tra</h2>
+
+            <div class="information-card">
+                <p>Không gian kiểm tra và đánh giá</p>
+                <p>
+                    Khu vực tổ chức các bài kiểm tra và theo dõi
+                    kết quả học tập của học sinh.
+                </p>
+            </div>
+        </section>
+
+    </section>
+
+
+    <!-- TAB 4: TRÒ CHƠI -->
+    <section class="student-tab-content"
+             data-tab-panel="games">
+
+        <section class="student-section">
+            <h2>Trò chơi học tập</h2>
+
+            <div class="information-card">
+                <p>Học tập qua trò chơi</p>
+                <p>
+                    Khu vực các hoạt động tương tác giúp củng cố
+                    kiến thức và tạo hứng thú học tập.
+                </p>
+            </div>
+        </section>
+
+    </section>
+
+
+    <!-- TAB 5: TIN TỨC -->
+    <section class="student-tab-content"
+             data-tab-panel="news">
+
+        <section class="student-section">
+            <h2>Tin tức EduNTA</h2>
+
+            <div class="information-card">
+                <p>Bảng tin học sinh</p>
+                <p>
+                    Cập nhật thông báo, tin tức và những hoạt động
+                    mới nhất của hệ thống.
+                </p>
+            </div>
+        </section>
+
+    </section>
+
+</main>
 
     <footer class="student-footer">
         © 2026 EduNTA – Nhà Nội Trú Anphongsô

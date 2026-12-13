@@ -582,3 +582,88 @@ body {
         padding: 25px 20px;
     }
 }
+/* =========================================
+   EDUNTA - STUDENT NAVIGATION
+========================================= */
+
+.student-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 14px 6%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E4E8ED;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.student-nav-item {
+    padding: 13px 24px;
+
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+
+    color: #687385;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.student-nav-item:hover {
+    color: #142B49;
+    background: #F6F3EC;
+}
+
+.student-nav-item.active {
+    color: #142B49;
+    border-bottom-color: #B99A62;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .student-navigation {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 10px 4%;
+        gap: 4px;
+    }
+
+    .student-nav-item {
+        flex-shrink: 0;
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+}
+/* =========================================
+   EDUNTA - TAB CONTENT
+========================================= */
+
+.student-tab-content {
+    display: none;
+    animation: tabFadeIn 0.3s ease;
+}
+
+.student-tab-content.active {
+    display: block;
+}
+
+@keyframes tabFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
