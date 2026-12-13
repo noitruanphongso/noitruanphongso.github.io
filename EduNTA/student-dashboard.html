@@ -292,7 +292,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/student-dashboard.js"></script>
 
-    <!-- HIỆU ỨNG THIÊN THẠCH, TÊN LỬA, MƯA SAO BĂNG, ĐĨA BAY UFO & PHI HÀNH GIA CHÀO MỪNG LẦN ĐẦU -->
+    <!-- HIỆU ỨNG THIÊN THẠCH, TÊN LỬA, MƯA SAO BĂNG, ĐĨA BAY UFO & PHI HÀNH GIA CHÀO MỪNG -->
     <style>
     #eduntaSpaceStage {
         position: fixed;
@@ -592,7 +592,7 @@
         transform: translateY(0) scale(1);
     }
 
-    /* 6. PHI HÀNH GIA NTA CHÀO MỪNG LẦN ĐẦU (CHỈ TRÊN MÁY TÍNH) */
+    /* 6. PHI HÀNH GIA NTA CHÀO MỪNG MỖI PHIÊN ĐĂNG NHẬP (CHỈ TRÊN MÁY TÍNH) */
     .nta-astronaut-wrap {
         position: fixed;
         right: 36px;
@@ -1030,17 +1030,17 @@
         }
 
         // ==========================================
-        // PHI HÀNH GIA NTA CHÀO MỪNG LẦN ĐẦU (CHỈ MÁY TÍNH)
+        // PHI HÀNH GIA NTA CHÀO MỪNG MỖI PHIÊN ĐĂNG NHẬP (CHỈ MÁY TÍNH)
         // ==========================================
         function initFirstVisitAstronaut() {
             const isDesktop = window.innerWidth >= 1024 && !("ontouchstart" in window && window.innerWidth < 1024);
-            const STORAGE_KEY = "edunta_nta_astronaut_greeted";
+            const SESSION_KEY = "edunta_nta_astronaut_session";
 
-            if (!isDesktop || localStorage.getItem(STORAGE_KEY) === "true") {
+            if (!isDesktop || sessionStorage.getItem(SESSION_KEY) === "true") {
                 return;
             }
 
-            localStorage.setItem(STORAGE_KEY, "true");
+            sessionStorage.setItem(SESSION_KEY, "true");
 
             const wrap = document.createElement("div");
             wrap.className = "nta-astronaut-wrap";
