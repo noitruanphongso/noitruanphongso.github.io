@@ -6,10 +6,38 @@
 
     <title>Trang học sinh | EduNTA</title>
 
+    <!-- FONT CHỮ HỖ TRỢ ĐẦY ĐỦ TIẾNG VIỆT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- GIAO DIỆN KÍNH MỜ VŨ TRỤ ĐỒNG BỘ VỚI BACKGROUND -->
+    <!-- GIAO DIỆN KÍNH MỜ VŨ TRỤ ĐỒNG BỘ VỚI BACKGROUND & SỬA LỖI FONT TIẾNG VIỆT -->
     <style>
+        /* ĐỒNG BỘ FONT CHUẨN TIẾNG VIỆT TOÀN TRANG */
+        body,
+        button,
+        input,
+        .student-header,
+        .student-navigation,
+        .student-main,
+        .student-footer,
+        .password-modal {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        }
+
+        h1, h2, h3,
+        .welcome-text h2,
+        .student-section h2,
+        .learning-card h3,
+        .information-card p:first-child,
+        .password-modal-header h2 {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+            font-feature-settings: normal !important;
+            letter-spacing: -0.01em !important;
+        }
+
         /* 1. THANH ĐIỀU HƯỚNG DẠNG PILL KÍNH MỜ */
         .student-navigation {
             background: transparent !important;
@@ -71,7 +99,6 @@
             padding: 36px 42px 22px !important;
         }
 
-        /* Vòng quỹ đạo trang trí bên phải banner */
         .welcome-section::before {
             content: "";
             position: absolute;
@@ -99,7 +126,6 @@
             pointer-events: none;
         }
 
-        /* Đảo bố cục: Logo E bên trái, lời chào bên phải giống ảnh mẫu */
         .welcome-content {
             display: flex !important;
             flex-direction: row-reverse !important;
@@ -147,7 +173,6 @@
             opacity: 0.92;
         }
 
-        /* Khối biểu tượng E phát sáng kèm vòng quỹ đạo */
         .welcome-decoration {
             position: relative;
             display: flex !important;
@@ -166,6 +191,7 @@
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
+            font-family: 'Playfair Display', Georgia, serif !important;
             font-size: 62px !important;
             font-weight: 800 !important;
             color: #FDE68A !important;
@@ -179,7 +205,6 @@
             margin-bottom: 16px !important;
         }
 
-        /* Vòng quỹ đạo nghiêng bao quanh chữ E */
         .welcome-symbol::before {
             content: "";
             position: absolute;
@@ -222,7 +247,7 @@
         /* 3. TIÊU ĐỀ MỤC & THẺ NỘI DUNG KÍNH MỜ TỐI MÀU */
         .student-section h2 {
             color: #F8FAFC !important;
-            font-size: 22px !important;
+            font-size: 21px !important;
             font-weight: 700 !important;
             padding-bottom: 12px !important;
             margin-bottom: 18px !important;
@@ -250,12 +275,16 @@
         .information-card p:first-child,
         .learning-card h3 {
             color: #FFFFFF !important;
+            font-size: 17px !important;
             font-weight: 700 !important;
+            line-height: 1.4 !important;
         }
 
         .information-card p:last-child,
         .learning-card p {
             color: #CBD5E1 !important;
+            font-size: 14px !important;
+            line-height: 1.6 !important;
         }
 
         .learning-card .card-icon {
@@ -650,7 +679,7 @@
         filter: blur(1.5px);
     }
 
-    /* 3. VỤ NỔ & CHỮ NỘI TRÚ ANGPHONGSÔ */
+    /* 3. VỤ NỔ & CHỮ NỘI TRÚ ANPHONGSÔ */
     .edunta-explosion {
         position: absolute;
         width: 16px;
@@ -701,10 +730,10 @@
         position: absolute;
         transform: translate(-50%, -50%);
         white-space: nowrap;
-        font-family: 'Playfair Display', serif;
-        font-size: 26px;
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-size: 24px;
         font-weight: 800;
-        letter-spacing: 1px;
+        letter-spacing: 0.5px;
         padding: 10px 22px;
         border-radius: 999px;
         background: rgba(15, 12, 41, 0.92);
@@ -855,10 +884,10 @@
     }
 
     .edunta-ufo-word {
-        font-family: 'Playfair Display', serif;
-        font-size: 20px;
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-size: 19px;
         font-weight: 800;
-        letter-spacing: 2px;
+        letter-spacing: 1.5px;
         color: #FFFFFF;
         text-shadow:
             0 0 10px #00F5D4,
@@ -1105,7 +1134,7 @@
 
             const greeting = document.createElement("div");
             greeting.className = "edunta-greeting";
-            greeting.textContent = "Nội Trú Angphongsô";
+            greeting.textContent = "Nội Trú Anphongsô";
             const safeX = Math.min(Math.max(x, 160), window.innerWidth - 160);
             greeting.style.left = safeX + "px";
             greeting.style.top = y + "px";
