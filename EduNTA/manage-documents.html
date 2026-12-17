@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý tài liệu - EduNTA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+
+        <div>
+            <h1>EduNTA</h1>
+            <p>HỆ THỐNG QUẢN LÝ TÀI LIỆU HỌC TẬP</p>
+        </div>
+
+        <div class="admin-user">
+            <span id="managerName">Đang tải...</span>
+
+            <a href="teacher-dashboard.html">
+                Quay lại Dashboard
+            </a>
+        </div>
+
+    </header>
+
+
+    <main class="admin-container">
+
+        <h2>Quản lý tài liệu học tập</h2>
+
+        <p>
+            Tải lên, lưu nháp và công bố tài liệu học tập
+            dành cho học sinh EduNTA.
+        </p>
+
+
+        <!-- FORM TẢI TÀI LIỆU -->
+        <section class="document-upload-section">
+
+            <h3>Thêm tài liệu mới</h3>
+
+            <form id="documentUploadForm">
+
+                <div>
+                    <label for="documentTitle">Tên tài liệu</label>
+
+                    <input
+                        type="text"
+                        id="documentTitle"
+                        placeholder="Nhập tên tài liệu"
+                        required
+                    >
+                </div>
+
+
+                <div>
+                    <label for="documentDescription">Mô tả</label>
+
+                    <textarea
+                        id="documentDescription"
+                        placeholder="Mô tả nội dung tài liệu..."
+                    ></textarea>
+                </div>
+
+
+                <div>
+                    <label for="documentSubject">Môn học</label>
+
+                    <select id="documentSubject" required>
+
+                        <option value="general">
+                            Tài liệu chung
+                        </option>
+
+                        <option value="math">
+                            Toán học
+                        </option>
+
+                        <option value="literature">
+                            Ngữ văn
+                        </option>
+
+                        <option value="english">
+                            Tiếng Anh
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div>
+                    <label for="documentFile">Chọn tệp tài liệu</label>
+
+                    <input
+                        type="file"
+                        id="documentFile"
+                        required
+                    >
+
+                    <small>
+                        Dung lượng tối đa: 50 MB.
+                    </small>
+                </div>
+
+
+                <button type="submit" id="saveDocumentButton">
+                    Lưu bản nháp
+                </button>
+
+            </form>
+
+            <p id="uploadMessage"></p>
+
+        </section>
+
+
+        <!-- DANH SÁCH TÀI LIỆU -->
+        <section class="document-list-section">
+
+            <h3>Danh sách tài liệu</h3>
+
+            <div id="documentList">
+
+                <p>Đang tải danh sách tài liệu...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JAVASCRIPT QUẢN LÝ TÀI LIỆU -->
+    <script src="js/manage-documents.js"></script>
+
+</body>
+
+</html>
