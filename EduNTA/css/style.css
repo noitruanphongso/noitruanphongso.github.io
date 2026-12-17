@@ -2108,3 +2108,74 @@ body.admin-page:has(#documentUploadForm) #documentList .information-card {
         padding: 22px;
     }
 }
+/* =========================================
+   DOCUMENT MANAGEMENT - MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 600px) {
+
+    body.admin-page:has(#documentUploadForm) {
+        overflow-x: hidden;
+    }
+
+    body.admin-page:has(#documentUploadForm) .admin-header {
+        padding: 20px 18px;
+        gap: 15px;
+    }
+
+    body.admin-page:has(#documentUploadForm) .admin-header h1 {
+        font-size: 23px;
+    }
+
+    body.admin-page:has(#documentUploadForm) .admin-header p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    body.admin-page:has(#documentUploadForm) .admin-user {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    body.admin-page:has(#documentUploadForm) .admin-container {
+        width: auto;
+        margin: 25px 14px;
+    }
+
+    body.admin-page:has(#documentUploadForm) .admin-container > h2 {
+        font-size: 24px;
+        line-height: 1.35;
+    }
+
+    body.admin-page:has(#documentUploadForm) .document-upload-section,
+    body.admin-page:has(#documentUploadForm) .document-list-section {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    body.admin-page:has(#documentUploadForm) .document-upload-section h3,
+    body.admin-page:has(#documentUploadForm) .document-list-section h3 {
+        font-size: 19px;
+    }
+
+    body.admin-page:has(#documentUploadForm) #documentUploadForm input,
+    body.admin-page:has(#documentUploadForm) #documentUploadForm textarea,
+    body.admin-page:has(#documentUploadForm) #documentUploadForm select {
+        box-sizing: border-box;
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    body.admin-page:has(#documentUploadForm) #documentUploadForm input[type="file"] {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    body.admin-page:has(#documentUploadForm) #saveDocumentButton {
+        width: 100%;
+        padding: 15px;
+    }
+}
