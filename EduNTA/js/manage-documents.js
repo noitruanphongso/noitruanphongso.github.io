@@ -188,9 +188,48 @@ async function loadDocuments() {
         const fileName = document.createElement("p");
         fileName.textContent = "Tệp: " + item.file_name;
 
-        card.append(title, description, subject, status, fileName);
+        const publishButton = document.createElement("button");
 
-        documentList.appendChild(card);
+publishButton.textContent = item.is_published
+    ? "Thu hồi công bố"
+    : "Công bố tài liệu";
+
+publishButton.addEventListener("click", async function () {
+
+    publishButton.disabled = true;
+
+    publishButton.textContent = "Đang cập nhật...";
+
+    const { error } = await supabaseClient
+        .from("learning_documents")
+        .update({
+            is_published: !item.is_published,
+            updated_at: new Date().toISOString()
+        })
+        .eq("id", item.id);
+
+    if (error) {
+        alert("Không thể cập nhật trạng thái: " + error.message);
+        publishButton.disabled = false;
+        publishButton.textContent = item.is_published
+            ? "Thu hồi công bố"
+            : "Công bố tài liệu";
+        return;
+    }
+
+    await loadDocuments();
+});
+
+card.append(
+    title,
+    description,
+    subject,
+    status,
+    fileName,
+    publishButton
+);
+
+documentList.appendChild(card);
     });
 }
 
