@@ -1940,3 +1940,171 @@ body {
                    scale(1.05);
     }
 }
+/* =========================================
+   EDUNTA - DOCUMENT MANAGEMENT
+========================================= */
+
+body.admin-page:has(#documentUploadForm) {
+    background: #F6F3EC !important;
+    color: #263548;
+    font-family: "Roboto", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+body.admin-page:has(#documentUploadForm) .admin-header {
+    background: linear-gradient(110deg, #10233D, #1C385B);
+    color: #FFFFFF;
+    padding: 22px 6%;
+    border-bottom: 3px solid #B99A62;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 5px 20px rgba(20, 43, 73, 0.12);
+}
+
+body.admin-page:has(#documentUploadForm) .admin-header h1 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: #FFFFFF;
+}
+
+body.admin-page:has(#documentUploadForm) .admin-header p {
+    color: #D8C59E;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+body.admin-page:has(#documentUploadForm) .admin-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+body.admin-page:has(#documentUploadForm) .admin-user a {
+    color: #D8C59E;
+    text-decoration: none;
+}
+
+body.admin-page:has(#documentUploadForm) .admin-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+body.admin-page:has(#documentUploadForm) .admin-container > h2 {
+    color: #142B49;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+body.admin-page:has(#documentUploadForm) .admin-container > p {
+    color: #788493;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+body.admin-page:has(#documentUploadForm) .document-upload-section,
+body.admin-page:has(#documentUploadForm) .document-list-section {
+    background: #FFFFFF;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid #E4E8ED;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 43, 73, 0.05);
+}
+
+body.admin-page:has(#documentUploadForm) .document-upload-section h3,
+body.admin-page:has(#documentUploadForm) .document-list-section h3 {
+    color: #142B49;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+body.admin-page:has(#documentUploadForm) #documentUploadForm > div {
+    margin-bottom: 20px;
+}
+
+body.admin-page:has(#documentUploadForm) #documentUploadForm label {
+    display: block;
+    color: #142B49;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+body.admin-page:has(#documentUploadForm) #documentUploadForm input:not([type="file"]),
+body.admin-page:has(#documentUploadForm) #documentUploadForm textarea,
+body.admin-page:has(#documentUploadForm) #documentUploadForm select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #D5DCE5;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #263548;
+    font: inherit;
+}
+
+body.admin-page:has(#documentUploadForm) #documentUploadForm textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+body.admin-page:has(#documentUploadForm) #documentUploadForm input:focus,
+body.admin-page:has(#documentUploadForm) #documentUploadForm textarea:focus,
+body.admin-page:has(#documentUploadForm) #documentUploadForm select:focus {
+    outline: none;
+    border-color: #B99A62;
+    box-shadow: 0 0 0 3px rgba(185, 154, 98, 0.12);
+}
+
+body.admin-page:has(#documentUploadForm) #documentUploadForm small {
+    display: block;
+    color: #788493;
+    margin-top: 8px;
+}
+
+body.admin-page:has(#documentUploadForm) #saveDocumentButton {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #142B49;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+body.admin-page:has(#documentUploadForm) #saveDocumentButton:hover {
+    background: #203F65;
+    transform: translateY(-2px);
+}
+
+body.admin-page:has(#documentUploadForm) #uploadMessage {
+    margin-top: 18px;
+    color: #145B3B;
+    font-weight: 600;
+}
+
+body.admin-page:has(#documentUploadForm) #documentList .information-card {
+    margin-bottom: 18px;
+}
+
+@media (max-width: 650px) {
+    body.admin-page:has(#documentUploadForm) .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body.admin-page:has(#documentUploadForm) .admin-container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    body.admin-page:has(#documentUploadForm) .document-upload-section,
+    body.admin-page:has(#documentUploadForm) .document-list-section {
+        padding: 22px;
+    }
+}
