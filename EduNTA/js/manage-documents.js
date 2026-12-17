@@ -190,9 +190,13 @@ async function loadDocuments() {
 
         const publishButton = document.createElement("button");
 
-publishButton.textContent = item.is_published
-    ? "Thu hồi công bố"
-    : "Công bố tài liệu";
+publishButton.className = item.is_published
+    ? "document-publish-btn is-published"
+    : "document-publish-btn is-draft";
+
+publishButton.innerHTML = item.is_published
+    ? '<i class="fas fa-undo"></i> Thu hồi công bố'
+    : '<i class="fas fa-paper-plane"></i> Công bố tài liệu';
 
 publishButton.addEventListener("click", async function () {
 
@@ -211,9 +215,9 @@ publishButton.addEventListener("click", async function () {
     if (error) {
         alert("Không thể cập nhật trạng thái: " + error.message);
         publishButton.disabled = false;
-        publishButton.textContent = item.is_published
-            ? "Thu hồi công bố"
-            : "Công bố tài liệu";
+        publishButton.innerHTML = item.is_published
+    ? '<i class="fas fa-undo"></i> Thu hồi công bố'
+    : '<i class="fas fa-paper-plane"></i> Công bố tài liệu';
         return;
     }
 
