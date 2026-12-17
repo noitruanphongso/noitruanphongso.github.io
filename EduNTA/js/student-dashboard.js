@@ -30,6 +30,8 @@ const confirmPassword = document.getElementById("confirmPassword");
 
 const passwordMessage = document.getElementById("passwordMessage");
 const changePasswordButton = document.getElementById("changePasswordButton");
+// Phần tử hiển thị tài liệu học tập
+const studentDocumentList = document.getElementById("studentDocumentList");
 
 
 // 3. ĐĂNG XUẤT
@@ -83,6 +85,8 @@ async function initializeStudentDashboard() {
 
         // Hiển thị tên học sinh
         const name = profile.full_name || "Học sinh";
+        // Tải thư viện tài liệu đã được công bố
+await loadStudentDocuments();
 
         studentName.textContent = name;
         welcomeName.textContent = name;
@@ -245,7 +249,107 @@ navigationItems.forEach(item => {
 
 });
 
+// ==========================================
+// 8. THƯ VIỆN TÀI LIỆU HỌC SINH
+// ==========================================
 
+async function loadStudentDocuments() {
+
+    studentDocumentList.textContent = "Đang tải tài liệu...";
+
+    const { data: documents, error } = await supabaseClient
+        .from("learning_documents")
+        .select("id, title, description, subject, file_name, file_path, file_type, file_size, created_at")
+        .eq("is_published", true)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Lỗi tải tài liệu:", error);
+        studentDocumentList.textContent =
+            "Không thể tải tài liệu. Vui lòng thử lại.";
+        return;
+    }
+
+    studentDocumentList.replaceChildren();
+
+    if (!documents || documents.length === 0) {
+        studentDocumentList.textContent =
+            "Hiện chưa có tài liệu học tập được công bố.";
+        return;
+    }
+
+    const subjects = {
+        math: "Toán học",
+        literature: "Ngữ văn",
+        english: "Tiếng Anh",
+        general: "Tài liệu chung"
+    };
+
+    for (const item of documents) {
+
+        const card = document.createElement("div");
+        card.className = "information-card";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const description = document.createElement("p");
+        description.textContent =
+            item.description || "Không có mô tả.";
+
+        const subject = document.createElement("p");
+        subject.textContent =
+            "Môn học: " + (subjects[item.subject] || item.subject);
+
+        const fileName = document.createElement("p");
+        fileName.textContent = "Tệp: " + item.file_name;
+
+        const openButton = document.createElement("button");
+        openButton.textContent = "Xem / Tải tài liệu";
+
+        openButton.addEventListener("click", async function () {
+
+            openButton.disabled = true;
+            openButton.textContent = "Đang chuẩn bị...";
+
+            try {
+
+                const { data, error } = await supabaseClient.storage
+                    .from("learning-resources")
+                    .createSignedUrl(item.file_path, 300);
+
+                if (error) {
+                    throw error;
+                }
+
+                window.open(data.signedUrl, "_blank", "noopener");
+
+            } catch (error) {
+
+                console.error("Lỗi mở tài liệu:", error);
+
+                alert("Không thể mở tài liệu: " + error.message);
+
+            } finally {
+
+                openButton.disabled = false;
+                openButton.textContent = "Xem / Tải tài liệu";
+
+            }
+
+        });
+
+        card.append(
+            title,
+            description,
+            subject,
+            fileName,
+            openButton
+        );
+
+        studentDocumentList.appendChild(card);
+    }
+}
 // ==========================================
 // 7. KHỞI ĐỘNG TRANG HỌC SINH
 // ==========================================
