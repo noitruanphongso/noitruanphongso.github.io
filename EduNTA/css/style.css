@@ -1944,7 +1944,7 @@ body {
    EDUNTA - DOCUMENT MANAGEMENT
 ========================================= */
 
-body.admin-page:has(#documentUploadForm) {
+body.document-management-page {
     background: #F6F3EC !important;
     color: #263548;
     font-family: "Roboto", Arial, sans-serif;

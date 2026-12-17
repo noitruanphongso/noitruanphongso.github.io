@@ -144,36 +144,29 @@ async function loadDocuments() {
             .order("created_at", { ascending: false });
 
     if (error) {
-
         documentList.textContent =
             "Không thể tải danh sách tài liệu: " + error.message;
-
         return;
     }
 
     documentList.replaceChildren();
 
     if (!documents || documents.length === 0) {
-
         documentList.textContent = "Chưa có tài liệu nào.";
-
         return;
     }
 
-    documents.forEach(document => {
+    documents.forEach(item => {
 
         const card = document.createElement("div");
-
         card.className = "information-card";
 
         const title = document.createElement("h4");
-
-        title.textContent = document.title;
+        title.textContent = item.title;
 
         const description = document.createElement("p");
-
         description.textContent =
-            document.description || "Không có mô tả.";
+            item.description || "Không có mô tả.";
 
         const subject = document.createElement("p");
 
@@ -185,32 +178,21 @@ async function loadDocuments() {
         };
 
         subject.textContent =
-            "Môn học: " + (subjects[document.subject] || document.subject);
+            "Môn học: " + (subjects[item.subject] || item.subject);
 
         const status = document.createElement("p");
-
-        status.textContent = document.is_published
+        status.textContent = item.is_published
             ? "Trạng thái: Đã công bố"
             : "Trạng thái: Bản nháp";
 
         const fileName = document.createElement("p");
+        fileName.textContent = "Tệp: " + item.file_name;
 
-        fileName.textContent = "Tệp: " + document.file_name;
-
-        card.append(
-            title,
-            description,
-            subject,
-            status,
-            fileName
-        );
+        card.append(title, description, subject, status, fileName);
 
         documentList.appendChild(card);
-
     });
-
 }
-
 
 // 7. TẢI FILE LÊN SUPABASE STORAGE
 
