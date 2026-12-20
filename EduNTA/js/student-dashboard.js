@@ -38,6 +38,12 @@ const pdfViewerPages = document.getElementById("pdfViewerPages");
 const closeDocumentViewer = document.getElementById("closeDocumentViewer");
 const downloadCurrentDocument = document.getElementById("downloadCurrentDocument");
 const toggleDocumentFullscreen = document.getElementById("toggleDocumentFullscreen");
+const zoomOutPdf = document.getElementById("zoomOutPdf");
+const zoomInPdf = document.getElementById("zoomInPdf");
+const pdfZoomLevel = document.getElementById("pdfZoomLevel");
+
+// Mức phóng đại PDF mặc định: 125%
+let pdfZoom = 1.25;
 
 let currentDocument = null;
 let pdfRenderTask = null;
@@ -92,7 +98,9 @@ async function renderPdfDocument(pdfData) {
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
         const page = await pdf.getPage(pageNumber);
 
-        const viewport = page.getViewport({ scale: 1.25 });
+        const viewport = page.getViewport({
+            scale: pdfZoom
+        });
 
         const canvas = document.createElement("canvas");
         const context = canvas.getContext("2d");
@@ -106,6 +114,49 @@ async function renderPdfDocument(pdfData) {
             canvasContext: context,
             viewport: viewport
         }).promise;
+    }
+
+    pdfZoomLevel.textContent = Math.round(pdfZoom * 100) + "%";
+}
+// ĐIỀU CHỈNH ĐỘ PHÓNG ĐẠI PDF
+zoomInPdf.addEventListener("click", async function () {
+    if (!currentDocument) return;
+
+    pdfZoom = Math.min(pdfZoom + 0.25, 3);
+    await reloadCurrentPdf();
+});
+
+zoomOutPdf.addEventListener("click", async function () {
+    if (!currentDocument) return;
+
+    pdfZoom = Math.max(pdfZoom - 0.25, 0.5);
+    await reloadCurrentPdf();
+});
+
+// TẢI LẠI PDF VỚI KÍCH THƯỚC MỚI
+async function reloadCurrentPdf() {
+    if (!currentDocument) return;
+
+    try {
+        const { data, error } = await supabaseClient.storage
+            .from("learning-resources")
+            .createSignedUrl(currentDocument.file_path, 300);
+
+        if (error) throw error;
+
+        const response = await fetch(data.signedUrl);
+
+        if (!response.ok) {
+            throw new Error("Không thể tải PDF.");
+        }
+
+        const pdfData = await response.arrayBuffer();
+
+        await renderPdfDocument(pdfData);
+
+    } catch (error) {
+        console.error("Lỗi điều chỉnh kích thước PDF:", error);
+        alert("Không thể điều chỉnh kích thước tài liệu.");
     }
 }
 // TẢI TÀI LIỆU ĐANG ĐƯỢC MỞ
