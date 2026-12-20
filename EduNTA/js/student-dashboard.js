@@ -372,6 +372,9 @@ async function loadStudentDocuments() {
                     .createSignedUrl(item.file_path, 300);
 
                 if (error) throw error;
+                
+                console.log("SIGNED PDF URL:", data.signedUrl);
+                console.log("FILE TYPE:", item.file_type);
 
                 const fileType = (item.file_type || "").toLowerCase();
 
