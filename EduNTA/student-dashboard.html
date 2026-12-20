@@ -406,6 +406,97 @@
         padding: 10px 14px;
     }
 }
+    /* THƯ VIỆN TÀI LIỆU EDUNTA */
+#studentDocumentList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.document-card {
+    position: relative;
+    padding: 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all 0.25s ease;
+}
+
+.document-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.document-card:focus-visible {
+    outline: 3px solid #f4c95d;
+    outline-offset: 4px;
+}
+
+.document-card-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+.document-card-subject {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.document-card h3 {
+    font-size: 18px;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.document-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.8;
+    margin-bottom: 16px;
+}
+
+.document-card small {
+    display: block;
+    font-size: 12px;
+    opacity: 0.65;
+    overflow-wrap: anywhere;
+}
+
+.document-viewer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#downloadCurrentDocument {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: #f4c95d;
+    color: #26334a;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#downloadCurrentDocument:hover {
+    filter: brightness(1.08);
+}
+
+@media (max-width: 600px) {
+    #studentDocumentList {
+        grid-template-columns: 1fr;
+    }
+}
     </style>
 </head>
 
@@ -529,16 +620,24 @@
 
         <div class="document-viewer-header">
 
-            <h3 id="documentViewerTitle">Xem tài liệu</h3>
+    <h3 id="documentViewerTitle">Xem tài liệu</h3>
 
-            <button
-                type="button"
-                id="closeDocumentViewer"
-                aria-label="Đóng tài liệu">
-                ✕
-            </button>
+    <div class="document-viewer-actions">
 
-        </div>
+        <button type="button" id="downloadCurrentDocument">
+            ↓ Tải xuống
+        </button>
+
+        <button
+            type="button"
+            id="closeDocumentViewer"
+            aria-label="Đóng tài liệu">
+            ✕
+        </button>
+
+    </div>
+
+</div>
 
         <div class="document-viewer-body">
 

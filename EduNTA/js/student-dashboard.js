@@ -36,10 +36,47 @@ const documentViewerModal = document.getElementById("documentViewerModal");
 const documentViewerTitle = document.getElementById("documentViewerTitle");
 const documentViewerFrame = document.getElementById("documentViewerFrame");
 const closeDocumentViewer = document.getElementById("closeDocumentViewer");
+const downloadCurrentDocument = document.getElementById("downloadCurrentDocument");
+
+let currentDocument = null;
 closeDocumentViewer.addEventListener("click", function () {
     documentViewerFrame.src = "about:blank";
+    documentViewerFrame.srcdoc = "";
     documentViewerModal.hidden = true;
     document.body.style.overflow = "";
+    currentDocument = null;
+});
+// TẢI TÀI LIỆU ĐANG ĐƯỢC MỞ
+downloadCurrentDocument.addEventListener("click", async function () {
+    if (!currentDocument) return;
+
+    downloadCurrentDocument.disabled = true;
+    downloadCurrentDocument.textContent = "Đang tải...";
+
+    try {
+        const { data, error } = await supabaseClient.storage
+            .from("learning-resources")
+            .createSignedUrl(currentDocument.file_path, 300, {
+                download: currentDocument.file_name
+            });
+
+        if (error) throw error;
+
+        const link = document.createElement("a");
+        link.href = data.signedUrl;
+        link.download = currentDocument.file_name;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+    } catch (error) {
+        console.error("Lỗi tải tài liệu:", error);
+        alert("Không thể tải tài liệu. Vui lòng thử lại.");
+    } finally {
+        downloadCurrentDocument.disabled = false;
+        downloadCurrentDocument.textContent = "↓ Tải xuống";
+    }
 });
 
 
@@ -292,6 +329,17 @@ async function loadStudentDocuments() {
     documents.forEach((item) => {
         const card = document.createElement("div");
         card.className = "document-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "Mở tài liệu " + item.title);
+
+        const icon = document.createElement("div");
+        icon.className = "document-card-icon";
+        icon.textContent = "📚";
+
+        const subject = document.createElement("span");
+        subject.className = "document-card-subject";
+        subject.textContent = item.subject || "Tài liệu học tập";
 
         const title = document.createElement("h3");
         title.textContent = item.title;
@@ -299,18 +347,24 @@ async function loadStudentDocuments() {
         const description = document.createElement("p");
         description.textContent = item.description || "Chưa có mô tả.";
 
-        const viewButton = document.createElement("button");
-        viewButton.type = "button";
-        viewButton.textContent = "Xem tài liệu";
+        const fileName = document.createElement("small");
+        fileName.textContent = item.file_name || "Tệp tài liệu";
 
-        const downloadButton = document.createElement("button");
-        downloadButton.type = "button";
-        downloadButton.textContent = "Tải xuống";
+        card.appendChild(icon);
+        card.appendChild(subject);
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(fileName);
 
-        // XEM TÀI LIỆU TRONG EDUNTA
-        viewButton.addEventListener("click", async () => {
-            viewButton.disabled = true;
-            viewButton.textContent = "Đang mở...";
+        // BẤM VÀO KHUNG ĐỂ MỞ TÀI LIỆU
+        async function openDocument() {
+            currentDocument = item;
+            documentViewerFrame.src = "about:blank";
+            documentViewerFrame.srcdoc = "";
+
+            documentViewerTitle.textContent = item.title;
+            documentViewerModal.hidden = false;
+            document.body.style.overflow = "hidden";
 
             try {
                 const { data, error } = await supabaseClient.storage
@@ -322,61 +376,48 @@ async function loadStudentDocuments() {
                 const fileType = (item.file_type || "").toLowerCase();
 
                 if (
-                    !fileType.includes("pdf") &&
-                    !fileType.includes("image")
+                    fileType.includes("pdf") ||
+                    fileType.includes("image")
                 ) {
-                    alert("Định dạng này chưa hỗ trợ xem trực tiếp. Bạn có thể tải tài liệu xuống.");
-                    return;
+                    documentViewerFrame.src = data.signedUrl;
+                } else {
+                    documentViewerFrame.srcdoc = `
+                        <html>
+                            <body style="
+                                font-family: Arial, sans-serif;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                height: 90vh;
+                                text-align: center;
+                                color: #555;
+                            ">
+                                <div>
+                                    <h2>📄 Tài liệu đã sẵn sàng</h2>
+                                    <p>Định dạng này chưa hỗ trợ xem trực tiếp.</p>
+                                    <p>Hãy sử dụng nút Tải xuống phía trên.</p>
+                                </div>
+                            </body>
+                        </html>
+                    `;
                 }
-
-                documentViewerTitle.textContent = item.title;
-                documentViewerFrame.src = data.signedUrl;
-                documentViewerModal.hidden = false;
-                document.body.style.overflow = "hidden";
 
             } catch (error) {
                 console.error("Lỗi mở tài liệu:", error);
                 alert("Không thể mở tài liệu. Vui lòng thử lại.");
-            } finally {
-                viewButton.disabled = false;
-                viewButton.textContent = "Xem tài liệu";
+                documentViewerModal.hidden = true;
+                document.body.style.overflow = "";
+            }
+        }
+
+        card.addEventListener("click", openDocument);
+
+        card.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openDocument();
             }
         });
-
-        // TẢI TÀI LIỆU VỀ THIẾT BỊ
-        downloadButton.addEventListener("click", async () => {
-            downloadButton.disabled = true;
-            downloadButton.textContent = "Đang tải...";
-
-            try {
-                const { data, error } = await supabaseClient.storage
-                    .from("learning-resources")
-                    .createSignedUrl(item.file_path, 300, {
-                        download: item.file_name
-                    });
-
-                if (error) throw error;
-
-                const link = document.createElement("a");
-                link.href = data.signedUrl;
-                link.download = item.file_name;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-
-            } catch (error) {
-                console.error("Lỗi tải tài liệu:", error);
-                alert("Không thể tải tài liệu. Vui lòng thử lại.");
-            } finally {
-                downloadButton.disabled = false;
-                downloadButton.textContent = "Tải xuống";
-            }
-        });
-
-        card.appendChild(title);
-        card.appendChild(description);
-        card.appendChild(viewButton);
-        card.appendChild(downloadButton);
 
         studentDocumentList.appendChild(card);
     });
