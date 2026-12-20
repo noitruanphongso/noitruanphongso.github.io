@@ -34,25 +34,68 @@ const changePasswordButton = document.getElementById("changePasswordButton");
 const studentDocumentList = document.getElementById("studentDocumentList");
 const documentViewerModal = document.getElementById("documentViewerModal");
 const documentViewerTitle = document.getElementById("documentViewerTitle");
-const documentViewerFrame = document.getElementById("documentViewerFrame");
+const pdfViewerPages = document.getElementById("pdfViewerPages");
 const closeDocumentViewer = document.getElementById("closeDocumentViewer");
 const downloadCurrentDocument = document.getElementById("downloadCurrentDocument");
 
 let currentDocument = null;
-let currentPreviewUrl = null;
+let pdfRenderTask = null;
+// CẤU HÌNH PDF.JS
+if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
 closeDocumentViewer.addEventListener("click", function () {
-    documentViewerFrame.src = "about:blank";
-    documentViewerFrame.srcdoc = "";
-
-    if (currentPreviewUrl) {
-        URL.revokeObjectURL(currentPreviewUrl);
-        currentPreviewUrl = null;
-    }
+    pdfViewerPages.innerHTML = `
+        <p class="pdf-viewer-loading">
+            Chọn tài liệu để bắt đầu xem.
+        </p>
+    `;
 
     documentViewerModal.hidden = true;
     document.body.style.overflow = "";
     currentDocument = null;
 });
+// ==========================================
+// HIỂN THỊ PDF BẰNG PDF.JS
+// ==========================================
+
+async function renderPdfDocument(pdfData) {
+    pdfViewerPages.innerHTML = `
+        <p class="pdf-viewer-loading">
+            Đang tải tài liệu PDF...
+        </p>
+    `;
+
+    if (!window.pdfjsLib) {
+        throw new Error("Thư viện PDF.js chưa được tải.");
+    }
+
+    const pdf = await pdfjsLib.getDocument({
+        data: pdfData
+    }).promise;
+
+    pdfViewerPages.innerHTML = "";
+
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const page = await pdf.getPage(pageNumber);
+
+        const viewport = page.getViewport({ scale: 1.25 });
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        pdfViewerPages.appendChild(canvas);
+
+        await page.render({
+            canvasContext: context,
+            viewport: viewport
+        }).promise;
+    }
+}
 // TẢI TÀI LIỆU ĐANG ĐƯỢC MỞ
 downloadCurrentDocument.addEventListener("click", async function () {
     if (!currentDocument) return;
@@ -363,83 +406,71 @@ async function loadStudentDocuments() {
         card.appendChild(description);
         card.appendChild(fileName);
 
-        // BẤM VÀO KHUNG ĐỂ MỞ TÀI LIỆU
-        async function openDocument() {
-            currentDocument = item;
-            documentViewerFrame.src = "about:blank";
-            documentViewerFrame.srcdoc = "";
+// BẤM VÀO KHUNG ĐỂ MỞ TÀI LIỆU
+async function openDocument() {
+    currentDocument = item;
 
-            documentViewerTitle.textContent = item.title;
-            documentViewerModal.hidden = false;
-            document.body.style.overflow = "hidden";
+    pdfViewerPages.innerHTML = `
+        <p class="pdf-viewer-loading">
+            Đang chuẩn bị tài liệu...
+        </p>
+    `;
 
-            try {
-                const { data, error } = await supabaseClient.storage
-                    .from("learning-resources")
-                    .createSignedUrl(item.file_path, 300);
+    documentViewerTitle.textContent = item.title;
+    documentViewerModal.hidden = false;
+    document.body.style.overflow = "hidden";
 
-                if (error) throw error;
-                
-                console.log("SIGNED PDF URL:", data.signedUrl);
-                console.log("FILE TYPE:", item.file_type);
-                console.log("DOCUMENT PATH:", item.file_path);
-                console.log("VIEWER FRAME:", documentViewerFrame);
+    try {
+        const { data, error } = await supabaseClient.storage
+            .from("learning-resources")
+            .createSignedUrl(item.file_path, 300);
 
-                const fileType = (item.file_type || "").toLowerCase();
+        if (error) throw error;
 
-                if (
-    fileType.includes("pdf") ||
-    fileType.includes("image")
-) {
-    const response = await fetch(data.signedUrl);
+        const fileType = (item.file_type || "").toLowerCase();
+        const fileName = (item.file_name || "").toLowerCase();
 
-    if (!response.ok) {
-        throw new Error("Không thể tải nội dung tài liệu.");
-    }
+        if (fileType.includes("pdf") || fileName.endsWith(".pdf")) {
+            const response = await fetch(data.signedUrl);
 
-    const fileBlob = await response.blob();
-
-// Giải phóng URL cũ nếu có
-if (currentPreviewUrl) {
-    URL.revokeObjectURL(currentPreviewUrl);
-    currentPreviewUrl = null;
-}
-
-// Tạo URL xem trước mới
-currentPreviewUrl = URL.createObjectURL(fileBlob);
-
-documentViewerFrame.src = currentPreviewUrl;
-} 
-                else {
-                    documentViewerFrame.srcdoc = `
-                        <html>
-                            <body style="
-                                font-family: Arial, sans-serif;
-                                display: flex;
-                                align-items: center;
-                                justify-content: center;
-                                height: 90vh;
-                                text-align: center;
-                                color: #555;
-                            ">
-                                <div>
-                                    <h2>📄 Tài liệu đã sẵn sàng</h2>
-                                    <p>Định dạng này chưa hỗ trợ xem trực tiếp.</p>
-                                    <p>Hãy sử dụng nút Tải xuống phía trên.</p>
-                                </div>
-                            </body>
-                        </html>
-                    `;
-                }
-
-            } catch (error) {
-                console.error("Lỗi mở tài liệu:", error);
-                alert("Không thể mở tài liệu. Vui lòng thử lại.");
-                documentViewerModal.hidden = true;
-                document.body.style.overflow = "";
+            if (!response.ok) {
+                throw new Error("Không thể tải nội dung PDF.");
             }
+
+            const pdfData = await response.arrayBuffer();
+            await renderPdfDocument(pdfData);
+        }
+        else if (fileType.includes("image")) {
+            pdfViewerPages.innerHTML = "";
+
+            const image = document.createElement("img");
+            image.src = data.signedUrl;
+            image.alt = item.title;
+            image.style.maxWidth = "100%";
+            image.style.height = "auto";
+
+            pdfViewerPages.appendChild(image);
+        }
+        else {
+            pdfViewerPages.innerHTML = `
+                <div class="pdf-viewer-loading">
+                    <h2>📄 Tài liệu đã sẵn sàng</h2>
+                    <p>Định dạng này chưa hỗ trợ xem trực tiếp.</p>
+                    <p>Vui lòng sử dụng nút Tải xuống.</p>
+                </div>
+            `;
         }
 
+    } catch (error) {
+        console.error("Lỗi mở tài liệu:", error);
+
+        pdfViewerPages.innerHTML = `
+            <p class="pdf-viewer-loading">
+                Không thể hiển thị tài liệu. Vui lòng thử lại.
+            </p>
+        `;
+    }
+}
         card.addEventListener("click", openDocument);
 
         card.addEventListener("keydown", function (event) {
