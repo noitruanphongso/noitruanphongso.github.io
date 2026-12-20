@@ -32,6 +32,15 @@ const passwordMessage = document.getElementById("passwordMessage");
 const changePasswordButton = document.getElementById("changePasswordButton");
 // Phần tử hiển thị tài liệu học tập
 const studentDocumentList = document.getElementById("studentDocumentList");
+const documentViewerModal = document.getElementById("documentViewerModal");
+const documentViewerTitle = document.getElementById("documentViewerTitle");
+const documentViewerFrame = document.getElementById("documentViewerFrame");
+const closeDocumentViewer = document.getElementById("closeDocumentViewer");
+closeDocumentViewer.addEventListener("click", function () {
+    documentViewerFrame.src = "about:blank";
+    documentViewerModal.hidden = true;
+    document.body.style.overflow = "";
+});
 
 
 // 3. ĐĂNG XUẤT
@@ -86,10 +95,11 @@ async function initializeStudentDashboard() {
         // Hiển thị tên học sinh
         const name = profile.full_name || "Học sinh";
         // Tải thư viện tài liệu đã được công bố
-await loadStudentDocuments();
 
         studentName.textContent = name;
         welcomeName.textContent = name;
+
+        await loadStudentDocuments();
 
         // Kiểm tra yêu cầu đổi mật khẩu
         if (profile.must_change_password) {
@@ -253,8 +263,11 @@ navigationItems.forEach(item => {
 // 8. THƯ VIỆN TÀI LIỆU HỌC SINH
 // ==========================================
 
-async function loadStudentDocuments() {
+// ==========================================
+// TẢI VÀ HIỂN THỊ TÀI LIỆU HỌC SINH
+// ==========================================
 
+async function loadStudentDocuments() {
     studentDocumentList.textContent = "Đang tải tài liệu...";
 
     const { data: documents, error } = await supabaseClient
@@ -265,90 +278,108 @@ async function loadStudentDocuments() {
 
     if (error) {
         console.error("Lỗi tải tài liệu:", error);
-        studentDocumentList.textContent =
-            "Không thể tải tài liệu. Vui lòng thử lại.";
+        studentDocumentList.textContent = "Không thể tải tài liệu.";
         return;
     }
-
-    studentDocumentList.replaceChildren();
 
     if (!documents || documents.length === 0) {
-        studentDocumentList.textContent =
-            "Hiện chưa có tài liệu học tập được công bố.";
+        studentDocumentList.textContent = "Hiện chưa có tài liệu được công bố.";
         return;
     }
 
-    const subjects = {
-        math: "Toán học",
-        literature: "Ngữ văn",
-        english: "Tiếng Anh",
-        general: "Tài liệu chung"
-    };
+    studentDocumentList.innerHTML = "";
 
-    for (const item of documents) {
-
+    documents.forEach((item) => {
         const card = document.createElement("div");
-        card.className = "information-card";
+        card.className = "document-card";
 
         const title = document.createElement("h3");
         title.textContent = item.title;
 
         const description = document.createElement("p");
-        description.textContent =
-            item.description || "Không có mô tả.";
+        description.textContent = item.description || "Chưa có mô tả.";
 
-        const subject = document.createElement("p");
-        subject.textContent =
-            "Môn học: " + (subjects[item.subject] || item.subject);
+        const viewButton = document.createElement("button");
+        viewButton.type = "button";
+        viewButton.textContent = "Xem tài liệu";
 
-        const fileName = document.createElement("p");
-        fileName.textContent = "Tệp: " + item.file_name;
+        const downloadButton = document.createElement("button");
+        downloadButton.type = "button";
+        downloadButton.textContent = "Tải xuống";
 
-        const openButton = document.createElement("button");
-        openButton.textContent = "Xem / Tải tài liệu";
-
-        openButton.addEventListener("click", async function () {
-
-            openButton.disabled = true;
-            openButton.textContent = "Đang chuẩn bị...";
+        // XEM TÀI LIỆU TRONG EDUNTA
+        viewButton.addEventListener("click", async () => {
+            viewButton.disabled = true;
+            viewButton.textContent = "Đang mở...";
 
             try {
-
                 const { data, error } = await supabaseClient.storage
                     .from("learning-resources")
                     .createSignedUrl(item.file_path, 300);
 
-                if (error) {
-                    throw error;
+                if (error) throw error;
+
+                const fileType = (item.file_type || "").toLowerCase();
+
+                if (
+                    !fileType.includes("pdf") &&
+                    !fileType.includes("image")
+                ) {
+                    alert("Định dạng này chưa hỗ trợ xem trực tiếp. Bạn có thể tải tài liệu xuống.");
+                    return;
                 }
 
-                window.open(data.signedUrl, "_blank", "noopener");
+                documentViewerTitle.textContent = item.title;
+                documentViewerFrame.src = data.signedUrl;
+                documentViewerModal.hidden = false;
+                document.body.style.overflow = "hidden";
 
             } catch (error) {
-
                 console.error("Lỗi mở tài liệu:", error);
-
-                alert("Không thể mở tài liệu: " + error.message);
-
+                alert("Không thể mở tài liệu. Vui lòng thử lại.");
             } finally {
-
-                openButton.disabled = false;
-                openButton.textContent = "Xem / Tải tài liệu";
-
+                viewButton.disabled = false;
+                viewButton.textContent = "Xem tài liệu";
             }
-
         });
 
-        card.append(
-            title,
-            description,
-            subject,
-            fileName,
-            openButton
-        );
+        // TẢI TÀI LIỆU VỀ THIẾT BỊ
+        downloadButton.addEventListener("click", async () => {
+            downloadButton.disabled = true;
+            downloadButton.textContent = "Đang tải...";
+
+            try {
+                const { data, error } = await supabaseClient.storage
+                    .from("learning-resources")
+                    .createSignedUrl(item.file_path, 300, {
+                        download: item.file_name
+                    });
+
+                if (error) throw error;
+
+                const link = document.createElement("a");
+                link.href = data.signedUrl;
+                link.download = item.file_name;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+            } catch (error) {
+                console.error("Lỗi tải tài liệu:", error);
+                alert("Không thể tải tài liệu. Vui lòng thử lại.");
+            } finally {
+                downloadButton.disabled = false;
+                downloadButton.textContent = "Tải xuống";
+            }
+        });
+
+        card.appendChild(title);
+        card.appendChild(description);
+        card.appendChild(viewButton);
+        card.appendChild(downloadButton);
 
         studentDocumentList.appendChild(card);
-    }
+    });
 }
 // ==========================================
 // 7. KHỞI ĐỘNG TRANG HỌC SINH
