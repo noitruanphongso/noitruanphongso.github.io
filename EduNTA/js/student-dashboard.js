@@ -375,6 +375,8 @@ async function loadStudentDocuments() {
                 
                 console.log("SIGNED PDF URL:", data.signedUrl);
                 console.log("FILE TYPE:", item.file_type);
+                console.log("DOCUMENT PATH:", item.file_path);
+                console.log("VIEWER FRAME:", documentViewerFrame);
 
                 const fileType = (item.file_type || "").toLowerCase();
 
