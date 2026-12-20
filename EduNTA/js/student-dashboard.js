@@ -39,9 +39,16 @@ const closeDocumentViewer = document.getElementById("closeDocumentViewer");
 const downloadCurrentDocument = document.getElementById("downloadCurrentDocument");
 
 let currentDocument = null;
+let currentPreviewUrl = null;
 closeDocumentViewer.addEventListener("click", function () {
     documentViewerFrame.src = "about:blank";
     documentViewerFrame.srcdoc = "";
+
+    if (currentPreviewUrl) {
+        URL.revokeObjectURL(currentPreviewUrl);
+        currentPreviewUrl = null;
+    }
+
     documentViewerModal.hidden = true;
     document.body.style.overflow = "";
     currentDocument = null;
@@ -381,11 +388,29 @@ async function loadStudentDocuments() {
                 const fileType = (item.file_type || "").toLowerCase();
 
                 if (
-                    fileType.includes("pdf") ||
-                    fileType.includes("image")
-                ) {
-                    documentViewerFrame.src = data.signedUrl;
-                } else {
+    fileType.includes("pdf") ||
+    fileType.includes("image")
+) {
+    const response = await fetch(data.signedUrl);
+
+    if (!response.ok) {
+        throw new Error("Không thể tải nội dung tài liệu.");
+    }
+
+    const fileBlob = await response.blob();
+
+// Giải phóng URL cũ nếu có
+if (currentPreviewUrl) {
+    URL.revokeObjectURL(currentPreviewUrl);
+    currentPreviewUrl = null;
+}
+
+// Tạo URL xem trước mới
+currentPreviewUrl = URL.createObjectURL(fileBlob);
+
+documentViewerFrame.src = currentPreviewUrl;
+} 
+                else {
                     documentViewerFrame.srcdoc = `
                         <html>
                             <body style="
