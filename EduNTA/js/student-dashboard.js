@@ -37,6 +37,7 @@ const documentViewerTitle = document.getElementById("documentViewerTitle");
 const pdfViewerPages = document.getElementById("pdfViewerPages");
 const closeDocumentViewer = document.getElementById("closeDocumentViewer");
 const downloadCurrentDocument = document.getElementById("downloadCurrentDocument");
+const toggleDocumentFullscreen = document.getElementById("toggleDocumentFullscreen");
 
 let currentDocument = null;
 let pdfRenderTask = null;
@@ -55,6 +56,17 @@ closeDocumentViewer.addEventListener("click", function () {
     documentViewerModal.hidden = true;
     document.body.style.overflow = "";
     currentDocument = null;
+});
+// PHÓNG TO / THU NHỎ KHUNG XEM TÀI LIỆU
+toggleDocumentFullscreen.addEventListener("click", function () {
+    documentViewerModal.classList.toggle("fullscreen");
+
+    const isFullscreen =
+        documentViewerModal.classList.contains("fullscreen");
+
+    toggleDocumentFullscreen.textContent = isFullscreen
+        ? "⛶ Thu nhỏ"
+        : "⛶ Phóng to";
 });
 // ==========================================
 // HIỂN THỊ PDF BẰNG PDF.JS
