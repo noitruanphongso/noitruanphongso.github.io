@@ -5680,3 +5680,27 @@ button#openLogin.header-login:hover {
         font-size: 13px;
     }
 }
+/* FIX HERO SLOGAN - MOBILE */
+@media (max-width: 600px) {
+    .hero-content .hero-slogan {
+        display: block !important;
+        width: 100% !important;
+        white-space: nowrap !important;
+        font-size: clamp(12px, 4.1vw, 17px) !important;
+        line-height: 2 !important;
+        letter-spacing: -0.5px !important;
+        text-align: center !important;
+        margin: 0 auto !important;
+    }
+
+    .hero-content .hero-slogan br {
+        display: block !important;
+        content: "";
+    }
+
+    .hero-content p {
+        font-size: 13px !important;
+        line-height: 1.8 !important;
+        margin-top: 20px !important;
+    }
+}
