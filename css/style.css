@@ -5649,22 +5649,34 @@ button#openLogin.header-login:hover {
 
 @media (max-width: 600px) {
     .hero-content {
-        padding: 0 18px;
+        width: 100%;
+        padding: 0 12px;
     }
 
     .hero-content .eyebrow {
         font-size: 10px;
-        letter-spacing: 2px;
-        margin-bottom: 18px;
+        letter-spacing: 1.5px;
+        margin-bottom: 16px;
     }
 
     .hero-content .hero-slogan {
-        font-size: 19px;
-        line-height: 1.65;
-        letter-spacing: 0;
+        width: 100%;
+        font-size: clamp(14px, 4.1vw, 19px);
+        line-height: 1.7;
+        letter-spacing: -0.3px;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .hero-content p {
+        max-width: 340px;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 18px;
     }
 
     .hero-content .hero-button {
-        margin-top: 25px;
+        margin-top: 22px;
+        font-size: 13px;
     }
 }
