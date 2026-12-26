@@ -5756,21 +5756,27 @@ button#openLogin.header-login:hover {
 }
 
 .contact-facebook a {
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: #FFFFFF;
     background: #1877F2;
     border-radius: 50%;
-    transition: 0.25s ease;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+.contact-facebook a svg {
+    width: 27px;
+    height: 27px;
+    display: block;
 }
 
 .contact-facebook a:hover {
     color: #FFFFFF;
-    background: #145DBF;
-    transform: translateY(-3px);
+    transform: scale(1.1);
 }
 
 @media (max-width: 600px) {
