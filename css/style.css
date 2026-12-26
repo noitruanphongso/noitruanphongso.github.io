@@ -5704,3 +5704,85 @@ button#openLogin.header-login:hover {
         margin-top: 20px !important;
     }
 }
+/* ==========================================
+   CONTACT INFORMATION - ANPHONGSÔ
+========================================== */
+
+.contact-information {
+    margin-top: 30px;
+    padding: 35px 40px;
+    background: var(--white);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(20, 43, 73, 0.08);
+}
+
+.contact-information h3 {
+    color: var(--navy);
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.contact-detail p {
+    color: #526174;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 14px 0;
+}
+
+.contact-detail strong {
+    color: var(--navy);
+}
+
+.contact-detail a {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-detail a:hover {
+    color: var(--gold);
+}
+
+.contact-facebook {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.contact-facebook strong {
+    color: var(--navy);
+}
+
+.contact-facebook a {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    background: #1877F2;
+    border-radius: 50%;
+    transition: 0.25s ease;
+}
+
+.contact-facebook a:hover {
+    color: #FFFFFF;
+    background: #145DBF;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .contact-information {
+        padding: 25px 20px;
+    }
+
+    .contact-information h3 {
+        font-size: 20px;
+    }
+
+    .contact-detail p {
+        font-size: 14px;
+    }
+}
