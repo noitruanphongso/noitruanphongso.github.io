@@ -5820,3 +5820,26 @@ button#openLogin.header-login:hover {
     background-color: #145DBF !important;
     color: #FFFFFF !important;
 }
+/* FACEBOOK OFFICIAL LOGO */
+.contact-facebook a {
+    width: 48px !important;
+    height: 48px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+}
+
+.contact-facebook a .facebook-logo {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+    display: block;
+}
+
+.contact-facebook a:hover {
+    background: transparent !important;
+    transform: scale(1.08);
+}
