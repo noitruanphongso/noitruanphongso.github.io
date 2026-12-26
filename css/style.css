@@ -5792,3 +5792,31 @@ button#openLogin.header-login:hover {
         font-size: 14px;
     }
 }
+/* FIX FACEBOOK ICON - DESKTOP AND MOBILE */
+
+.contact-facebook a {
+    background-color: #1877F2 !important;
+    color: #FFFFFF !important;
+    border-radius: 50% !important;
+    width: 42px !important;
+    height: 42px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0;
+}
+
+.contact-facebook a svg {
+    width: 27px !important;
+    height: 27px !important;
+    fill: #FFFFFF !important;
+}
+
+.contact-facebook a svg path {
+    fill: #FFFFFF !important;
+}
+
+.contact-facebook a:hover {
+    background-color: #145DBF !important;
+    color: #FFFFFF !important;
+}
