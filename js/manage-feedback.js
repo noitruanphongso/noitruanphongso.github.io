@@ -185,6 +185,7 @@ if (filteredFeedback.length === 0) {
 statusElement.textContent =
     `Đang hiển thị ${filteredFeedback.length}/${feedbackList.length} phản hồi.`;
 
+} // KẾT THÚC HÀM loadFeedback()
 // ==========================================
 // SỰ KIỆN CHUYỂN TAB
 // ==========================================
