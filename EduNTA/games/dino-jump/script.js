@@ -39,12 +39,125 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function drawDino() {
-    ctx.fillStyle = "#294564";
-    ctx.fillRect(dino.x, dino.y, dino.width, dino.height);
+  ctx.save();
 
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(dino.x + 32, dino.y + 10, 6, 6);
+  ctx.translate(dino.x, dino.y);
+
+  const airborne = dino.y < ground - dino.height;
+  const phase = running
+    ? Math.sin(elapsed * 13)
+    : 0;
+
+  const stride = phase * 10;
+
+  // Màu sắc nhân vật
+  const shirt = "#294564";
+  const pants = "#142B49";
+  const skin = "#D9A77E";
+  const shoes = "#D4A64F";
+
+  // Hàm vẽ các đoạn tay và chân
+  function limb(points, color, width) {
+    ctx.beginPath();
+
+    ctx.moveTo(points[0][0], points[0][1]);
+
+    for (let i = 1; i < points.length; i++) {
+      ctx.lineTo(points[i][0], points[i][1]);
+    }
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
   }
+
+  // Đầu
+  ctx.fillStyle = skin;
+  ctx.beginPath();
+  ctx.arc(28, 8, 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Tóc
+  ctx.fillStyle = pants;
+  ctx.beginPath();
+  ctx.arc(27, 6, 6, Math.PI, Math.PI * 2);
+  ctx.fill();
+
+  // Thân người hơi nghiêng về phía trước
+  limb([
+    [28, 16],
+    [24, 34]
+  ], shirt, 8);
+
+  // Tay phía sau
+  limb([
+    [26, 18],
+    [18 - stride * 0.5, 26],
+    [20 - stride * 0.7, 32]
+  ], shirt, 4);
+
+  // Tay phía trước
+  limb([
+    [28, 18],
+    [32 + stride * 0.5, 25],
+    [28 + stride * 0.7, 30]
+  ], skin, 4);
+
+  if (airborne) {
+    // Tư thế khi đang nhảy
+    limb([
+      [24, 34],
+      [15, 42],
+      [12, 47]
+    ], pants, 5);
+
+    limb([
+      [24, 34],
+      [35, 40],
+      [39, 47]
+    ], pants, 5);
+
+    // Giày
+    limb([[12, 47], [17, 47]], shoes, 3);
+    limb([[39, 47], [44, 47]], shoes, 3);
+
+  } else {
+    // Chân trái chuyển động khi chạy
+    const leftKneeX = 23 + stride * 0.7;
+    const leftFootX = 23 + stride;
+
+    limb([
+      [24, 34],
+      [leftKneeX, 42],
+      [leftFootX, 48]
+    ], pants, 5);
+
+    // Chân phải chuyển động ngược lại
+    const rightKneeX = 25 - stride * 0.7;
+    const rightFootX = 25 - stride;
+
+    limb([
+      [25, 34],
+      [rightKneeX, 42],
+      [rightFootX, 48]
+    ], pants, 5);
+
+    // Giày
+    limb([
+      [leftFootX, 48],
+      [leftFootX + 5, 48]
+    ], shoes, 3);
+
+    limb([
+      [rightFootX, 48],
+      [rightFootX + 5, 48]
+    ], shoes, 3);
+  }
+
+  ctx.restore();
+}
 
   function drawGround() {
     ctx.fillStyle = "#142B49";
