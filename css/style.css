@@ -5962,3 +5962,143 @@ button#openLogin.header-login:hover {
         width: 100%;
     }
 }
+
+/* ==========================================
+   CONTACT FORM - DESKTOP & MOBILE FINAL FIX
+========================================== */
+
+main .contact-form-section {
+    display: block !important;
+    width: 100% !important;
+    padding: 75px 24px !important;
+    background: var(--cream) !important;
+}
+
+main .contact-form-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    margin: 0 auto !important;
+    padding: 48px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #e9e5dc !important;
+    border-top: 5px solid var(--gold) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 40px rgba(20, 43, 73, 0.09) !important;
+}
+
+main .contact-form-container h2 {
+    color: var(--navy) !important;
+    font-size: 30px !important;
+    line-height: 1.4 !important;
+    margin: 12px 0 14px !important;
+}
+
+main .contact-form-description {
+    color: #647184 !important;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    margin-bottom: 30px !important;
+}
+
+main form#contactForm {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+main #contactForm .form-group {
+    display: block !important;
+    width: 100% !important;
+    margin-bottom: 23px !important;
+}
+
+main #contactForm .form-group label {
+    display: block !important;
+    margin-bottom: 10px !important;
+    color: var(--navy) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+main #contactForm .form-group input,
+main #contactForm .form-group textarea {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 15px 17px !important;
+    border: 1px solid #d9dee7 !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    color: var(--navy) !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    outline: none !important;
+    transition: border-color 0.25s, box-shadow 0.25s !important;
+}
+
+main #contactForm .form-group input {
+    min-height: 52px !important;
+}
+
+main #contactForm .form-group textarea {
+    min-height: 170px !important;
+    resize: vertical !important;
+}
+
+main #contactForm .form-group input:focus,
+main #contactForm .form-group textarea:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 4px rgba(185, 154, 98, 0.13) !important;
+}
+
+main #contactForm button {
+    display: inline-block !important;
+    min-width: 170px !important;
+    padding: 15px 32px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    background: var(--navy) !important;
+    color: #FFFFFF !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+}
+
+main #contactForm button:hover {
+    background: var(--gold) !important;
+    transform: translateY(-2px) !important;
+}
+
+main #contactForm button:disabled {
+    opacity: 0.65 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+main #contactForm .contact-form-status {
+    margin-top: 18px !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+}
+
+@media (max-width: 600px) {
+    main .contact-form-section {
+        padding: 45px 16px !important;
+    }
+
+    main .contact-form-container {
+        padding: 28px 20px !important;
+    }
+
+    main .contact-form-container h2 {
+        font-size: 24px !important;
+    }
+
+    main #contactForm button {
+        width: 100% !important;
+    }
+}
