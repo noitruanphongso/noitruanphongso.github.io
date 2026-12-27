@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
     <title>Trò chơi | EduNTA</title>
 
     <link rel="stylesheet" href="css/games.css">
@@ -15,35 +16,93 @@
 
         <header class="games-header">
             <span class="games-eyebrow">EDUNTA · GAMES</span>
+
             <h1>Trò chơi học tập</h1>
-            <p>Học tập, giải trí và rèn luyện tư duy.</p>
+
+            <p>
+                Học tập, giải trí và rèn luyện tư duy.
+            </p>
         </header>
 
-        <section class="game-card">
+        <!-- DANH SÁCH TRÒ CHƠI -->
 
-            <div class="game-card-header">
-                <div>
-                    <span class="game-category">
-                        TRÒ CHƠI PHẢN XẠ
-                    </span>
-                    <h2>Dino Jump</h2>
+        <section class="games-grid">
+
+            <!-- KHUNG TRÒ CHƠI DINO JUMP -->
+
+            <a class="game-preview-card"
+               href="#dino-game"
+               onclick="openDino(event)">
+
+                <div class="game-preview-image">
+                    <span>🦖</span>
                 </div>
-            </div>
 
-            <p class="game-description">
-                Điều khiển khủng long vượt qua chướng ngại vật
-                và đạt số điểm cao nhất.
-            </p>
+                <div class="game-preview-content">
+
+                    <span class="game-category">
+                        GAME PHẢN XẠ
+                    </span>
+
+                    <h2>DINO JUMP</h2>
+
+                    <p>
+                        Vượt qua chướng ngại vật
+                        và chinh phục kỷ lục của bạn.
+                    </p>
+
+                    <strong>
+                        Chơi ngay →
+                    </strong>
+
+                </div>
+
+            </a>
+
+        </section>
+
+        <!-- KHU VỰC CHƠI DINO JUMP -->
+
+        <section id="dino-game" hidden>
+
+            <button type="button"
+                    onclick="closeDino()">
+                ← Quay lại danh sách
+            </button>
 
             <iframe
                 src="games/dino-jump/index.html"
                 title="Dino Jump"
-                style="width: 100%; height: 650px; border: none;">
+                style="width: 100%; height: 650px;
+                       border: none;">
             </iframe>
 
         </section>
 
     </main>
+
+    <script>
+        function openDino(event) {
+            event.preventDefault();
+
+            document.querySelector(".games-grid").hidden = true;
+            document.querySelector(".games-header").hidden = true;
+            document.getElementById("dino-game").hidden = false;
+
+            window.scrollTo(0, 0);
+        }
+
+        function closeDino() {
+            document.getElementById("dino-game").hidden = true;
+            document.querySelector(".games-grid").hidden = false;
+            document.querySelector(".games-header").hidden = false;
+
+            const frame = document.querySelector("#dino-game iframe");
+            frame.src = frame.src;
+
+            window.scrollTo(0, 0);
+        }
+    </script>
 
 </body>
 </html>
