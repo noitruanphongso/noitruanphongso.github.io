@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #F6F3EC;
+    color: #142B49;
+    font-family: Arial, sans-serif;
+}
+
+.games-container {
+    max-width: 950px;
+    margin: auto;
+    padding: 24px;
+}
+
+.games-header {
+    margin-bottom: 24px;
+}
+
+.games-eyebrow,
+.game-category {
+    color: #96783F;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.games-header h1 {
+    margin: 10px 0;
+    font-size: 28px;
+}
+
+.games-header p,
+.game-description {
+    color: #64748B;
+}
+
+.game-card {
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+}
+
+.game-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.game-card-header h2 {
+    margin: 8px 0;
+}
+
+.game-record {
+    text-align: right;
+}
+
+.game-record span {
+    display: block;
+    color: #64748B;
+    font-size: 12px;
+}
+
+.game-record strong {
+    font-size: 22px;
+}
+
+.dino-game {
+    margin-top: 24px;
+    padding: 16px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+.dino-scoreboard {
+    text-align: right;
+    font-size: 13px;
+}
+
+#dinoCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #FFFFFF;
+    border-bottom: 2px solid #142B49;
+    border-radius: 8px;
+    touch-action: manipulation;
+}
+
+.dino-status {
+    min-height: 20px;
+    text-align: center;
+    color: #475569;
+    font-size: 14px;
+}
+
+.dino-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.dino-controls button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #142B49;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#dinoJump {
+    background: #B99A62;
+    color: #142B49;
+}
+
+.game-instruction {
+    margin-bottom: 0;
+    text-align: center;
+    color: #64748B;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .games-container {
+        padding: 14px;
+    }
+
+    .game-card {
+        padding: 16px;
+    }
+
+    .games-header h1 {
+        font-size: 23px;
+    }
+}
