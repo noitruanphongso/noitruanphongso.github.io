@@ -184,3 +184,20 @@
         transition: opacity 0.2s ease;
     }
 }
+/* LOADING SCREEN - WHITE BACKGROUND */
+
+#ntaLoadingScreen {
+    background: #FFFFFF !important;
+}
+
+#ntaLoadingScreen .nta-loader-title {
+    color: #142B49 !important;
+}
+
+#ntaLoadingScreen .nta-loader-slogan {
+    color: #96783F !important;
+}
+
+#ntaLoadingScreen .nta-loader-status {
+    color: #64748B !important;
+}
