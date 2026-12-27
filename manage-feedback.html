@@ -91,6 +91,38 @@
 
         </section>
 
+    
+        <!-- CỬA SỔ XEM CHI TIẾT PHẢN HỒI -->
+        <div id="feedbackModal" class="feedback-modal" hidden>
+            <div class="feedback-modal-content">
+                <button type="button" id="closeFeedbackModal"
+                    class="feedback-modal-close">×</button>
+
+                <h2>Chi tiết phản hồi</h2>
+
+                <p><strong>Người gửi:</strong>
+                    <span id="modalFeedbackName"></span>
+                </p>
+
+                <p><strong>E-Mail:</strong>
+                    <span id="modalFeedbackEmail"></span>
+                </p>
+
+                <p><strong>Thời gian:</strong>
+                    <span id="modalFeedbackDate"></span>
+                </p>
+
+                <div class="feedback-message-box">
+                    <strong>Nội dung phản hồi</strong>
+                    <p id="modalFeedbackMessage"></p>
+                </div>
+
+                <button type="button" id="closeFeedbackButton">
+                    Đóng
+                </button>
+            </div>
+        </div>
+
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

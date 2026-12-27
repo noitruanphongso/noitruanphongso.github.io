@@ -157,25 +157,13 @@ async function loadFeedback() {
                     ${statusLabels[item.status] || "Không xác định"}
                 </td>
 
-                <td style="min-width:150px;">
-                    <select class="feedback-status-select"
-                        data-id="${escapeHTML(item.id)}">
-                        <option value="unread"
-                            ${item.status === "unread" ? "selected" : ""}>
-                            Chưa đọc
-                        </option>
-
-                        <option value="read"
-                            ${item.status === "read" ? "selected" : ""}>
-                            Đã đọc
-                        </option>
-
-                        <option value="processed"
-                            ${item.status === "processed" ? "selected" : ""}>
-                            Đã xử lý
-                        </option>
-                    </select>
-                </td>
+                <td>
+    <button type="button"
+        class="view-feedback-button"
+        data-id="${escapeHTML(item.id)}">
+        Xem
+    </button>
+</td>
             </tr>
         `;
     }).join("");
@@ -188,30 +176,82 @@ async function loadFeedback() {
 // CẬP NHẬT TRẠNG THÁI PHẢN HỒI
 // ==========================================
 
+
+// ==========================================
+// XEM PHẢN HỒI VÀ TỰ ĐỘNG ĐÁNH DẤU ĐÃ ĐỌC
+// ==========================================
+
 document.getElementById("feedbackTableBody")
-    .addEventListener("change", async function (event) {
+    .addEventListener("click", async function (event) {
 
-        if (!event.target.classList.contains("feedback-status-select")) {
-            return;
-        }
+        const button = event.target.closest(".view-feedback-button");
 
-        const feedbackId = event.target.dataset.id;
-        const newStatus = event.target.value;
+        if (!button) return;
 
-        const { error } = await supabaseClient
-            .from("contact_feedback")
-            .update({ status: newStatus })
-            .eq("id", feedbackId);
+        const feedbackId = button.dataset.id;
 
-        if (error) {
-            console.error("Lỗi cập nhật trạng thái:", error);
-            alert("Không thể cập nhật trạng thái phản hồi.");
+        button.disabled = true;
+        button.textContent = "Đang mở...";
+
+        try {
+            const { data: feedback, error } = await supabaseClient
+                .from("contact_feedback")
+                .select("*")
+                .eq("id", feedbackId)
+                .single();
+
+            if (error) throw error;
+
+            // Nếu chưa đọc thì tự động chuyển thành đã đọc
+            if (feedback.status === "unread") {
+                const { error: updateError } = await supabaseClient
+                    .from("contact_feedback")
+                    .update({ status: "read" })
+                    .eq("id", feedbackId);
+
+                if (updateError) throw updateError;
+
+                feedback.status = "read";
+            }
+
+            // Hiển thị nội dung phản hồi
+            document.getElementById("modalFeedbackName").textContent =
+                feedback.full_name;
+
+            document.getElementById("modalFeedbackEmail").textContent =
+                feedback.email;
+
+            document.getElementById("modalFeedbackDate").textContent =
+                formatDate(feedback.created_at);
+
+            document.getElementById("modalFeedbackMessage").textContent =
+                feedback.message;
+
+            document.getElementById("feedbackModal").hidden = false;
+
+            // Cập nhật lại danh sách và thống kê
             await loadFeedback();
-            return;
-        }
 
-        await loadFeedback();
+        } catch (error) {
+            console.error("Lỗi mở phản hồi:", error);
+            alert("Không thể mở phản hồi. Vui lòng thử lại.");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Xem";
+        }
     });
+
+// ĐÓNG CỬA SỔ XEM PHẢN HỒI
+function closeFeedbackModal() {
+    document.getElementById("feedbackModal").hidden = true;
+}
+
+document.getElementById("closeFeedbackModal")
+    .addEventListener("click", closeFeedbackModal);
+
+document.getElementById("closeFeedbackButton")
+    .addEventListener("click", closeFeedbackModal);
+s
 
 // ==========================================
 // ĐĂNG XUẤT
