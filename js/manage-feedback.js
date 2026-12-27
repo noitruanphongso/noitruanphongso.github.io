@@ -251,7 +251,6 @@ document.getElementById("closeFeedbackModal")
 
 document.getElementById("closeFeedbackButton")
     .addEventListener("click", closeFeedbackModal);
-
 // ==========================================
 // ĐĂNG XUẤT
 // ==========================================
