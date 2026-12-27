@@ -1,0 +1,186 @@
+
+/* ==========================================
+   NTA LOADING SCREEN
+   NHÀ NỘI TRÚ ANPHONGSÔ
+========================================== */
+
+#ntaLoadingScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #142B49;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 0.55s ease,
+        visibility 0.55s ease;
+}
+
+#ntaLoadingScreen.nta-loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.nta-loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+/* VÙNG LOGO */
+
+.nta-loader-logo {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: ntaLogoAppear 0.8s ease both;
+}
+
+.nta-loader-logo img {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    animation: ntaLogoFloat 2.5s ease-in-out infinite;
+}
+
+/* VÒNG TRÒN CHUYỂN ĐỘNG */
+
+.nta-loader-ring {
+    position: absolute;
+    inset: 8px;
+    border: 2px solid transparent;
+    border-top-color: #B99A62;
+    border-right-color: rgba(185, 154, 98, 0.35);
+    border-radius: 50%;
+    animation: ntaRingRotate 1.8s linear infinite;
+}
+
+.nta-loader-ring-inner {
+    position: absolute;
+    inset: 21px;
+    border: 1px solid rgba(185, 154, 98, 0.45);
+    border-bottom-color: #B99A62;
+    border-radius: 50%;
+    animation: ntaRingRotate 2.8s linear infinite reverse;
+}
+
+/* TÊN NHÀ NỘI TRÚ */
+
+.nta-loader-title {
+    margin-top: 25px;
+    color: #F6F3EC;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nta-loader-slogan {
+    margin-top: 10px;
+    color: #B99A62;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 1.8;
+}
+
+/* DÒNG ĐANG TẢI */
+
+.nta-loader-status {
+    margin-top: 27px;
+    color: rgba(246, 243, 236, 0.8);
+    font-size: 12px;
+    letter-spacing: 1px;
+    animation: ntaStatusPulse 1.5s ease-in-out infinite;
+}
+
+/* ANIMATION */
+
+@keyframes ntaLogoAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.65);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes ntaLogoFloat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.045);
+    }
+}
+
+@keyframes ntaRingRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ntaStatusPulse {
+    0%, 100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ĐIỆN THOẠI */
+
+@media (max-width: 576px) {
+    .nta-loader-logo {
+        width: 150px;
+        height: 150px;
+    }
+
+    .nta-loader-logo img {
+        width: 95px;
+        height: 95px;
+    }
+
+    .nta-loader-title {
+        font-size: 15px;
+    }
+
+    .nta-loader-slogan {
+        font-size: 9px;
+    }
+}
+
+/* HẠN CHẾ CHUYỂN ĐỘNG */
+
+@media (prefers-reduced-motion: reduce) {
+    .nta-loader-logo,
+    .nta-loader-logo img,
+    .nta-loader-ring,
+    .nta-loader-ring-inner,
+    .nta-loader-status {
+        animation: none !important;
+    }
+
+    #ntaLoadingScreen {
+        transition: opacity 0.2s ease;
+    }
+}
