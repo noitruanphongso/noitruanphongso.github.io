@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trò chơi | EduNTA</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="games-container">
+
+    <header class="games-header">
+        <span class="games-eyebrow">EDUNTA · GAMES</span>
+        <h1>Trò chơi học tập</h1>
+        <p>Học tập, giải trí và rèn luyện tư duy.</p>
+    </header>
+
+    <section class="game-card">
+
+        <div class="game-card-header">
+            <div>
+                <span class="game-category">TRÒ CHƠI THỬ NGHIỆM</span>
+                <h2>Dino Jump</h2>
+            </div>
+
+            <div class="game-record">
+                <span>Kỷ lục</span>
+                <strong id="dinoBestScore">0000</strong>
+            </div>
+        </div>
+
+        <p class="game-description">
+            Điều khiển khủng long nhảy qua các chướng ngại vật
+            và đạt số điểm cao nhất.
+        </p>
+
+        <div class="dino-game">
+
+            <div class="dino-scoreboard">
+                <span>ĐIỂM</span>
+                <strong id="dinoScore">0000</strong>
+            </div>
+
+            <canvas
+                id="dinoCanvas"
+                width="800"
+                height="280"
+                tabindex="0"
+                aria-label="Trò chơi khủng long nhảy">
+            </canvas>
+
+            <p id="dinoStatus"
+               class="dino-status"
+               role="status">
+                Nhấn Bắt đầu để chơi.
+            </p>
+
+            <div class="dino-controls">
+                <button type="button" id="dinoStart">
+                    Bắt đầu
+                </button>
+
+                <button type="button" id="dinoJump">
+                    Nhảy
+                </button>
+            </div>
+
+        </div>
+
+        <p class="game-instruction">
+            Máy tính: nhấn Space để nhảy.
+            Điện thoại: chạm vào khu vực trò chơi hoặc nút Nhảy.
+        </p>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

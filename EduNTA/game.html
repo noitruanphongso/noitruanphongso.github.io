@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-
     <title>Trò chơi | EduNTA</title>
 
     <link rel="stylesheet" href="css/games.css">
@@ -12,76 +11,39 @@
 
 <body>
 
-<main class="games-container">
+    <main class="games-container">
 
-    <header class="games-header">
-        <span class="games-eyebrow">EDUNTA · GAMES</span>
-        <h1>Trò chơi học tập</h1>
-        <p>Học tập, giải trí và rèn luyện tư duy.</p>
-    </header>
+        <header class="games-header">
+            <span class="games-eyebrow">EDUNTA · GAMES</span>
+            <h1>Trò chơi học tập</h1>
+            <p>Học tập, giải trí và rèn luyện tư duy.</p>
+        </header>
 
-    <section class="game-card">
+        <section class="game-card">
 
-        <div class="game-card-header">
-            <div>
-                <span class="game-category">TRÒ CHƠI THỬ NGHIỆM</span>
-                <h2>Dino Jump</h2>
+            <div class="game-card-header">
+                <div>
+                    <span class="game-category">
+                        TRÒ CHƠI PHẢN XẠ
+                    </span>
+                    <h2>Dino Jump</h2>
+                </div>
             </div>
 
-            <div class="game-record">
-                <span>Kỷ lục</span>
-                <strong id="dinoBestScore">0000</strong>
-            </div>
-        </div>
-
-        <p class="game-description">
-            Điều khiển khủng long nhảy qua các chướng ngại vật
-            và đạt số điểm cao nhất.
-        </p>
-
-        <div class="dino-game">
-
-            <div class="dino-scoreboard">
-                <span>ĐIỂM</span>
-                <strong id="dinoScore">0000</strong>
-            </div>
-
-            <canvas
-                id="dinoCanvas"
-                width="800"
-                height="280"
-                tabindex="0"
-                aria-label="Trò chơi khủng long nhảy">
-            </canvas>
-
-            <p id="dinoStatus"
-               class="dino-status"
-               role="status">
-                Nhấn Bắt đầu để chơi.
+            <p class="game-description">
+                Điều khiển khủng long vượt qua chướng ngại vật
+                và đạt số điểm cao nhất.
             </p>
 
-            <div class="dino-controls">
-                <button type="button" id="dinoStart">
-                    Bắt đầu
-                </button>
+            <iframe
+                src="games/dino-jump/index.html"
+                title="Dino Jump"
+                style="width: 100%; height: 650px; border: none;">
+            </iframe>
 
-                <button type="button" id="dinoJump">
-                    Nhảy
-                </button>
-            </div>
+        </section>
 
-        </div>
-
-        <p class="game-instruction">
-            Máy tính: nhấn Space để nhảy.
-            Điện thoại: chạm vào khu vực trò chơi hoặc nút Nhảy.
-        </p>
-
-    </section>
-
-</main>
-
-<script src="js/games.js"></script>
+    </main>
 
 </body>
 </html>
