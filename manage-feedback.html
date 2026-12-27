@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dữ liệu phản hồi - NTAnphongso</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-header">
+        <div>
+            <h1>NTAnphongso</h1>
+            <p>HỆ THỐNG QUẢN TRỊ NỘI DUNG</p>
+        </div>
+
+        <div class="admin-user">
+            <span>Quản trị viên</span>
+            <button id="logoutButton">Đăng xuất</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <div style="margin-bottom: 25px;">
+            <a href="admin.html" class="menu-item">
+                ← Quay lại trang quản trị
+            </a>
+        </div>
+
+        <h2>Dữ liệu phản hồi</h2>
+
+        <p style="color: #647184; margin-bottom: 25px;">
+            Quản lý các lời nhắn, câu hỏi và đóng góp được gửi từ biểu mẫu liên hệ.
+        </p>
+
+        <section class="dashboard-cards">
+            <div class="dashboard-card">
+                <h3>Tổng phản hồi</h3>
+                <p id="totalFeedback">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Chưa đọc</h3>
+                <p id="unreadFeedback">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Đã đọc</h3>
+                <p id="readFeedback">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Đã xử lý</h3>
+                <p id="processedFeedback">0</p>
+            </div>
+        </section>
+
+        <section class="dashboard-card" style="margin-top: 30px;">
+
+            <h3>Danh sách phản hồi</h3>
+
+            <div style="overflow-x: auto; margin-top: 20px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <th>Người gửi</th>
+                            <th>E-Mail</th>
+                            <th>Nội dung</th>
+                            <th>Thời gian</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="feedbackTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center;">
+                                Đang tải dữ liệu...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="feedbackStatus" style="margin-top: 15px;"></p>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/manage-feedback.js"></script>
+
+</body>
+</html>
