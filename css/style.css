@@ -6229,3 +6229,54 @@ main #contactForm .contact-form-status {
         font-size: 21px;
     }
 }
+/* ==========================================
+   FEEDBACK FILTER TABS - NTA
+========================================== */
+
+.feedback-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e8eaf0;
+}
+
+.feedback-tab {
+    padding: 10px 22px;
+    border: 1px solid #dce1e8;
+    border-radius: 8px;
+    background: #fff;
+    color: #526174;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.feedback-tab:hover {
+    border-color: var(--gold);
+    color: var(--navy);
+    background: #faf8f3;
+}
+
+.feedback-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(20, 43, 73, 0.15);
+}
+
+@media (max-width: 600px) {
+    .feedback-tabs {
+        gap: 8px;
+    }
+
+    .feedback-tab {
+        flex: 1;
+        padding: 10px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+}

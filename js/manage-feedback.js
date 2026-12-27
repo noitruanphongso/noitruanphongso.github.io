@@ -76,7 +76,8 @@ function formatDate(date) {
 // ==========================================
 // TẢI DANH SÁCH PHẢN HỒI
 // ==========================================
-
+// Tab lọc phản hồi đang được chọn
+let currentFeedbackFilter = "all";
 async function loadFeedback() {
     const tableBody = document.getElementById("feedbackTableBody");
     const statusElement = document.getElementById("feedbackStatus");
@@ -116,19 +117,31 @@ async function loadFeedback() {
     document.getElementById("processedFeedback").textContent =
         feedbackList.filter(item => item.status === "processed").length;
 
-    // HIỂN THỊ BẢNG
-    if (feedbackList.length === 0) {
-        tableBody.innerHTML = `
-            <tr>
-                <td colspan="6" style="text-align:center;">
-                    Chưa có phản hồi nào.
-                </td>
-            </tr>
-        `;
-        return;
-    }
+    // ==========================================
+// LỌC VÀ HIỂN THỊ PHẢN HỒI
+// ==========================================
 
-    tableBody.innerHTML = feedbackList.map(item => {
+const filteredFeedback = feedbackList.filter(item => {
+    if (currentFeedbackFilter === "all") return true;
+    return item.status === currentFeedbackFilter;
+});
+
+if (filteredFeedback.length === 0) {
+    const emptyMessages = {
+        all: "Chưa có phản hồi nào.",
+        read: "Chưa có phản hồi đã đọc.",
+        unread: "Không có phản hồi chưa đọc."
+    };
+
+    tableBody.innerHTML = `
+        <tr>
+            <td colspan="6" style="text-align:center;">
+                ${emptyMessages[currentFeedbackFilter]}
+            </td>
+        </tr>
+    `;
+} else {
+    tableBody.innerHTML = filteredFeedback.map(item => {
         const statusLabels = {
             unread: "Chưa đọc",
             read: "Đã đọc",
@@ -158,25 +171,37 @@ async function loadFeedback() {
                 </td>
 
                 <td>
-    <button type="button"
-        class="view-feedback-button"
-        data-id="${escapeHTML(item.id)}">
-        Xem
-    </button>
-</td>
+                    <button type="button"
+                        class="view-feedback-button"
+                        data-id="${escapeHTML(item.id)}">
+                        Xem
+                    </button>
+                </td>
             </tr>
         `;
     }).join("");
-
-    statusElement.textContent =
-        `Đã tải ${feedbackList.length} phản hồi.`;
 }
 
+statusElement.textContent =
+    `Đang hiển thị ${filteredFeedback.length}/${feedbackList.length} phản hồi.`;
+
 // ==========================================
-// CẬP NHẬT TRẠNG THÁI PHẢN HỒI
+// SỰ KIỆN CHUYỂN TAB
 // ==========================================
 
+document.querySelectorAll(".feedback-tab").forEach(tab => {
+    tab.addEventListener("click", async function () {
+        currentFeedbackFilter = this.dataset.filter;
 
+        document.querySelectorAll(".feedback-tab").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+        await loadFeedback();
+    });
+});
 // ==========================================
 // XEM PHẢN HỒI VÀ TỰ ĐỘNG ĐÁNH DẤU ĐÃ ĐỌC
 // ==========================================
