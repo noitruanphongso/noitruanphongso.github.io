@@ -192,12 +192,21 @@
 
 #ntaLoadingScreen .nta-loader-title {
     color: #142B49 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px;
 }
 
 #ntaLoadingScreen .nta-loader-slogan {
-    color: #96783F !important;
+    color: #8A6425 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px;
+    line-height: 1.8;
 }
 
 #ntaLoadingScreen .nta-loader-status {
-    color: #64748B !important;
+    color: #475569 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
 }
