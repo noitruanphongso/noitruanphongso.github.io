@@ -111,8 +111,58 @@
         </div>
     </div>
 </section>
+<section class="contact-form-section">
+    <div class="contact-form-container">
+        <span class="eyebrow">CHÚNG TÔI LUÔN LẮNG NGHE</span>
+        <h2>Gửi thông tin đến chúng tôi</h2>
+        <p class="contact-form-description">
+            Quý vị có thể gửi lời nhắn, câu hỏi hoặc những đóng góp
+            đến Nhà Nội Trú Anphongsô qua biểu mẫu dưới đây.
+        </p>
 
+        <form id="contactForm" class="contact-form">
+            <div class="form-group">
+                <label for="contactName">Họ và tên</label>
+                <input
+                    type="text"
+                    id="contactName"
+                    name="full_name"
+                    placeholder="Nhập họ và tên của quý vị"
+                    maxlength="150"
+                    required>
+            </div>
 
+            <div class="form-group">
+                <label for="contactEmail">E-Mail</label>
+                <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    placeholder="Nhập địa chỉ E-Mail"
+                    maxlength="254"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="contactMessage">Nội dung</label>
+                <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="6"
+                    maxlength="5000"
+                    placeholder="Nhập nội dung quý vị muốn gửi..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" id="contactSubmit">
+                Gửi phản hồi
+            </button>
+
+            <p id="contactFormStatus" class="contact-form-status"
+               role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</section>
     <section class="closing-message">
         <h2>Trân trọng mọi sự kết nối</h2>
         <p>Chung tay xây dựng môi trường giáo dục toàn diện và nhân văn.</p>
@@ -126,6 +176,8 @@
     <p>© 2026 Nhà Nội Trú Anphongsô. All rights reserved.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/main.js"></script>
+<script src="js/contact.js"></script>
 </body>
 </html>
