@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
+  <script>
+    if (sessionStorage.getItem('allowNhaNoiTru') !== 'true') {
+        window.location.replace('/');
+    } else {
+        sessionStorage.removeItem('allowNhaNoiTru');
+    }
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nhà Nội Trú Anphongsô | Chào Xuân Mới – Giáo xứ Châu Khê, Gia Lai</title>
