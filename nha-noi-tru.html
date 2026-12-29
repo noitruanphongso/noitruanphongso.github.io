@@ -127,6 +127,11 @@
     }
   </style>
 <link rel="stylesheet" href="css/loading-screen.css">
+<style>
+.nta-lang-btn { border:1px solid #0B5D4B; border-radius:6px; padding:5px 7px; color:#0B5D4B; font-size:12px; font-weight:700; }
+.nta-lang-btn[aria-pressed="true"] { background:#0B5D4B; color:white; }
+.nta-lang-btn:focus-visible { outline:2px solid #C98A00; outline-offset:2px; }
+</style>
 </head>
 <body class="bg-cream text-slate-800 font-sans antialiased selection:bg-mai/30 selection:text-spring-dark">
 <!-- NTA LOADING SCREEN -->
@@ -171,20 +176,20 @@
   <!-- Navbar -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-spring/15 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="flex items-center justify-between gap-2 min-h-[80px] py-2">
         <!-- Brand -->
-        <a href="#trang-chu" class="flex items-center gap-3 group">
+        <a href="#trang-chu" class="flex items-center gap-2 group min-w-0">
           <img src="images/logo-anphongso.png"
      alt="Logo Nhà Nội Trú Anphongsô"
      class="w-14 h-14 object-contain shrink-0">
           <div class="leading-tight">
-            <span class="block font-serif text-lg font-bold tracking-wide text-spring-dark">Nhà Nội Trú Anphongsô</span>
+            <span class="block font-serif text-sm sm:text-lg font-bold tracking-wide text-spring-dark">Nhà Nội Trú Anphongsô</span>
             <span class="block text-[11px] uppercase tracking-[0.2em] text-lantern font-semibold">Dòng Chúa Cứu Thế</span>
           </div>
         </a>
 
         <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-700">
           <a href="#gioi-thieu" class="hover:text-spring transition">Giới thiệu</a>
           <a href="#giao-duc" class="hover:text-spring transition">Giáo dục</a>
           <a href="#nguoi-quan-ly" class="hover:text-spring transition">Người quản lý</a>
@@ -192,8 +197,13 @@
           <a href="#lien-he" class="px-5 py-2.5 rounded-full bg-spring text-white font-semibold hover:bg-spring-light transition shadow-sm border border-mai/40">Liên hệ</a>
         </nav>
 
+        <!-- Language switcher -->
+        <div id="nta-language" class="flex items-center gap-1 shrink-0" role="group" aria-label="Ngôn ngữ / Language">
+          <button type="button" data-lang="vi" aria-pressed="true" class="nta-lang-btn">VI</button>
+          <button type="button" data-lang="en" aria-pressed="false" class="nta-lang-btn">EN</button>
+        </div>
         <!-- Mobile Menu Button -->
-        <button id="menu-btn" aria-label="Mở menu" class="md:hidden p-2 rounded-lg text-spring hover:bg-spring-soft transition">
+        <button id="menu-btn" aria-label="Mở menu" class="xl:hidden p-2 rounded-lg text-spring hover:bg-spring-soft transition">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -202,7 +212,7 @@
     </div>
 
     <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-spring/15 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+    <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-spring/15 px-4 pt-3 pb-5 space-y-2 shadow-lg">
       <a href="#gioi-thieu" class="block py-2 text-slate-700 hover:text-spring font-medium">Giới thiệu</a>
       <a href="#giao-duc" class="block py-2 text-slate-700 hover:text-spring font-medium">Giáo dục</a>
       <a href="#nguoi-quan-ly" class="block py-2 text-slate-700 hover:text-spring font-medium">Người quản lý</a>
@@ -745,9 +755,46 @@
     toggleBtn.addEventListener('click', () => {
       petalsOn = !petalsOn;
       document.body.classList.toggle('petals-hidden', !petalsOn);
-      toggleText.textContent = petalsOn ? 'Tắt hoa rơi' : 'Bật hoa rơi';
+      toggleText.textContent = document.documentElement.lang === 'en' ? (petalsOn ? 'Hide falling petals' : 'Show falling petals') : (petalsOn ? 'Tắt hoa rơi' : 'Bật hoa rơi');
     });
   </script>
+<script>
+(function () {
+  const translations = {"Nhà Nội Trú Anphongsô | Chào Xuân Mới – Giáo xứ Châu Khê, Gia Lai": "Anphongsô Boarding House | Happy Lunar New Year – Châu Khê Parish, Gia Lai", "NHÀ NỘI TRÚ ANPHONGSÔ": "ANPHONGSÔ BOARDING HOUSE", "SỨC KHOẺ · NHÂN BẢN · KỸ NĂNG": "HEALTH · CHARACTER · LIFE SKILLS", "TRI THỨC · ĐỨC TIN": "KNOWLEDGE · FAITH", "Đang tải...": "Loading...", "Chào Xuân Mới –": "Happy Lunar New Year –", "Bình An · Yêu Thương · Tri Thức · Đức Tin": "Peace · Love · Knowledge · Faith", "Nhà Nội Trú Anphongsô": "Anphongsô Boarding House", "Dòng Chúa Cứu Thế": "Congregation of the Most Holy Redeemer", "Giới thiệu": "About", "Giáo dục": "Education", "Người quản lý": "Leadership", "Quyền sở hữu": "Ownership", "Liên hệ": "Contact", "Giáo xứ Châu Khê · Huyện Mang Yang · Tỉnh Gia Lai": "Châu Khê Parish · Mang Yang District · Gia Lai Province", "Nhà Nội Trú": "Anphongsô", "Anphongsô": "Boarding House", "Mái ấm thứ hai dành cho các em học sinh vùng cao, đặc biệt là con em đồng bào dân tộc thiểu số tại địa phương — trực thuộc Tỉnh Dòng Chúa Cứu Thế Việt Nam, Giáo phận Kon Tum.": "A second home for students from the highlands, especially children from local ethnic minority communities, under the Vietnam Province of the Redemptorists, in the Diocese of Kon Tum.", "Khám phá giới thiệu": "Discover our story", "5 phương diện giáo dục": "Five pillars of education", "01 · Sức khỏe": "01 · Health", "02 · Nhân bản": "02 · Character", "03 · Kỹ năng": "03 · Life skills", "04 · Tri thức": "04 · Knowledge", "05 · Đức tin": "05 · Faith", "01 · TỔNG QUAN": "01 · OVERVIEW", "Vị trí địa lý": "Location", "Khuôn viên": "The grounds of", "Giáo xứ Châu Khê": "Châu Khê Parish", ", huyện Mang Yang, tỉnh Gia Lai, thuộc": ", Mang Yang District, Gia Lai Province, in the", "Giáo phận Kon Tum": "Diocese of Kon Tum", "Trực thuộc": "Under the authority of", "Tỉnh Dòng Chúa Cứu Thế Việt Nam": "Vietnam Province of the Redemptorists", "Nhà Nội Trú Anphongsô là cơ sở giáo dục và nuôi dưỡng nội trú trực thuộc": "Anphongsô Boarding House is a residential educational and care facility under the", ", được điều hành và đồng hành bởi": ", led and supported by", "Cha Giuse Đinh Văn Cao": "Fr. Giuse Đinh Văn Cao", "(Cha đặc trách),": "(Director),", "Cha Andrea Y Chương": "Fr. Andrea Y Chương", "(Cha phó đặc trách), cùng quý Thầy, quý Cô và đội ngũ cộng tác viên.": "(Deputy Director), together with teachers and collaborators.", "Nhà Nội Trú tọa lạc trong khuôn viên": "The boarding house is located on the grounds of", "Được đặt dưới sự bảo trợ của Thánh Anphongsô Maria Liguori, Đấng sáng lập Dòng Chúa Cứu Thế, Nhà Nội Trú Anphongsô là mái ấm thứ hai dành cho các em học sinh vùng cao, đặc biệt là con em đồng bào dân tộc thiểu số tại địa phương. Nơi đây tạo điều kiện để các em có môi trường ăn ở ổn định, an tâm học tập, rèn luyện và từng bước xây dựng tương lai.": "Under the patronage of Saint Alphonsus Maria Liguori, founder of the Redemptorists, Anphongsô Boarding House is a second home for students from the highlands, especially children from local ethnic minority communities. It provides stable accommodation and a supportive environment where they can study, develop their abilities and gradually build their future.", "Với định hướng giáo dục toàn diện trên năm phương diện:": "Guided by five pillars of holistic education:", "Sức khỏe – Nhân bản – Kỹ năng – Tri thức – Đức tin": "Health – Character – Life Skills – Knowledge – Faith", ", Nhà Nội Trú không chỉ quan tâm đến việc học tập mà còn chú trọng hình thành nhân cách, bồi dưỡng đời sống tinh thần và phát triển những năng lực cần thiết cho hành trình trưởng thành của mỗi em.": ", the boarding house focuses not only on academic learning but also on character formation, spiritual growth and the development of essential abilities for each student's journey into adulthood.", "02 · Ý NGHĨA TÊN GỌI": "02 · THE MEANING OF OUR NAME", "Thánh Anphongsô Maria Liguori": "Saint Alphonsus Maria Liguori", "1696 – 1787 · Sáng lập Dòng năm 1732": "1696 – 1787 · Founded the congregation in 1732", "Tên gọi Anphongsô được đặt theo": "The name Anphongsô honours", "Thánh Anphongsô Maria Liguori (1696–1787)": "Saint Alphonsus Maria Liguori (1696–1787)", ", Đấng sáng lập Dòng Chúa Cứu Thế vào năm 1732.": ", who founded the Redemptorists in 1732.", "Việc chọn Thánh Anphongsô làm Đấng bảo trợ thể hiện sự gắn bó của Nhà Nội Trú với linh đạo Dòng Chúa Cứu Thế: ưu tiên phục vụ người nghèo, những người bị bỏ rơi và những hoàn cảnh dễ bị tổn thương.": "Choosing Saint Alphonsus as patron reflects the boarding house's commitment to Redemptorist spirituality: giving priority to serving the poor, the abandoned and those in vulnerable circumstances.", "Qua đó, Nhà Nội Trú mong muốn tiếp nối tinh thần yêu thương, phục vụ và nâng đỡ, đặc biệt quan tâm đến thế hệ trẻ thông qua giáo dục, đời sống cộng đoàn và việc nuôi dưỡng đức tin.": "In this way, the boarding house seeks to carry forward a spirit of love, service and support, with particular attention to young people through education, community life and the nurturing of faith.", "03 · QUÁ TRÌNH PHÁT TRIỂN": "03 · OUR DEVELOPMENT", "Chăm lo và giáo dục toàn diện": "Holistic care and education", "Trải qua nhiều năm hoạt động, Nhà Nội Trú Anphongsô đã trở thành mái ấm chung của nhiều thế hệ học sinh đồng bào dân tộc thiểu số. Quý Cha, quý Thầy, quý Cô cùng đội ngũ cộng tác viên và các ân nhân luôn tận tâm đồng hành, chăm lo đời sống, hướng dẫn học tập, rèn luyện kỹ năng sống và hỗ trợ các em hoàn thành chương trình Trung học Phổ thông.": "Over the years, Anphongsô Boarding House has become a shared home for generations of students from ethnic minority communities. Priests, teachers, collaborators and benefactors have devoted themselves to supporting the students, caring for their daily needs, guiding their studies, developing life skills and helping them complete upper secondary education.", "SỰ QUAN TÂM CỦA GIÁO PHẬN": "SUPPORT FROM THE DIOCESE", "Sự quan tâm và đồng hành": "Care and accompaniment", "Nhà Nội Trú thường xuyên đón nhận sự quan tâm, thăm viếng và khích lệ của Đức Giám mục Giáo phận Kon Tum. Đây là nguồn động viên tinh thần quý báu, góp phần khích lệ các em tiếp tục nỗ lực học tập, rèn luyện và nuôi dưỡng ước mơ.": "The boarding house regularly receives the care, visits and encouragement of the Bishop of the Diocese of Kon Tum. This valuable spiritual support inspires students to persevere in their studies, personal development and pursuit of their dreams.", "TIẾP NỐI CÁC THẾ HỆ": "CONNECTING GENERATIONS", "Hành trình trưởng thành": "The journey into adulthood", "Hằng năm, vào dịp lễ bổn mạng cuối tháng 7, Nhà Nội Trú tổ chức các hoạt động mừng lễ, nghi thức “sai đi” và lễ ra trường dành cho các em học sinh tốt nghiệp Trung học Phổ thông. Những dấu mốc ấy ghi dấu sự trưởng thành và những hy vọng được gửi gắm nơi các thế hệ học sinh.": "Every year, during the patronal feast in late July, the boarding house holds celebrations, a sending-forth ceremony and a graduation ceremony for students completing upper secondary education. These milestones mark their growth and the hopes entrusted to successive generations of students.", "04 · SỨ MẠNG VÀ ĐỊNH HƯỚNG": "04 · MISSION AND DIRECTION", "Giáo dục và phát triển toàn diện": "Holistic education and development", "Xây dựng môi trường giáo dục nhân bản, yêu thương, kỷ luật và trách nhiệm; nơi mỗi học sinh được tôn trọng, quan tâm và tạo điều kiện phát triển.": "To build an educational environment grounded in human dignity, love, discipline and responsibility, where every student is respected, cared for and given opportunities to grow.", "Sức khỏe": "Health", "Chăm sóc thể chất, tinh thần và xây dựng lối sống lành mạnh.": "Promoting physical and mental well-being and healthy lifestyles.", "Nhân bản": "Character", "Hình thành nhân cách, lòng nhân ái và tinh thần trách nhiệm.": "Developing character, compassion and a sense of responsibility.", "Kỹ năng": "Life skills", "Rèn luyện kỹ năng sống, giao tiếp, hợp tác và tự lập.": "Developing practical life skills, communication, cooperation and independence.", "Tri thức": "Knowledge", "Khuyến khích học tập, tư duy và không ngừng khám phá.": "Encouraging learning, critical thinking and lifelong discovery.", "Đức tin": "Faith", "Nuôi dưỡng đời sống đức tin, tình yêu thương và tinh thần phục vụ.": "Nurturing faith, love and a spirit of service.", "ĐIỀU HÀNH & ĐỒNG HÀNH": "LEADERSHIP & SUPPORT", "Đội ngũ tận tâm đồng hành, chăm lo đời sống và hướng dẫn các em học sinh mỗi ngày.": "A dedicated team supporting students, caring for their daily needs and guiding their studies.", "Cha đặc trách": "Director", "Giuse Đinh Văn Cao": "Giuse Đinh Văn Cao", "Phụ trách điều hành chung, định hướng giáo dục và đồng hành mục vụ tại Nhà Nội Trú Anphongsô.": "Responsible for overall administration, educational direction and pastoral accompaniment at Anphongsô Boarding House.", "Cha Phó đặc trách": "Deputy Director", "Andrea Y Chương": "Andrea Y Chương", "Hỗ trợ điều hành, trực tiếp đồng hành trong sinh hoạt, học tập và đời sống đức tin của các em.": "Assists with administration and directly supports students in daily life, studies and faith formation.", "Đội ngũ cộng tác": "Support team", "Các thầy cô trợ giúp": "Teaching and support staff", "Quý Thầy, quý Cô & cộng tác viên": "Teachers and collaborators", "Tận tâm chăm sóc đời sống thường nhật, hướng dẫn học tập và rèn luyện kỹ năng cho học sinh.": "Dedicated to daily care, academic guidance and life skills development for students.", "ĐƠN VỊ CHỦ QUẢN": "GOVERNING BODY", "Các Cha Dòng Chúa Cứu Thế": "Redemptorist Fathers", "Nhà Nội Trú Anphongsô là cơ sở giáo dục và nuôi dưỡng nội trú thuộc quyền quản lý và sở hữu của": "Anphongsô Boarding House is a residential educational and care facility owned and administered by the", ", tọa lạc trong khuôn viên Giáo xứ Châu Khê, huyện Mang Yang, tỉnh Gia Lai, thuộc Giáo phận Kon Tum.": ", located on the grounds of Châu Khê Parish, Mang Yang District, Gia Lai Province, in the Diocese of Kon Tum.", "KẾT NỐI VỚI CHÚNG TÔI": "CONNECT WITH US", "Thông tin liên hệ": "Contact information", "Quý phụ huynh, quý ân nhân và những ai quan tâm đến Nhà Nội Trú Anphongsô có thể liên hệ trực tiếp qua các thông tin dưới đây.": "Parents, benefactors and anyone interested in Anphongsô Boarding House may contact us directly using the information below.", "Địa chỉ": "Address", "Khuôn viên Giáo xứ Châu Khê, huyện Mang Yang, tỉnh Gia Lai": "Châu Khê Parish grounds, Mang Yang District, Gia Lai Province", "Giáo phận": "Diocese", "Đơn vị chủ quản": "Governing body", "Các Cha Dòng Chúa Cứu Thế (Tỉnh Dòng Chúa Cứu Thế Việt Nam)": "Redemptorist Fathers (Vietnam Province of the Redemptorists)", "Giáo xứ Châu Khê, Mang Yang, Gia Lai · Giáo phận Kon Tum": "Châu Khê Parish, Mang Yang, Gia Lai · Diocese of Kon Tum", "Các Cha Dòng Chúa Cứu Thế. Bảo lưu mọi quyền.": "Redemptorist Fathers. All rights reserved.", "Tắt hoa rơi": "Hide falling petals", "Cha Giuse": "Fr. Giuse", "Cha Andrea": "Fr. Andrea", "Bật hoa rơi": "Show falling petals", "Mở menu": "Open menu", "Logo Nhà Nội Trú Anphongsô": "Anphongsô Boarding House logo"};
+  const normalize = text => text.trim().replace(/\s+/g, ' ');
+  const entries = [];
+  const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest('script, style, #toggle-petals-text')) continue;
+    const original = node.nodeValue;
+    const key = normalize(original);
+    if (Object.prototype.hasOwnProperty.call(translations, key)) {
+      entries.push({node, original, english: original.replace(/\S[\s\S]*\S|\S/, translations[key])});
+    }
+  }
+  const attrs = [];
+  document.querySelectorAll('[alt], [aria-label]').forEach(el => {
+    ['alt','aria-label'].forEach(attr => {
+      const original = el.getAttribute(attr);
+      if (original && translations[original]) attrs.push({el, attr, original, english:translations[original]});
+    });
+  });
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    entries.forEach(e => { e.node.nodeValue = lang === 'en' ? e.english : e.original; });
+    attrs.forEach(e => e.el.setAttribute(e.attr, lang === 'en' ? e.english : e.original));
+    document.querySelectorAll('#nta-language button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
+    const petalsHidden = document.body.classList.contains('petals-hidden');
+    document.getElementById('toggle-petals-text').textContent = lang === 'en' ? (petalsHidden ? 'Show falling petals' : 'Hide falling petals') : (petalsHidden ? 'Bật hoa rơi' : 'Tắt hoa rơi');
+    try { localStorage.setItem('ntaLanguage', lang); } catch (_) {}
+  }
+  document.querySelectorAll('#nta-language button').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+  let lang = 'vi';
+  try { if (localStorage.getItem('ntaLanguage') === 'en') lang = 'en'; } catch (_) {}
+  setLanguage(lang);
+})();
+</script>
 <script src="js/loading-screen.js"></script>
 </body>
 </html>
