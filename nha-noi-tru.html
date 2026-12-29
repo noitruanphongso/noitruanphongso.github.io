@@ -62,6 +62,61 @@
       background-position: 0 0, 14px 14px;
     }
 
+    /* ===== TRANG TRÍ NỀN TẾT CHO CÁC VÙNG TRẮNG / KEM ===== */
+    .tet-paper-bg {
+      background-color: #FCF9F2;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 183, 0, 0.09) 0%, transparent 32%),
+        radial-gradient(circle at 88% 22%, rgba(242, 132, 158, 0.09) 0%, transparent 30%),
+        radial-gradient(circle at 50% 85%, rgba(11, 93, 75, 0.05) 0%, transparent 38%),
+        radial-gradient(rgba(245, 183, 0, 0.14) 1px, transparent 1px),
+        radial-gradient(rgba(242, 132, 158, 0.11) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 17px 17px;
+    }
+
+    .tet-soft-spring-bg {
+      background-color: #F7FAF8;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(242, 132, 158, 0.10) 0%, transparent 32%),
+        radial-gradient(circle at 90% 80%, rgba(245, 183, 0, 0.11) 0%, transparent 34%),
+        radial-gradient(rgba(11, 93, 75, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    .tet-warm-gold-bg {
+      background: linear-gradient(135deg, #FBF4E4 0%, #F8F5EE 50%, #FBF0F3 100%);
+      position: relative;
+    }
+
+    .tet-warm-gold-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(245, 183, 0, 0.18) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(224, 79, 51, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      opacity: 0.7;
+    }
+
+    .tet-divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, #F5B700 22%, #E04F33 50%, #F2849E 78%, transparent 100%);
+      opacity: 0.55;
+    }
+
+    .tet-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+      box-shadow: 0 10px 30px -12px rgba(11, 93, 75, 0.12), 0 0 0 1px rgba(245, 183, 0, 0.18);
+    }
+
+    .tet-header-bg {
+      background: linear-gradient(90deg, rgba(255, 253, 247, 0.96) 0%, rgba(255, 255, 255, 0.97) 50%, rgba(255, 248, 250, 0.96) 100%);
+    }
+
     @keyframes sway-left {
       0%, 100% { transform: rotate(-1.5deg); }
       50% { transform: rotate(1.5deg); }
@@ -255,7 +310,7 @@ section h3 {
   </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-spring/15 shadow-sm">
+  <header class="sticky top-0 z-50 tet-header-bg backdrop-blur-md border-b border-mai/30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-2 min-h-[80px] py-2">
         <!-- Brand -->
@@ -293,7 +348,7 @@ section h3 {
     </div>
 
     <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-spring/15 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#FFFDF8] border-t border-mai/25 px-4 pt-3 pb-5 space-y-2 shadow-lg">
       <a href="#gioi-thieu" class="block py-2 text-slate-700 hover:text-spring font-medium">Giới thiệu</a>
       <a href="#giao-duc" class="block py-2 text-slate-700 hover:text-spring font-medium">Giáo dục</a>
       <a href="#nguoi-quan-ly" class="block py-2 text-slate-700 hover:text-spring font-medium">Người quản lý</a>
@@ -506,9 +561,12 @@ section h3 {
     </div>
   </section>
 
+  <!-- Đường viền chuyển sắc Xuân -->
+  <div class="tet-divider"></div>
+
   <!-- Giới thiệu: 01, 02, 03 -->
-  <section id="gioi-thieu" class="py-20 lg:py-28 bg-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+  <section id="gioi-thieu" class="relative py-20 lg:py-28 tet-paper-bg overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 relative z-10">
 
       <!-- 01 · TỔNG QUAN -->
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -522,7 +580,7 @@ section h3 {
             <div class="w-6 h-1 bg-dao rounded-full"></div>
             <div class="w-3 h-1 bg-spring rounded-full"></div>
           </div>
-          <div class="mt-8 p-6 rounded-2xl bg-spring text-white shadow-md border border-mai/30">
+          <div class="mt-8 p-6 rounded-2xl bg-gradient-to-br from-spring-dark via-spring to-[#127962] text-white shadow-lg border border-mai/40">
             <p class="text-xs uppercase tracking-[0.2em] text-mai-light font-semibold mb-2">Vị trí địa lý</p>
             <p class="text-emerald-50 leading-relaxed">
               Khuôn viên <strong class="text-white">Giáo xứ Châu Khê</strong>, huyện Mang Yang, tỉnh Gia Lai, thuộc <strong class="text-white">Giáo phận Kon Tum</strong>.
@@ -534,7 +592,7 @@ section h3 {
           </div>
         </div>
 
-        <div class="lg:col-span-7 space-y-5 text-slate-700 leading-relaxed text-[16px]">
+        <div class="lg:col-span-7 space-y-5 text-slate-700 leading-relaxed text-[16px] tet-card rounded-3xl p-7 sm:p-9 border-t-4 border-t-mai">
           <p>
             Nhà Nội Trú Anphongsô là cơ sở giáo dục và nuôi dưỡng nội trú trực thuộc <strong>Tỉnh Dòng Chúa Cứu Thế Việt Nam</strong>, được điều hành và đồng hành bởi <strong>Cha Giuse Đinh Văn Cao</strong> (Cha đặc trách), <strong>Cha Andrea Y Chương</strong> (Cha phó đặc trách), cùng quý Thầy, quý Cô và đội ngũ cộng tác viên.
           </p>
@@ -551,8 +609,9 @@ section h3 {
       </div>
 
       <!-- 02 · Ý NGHĨA TÊN GỌI -->
-      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-dao/30 shadow-sm relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-32 h-32 bg-dao-light/25 rounded-bl-full pointer-events-none"></div>
+      <div class="tet-card rounded-3xl p-8 sm:p-12 border border-dao/35 border-l-4 border-l-dao relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-dao-light/35 via-mai-light/15 to-transparent rounded-bl-full pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-mai-light/25 to-transparent rounded-tr-full pointer-events-none"></div>
         <div class="grid lg:grid-cols-12 gap-8 items-center relative">
           <div class="lg:col-span-4 text-center lg:text-left">
             <p class="text-xs font-bold uppercase tracking-[0.22em] text-dao-dark mb-3">02 · Ý NGHĨA TÊN GỌI</p>
@@ -590,7 +649,7 @@ section h3 {
         </div>
 
         <div class="grid md:grid-cols-2 gap-8">
-          <div class="bg-spring-soft/60 rounded-2xl p-8 border border-spring/20 hover:border-mai transition">
+          <div class="bg-gradient-to-br from-[#EBF6F2] via-white to-[#FFF8E6] rounded-2xl p-8 border border-spring/25 shadow-sm hover:border-mai transition">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-spring mb-2">SỰ QUAN TÂM CỦA GIÁO PHẬN</p>
             <h3 class="font-serif text-2xl font-bold text-spring-dark mb-3">Sự quan tâm và đồng hành</h3>
             <p class="text-slate-700 leading-relaxed">
@@ -598,7 +657,7 @@ section h3 {
             </p>
           </div>
 
-          <div class="bg-dao-light/20 rounded-2xl p-8 border border-dao/30 hover:border-dao-dark transition">
+          <div class="bg-gradient-to-br from-[#FFF0F4] via-white to-[#FFF9EB] rounded-2xl p-8 border border-dao/35 shadow-sm hover:border-dao-dark transition">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-dao-dark mb-2">TIẾP NỐI CÁC THẾ HỆ</p>
             <h3 class="font-serif text-2xl font-bold text-spring-dark mb-3">Hành trình trưởng thành</h3>
             <p class="text-slate-700 leading-relaxed">
@@ -670,21 +729,29 @@ section h3 {
     </div>
   </section>
 
+  <!-- Đường viền chuyển sắc Xuân -->
+  <div class="tet-divider"></div>
+
   <!-- Người quản lý -->
-  <section id="nguoi-quan-ly" class="py-20 lg:py-28 bg-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="nguoi-quan-ly" class="relative py-20 lg:py-28 tet-paper-bg overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="text-center max-w-2xl mx-auto mb-14">
         <p class="text-xs font-bold uppercase tracking-[0.22em] text-lantern mb-3">ĐIỀU HÀNH & ĐỒNG HÀNH</p>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-spring-dark">Người quản lý</h2>
-        <p class="mt-3 text-slate-600">
+        <div class="mt-4 flex items-center justify-center gap-2">
+          <div class="w-8 h-1 bg-mai rounded-full"></div>
+          <div class="w-4 h-1 bg-dao rounded-full"></div>
+          <div class="w-8 h-1 bg-spring rounded-full"></div>
+        </div>
+        <p class="mt-4 text-slate-600">
           Đội ngũ tận tâm đồng hành, chăm lo đời sống và hướng dẫn các em học sinh mỗi ngày.
         </p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8">
         <!-- Cha đặc trách -->
-        <div class="bg-white rounded-2xl p-8 text-center border border-mai/30 shadow-sm hover:shadow-md hover:border-mai transition">
-          <div class="w-20 h-20 mx-auto rounded-full bg-spring text-mai-light flex items-center justify-center font-serif text-2xl font-bold mb-5 shadow-inner border-2 border-mai/60">
+        <div class="tet-card rounded-2xl p-8 text-center border-t-4 border-t-mai hover:shadow-lg transition">
+          <div class="w-20 h-20 mx-auto rounded-full bg-spring text-mai-light flex items-center justify-center font-serif text-2xl font-bold mb-5 shadow-inner border-2 border-mai/70">
             G
           </div>
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-mai-dark mb-1">Cha đặc trách</p>
@@ -696,8 +763,8 @@ section h3 {
         </div>
 
         <!-- Cha phó đặc trách -->
-        <div class="bg-white rounded-2xl p-8 text-center border border-dao/35 shadow-sm hover:shadow-md hover:border-dao transition">
-          <div class="w-20 h-20 mx-auto rounded-full bg-spring text-dao-light flex items-center justify-center font-serif text-2xl font-bold mb-5 shadow-inner border-2 border-dao/60">
+        <div class="tet-card rounded-2xl p-8 text-center border-t-4 border-t-dao hover:shadow-lg transition">
+          <div class="w-20 h-20 mx-auto rounded-full bg-spring text-dao-light flex items-center justify-center font-serif text-2xl font-bold mb-5 shadow-inner border-2 border-dao/70">
             A
           </div>
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-dao-dark mb-1">Cha Phó đặc trách</p>
@@ -709,7 +776,7 @@ section h3 {
         </div>
 
         <!-- Các thầy cô trợ giúp -->
-        <div class="bg-white rounded-2xl p-8 text-center border border-spring/25 shadow-sm hover:shadow-md hover:border-spring transition">
+        <div class="tet-card rounded-2xl p-8 text-center border-t-4 border-t-spring hover:shadow-lg transition">
           <div class="w-20 h-20 mx-auto rounded-full bg-spring-soft text-spring-dark flex items-center justify-center font-serif text-2xl font-bold mb-5 border-2 border-spring/30">
             TC
           </div>
@@ -725,11 +792,12 @@ section h3 {
   </section>
 
   <!-- Quyền sở hữu -->
-  <section id="quyen-so-huu" class="py-20 bg-cream-warm border-y border-mai/25">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+  <section id="quyen-so-huu" class="py-20 tet-warm-gold-bg border-y border-mai/35 overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
       <p class="text-xs font-bold uppercase tracking-[0.22em] text-lantern mb-3">ĐƠN VỊ CHỦ QUẢN</p>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold text-spring-dark mb-6">Quyền sở hữu</h2>
-      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-mai/40 shadow-sm">
+      <div class="tet-card rounded-3xl p-8 sm:p-12 border border-mai/45 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-spring via-mai to-dao"></div>
         <p class="font-serif text-2xl sm:text-3xl font-bold text-spring-dark">
           Các Cha Dòng Chúa Cứu Thế
         </p>
@@ -744,29 +812,34 @@ section h3 {
   </section>
 
   <!-- Liên hệ (không có biểu mẫu gửi tin nhắn) -->
-  <section id="lien-he" class="py-20 bg-white">
+  <section id="lien-he" class="py-20 tet-soft-spring-bg">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <p class="text-xs font-bold uppercase tracking-[0.22em] text-spring mb-3">KẾT NỐI VỚI CHÚNG TÔI</p>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold text-spring-dark">Thông tin liên hệ</h2>
+      <div class="mt-4 flex items-center justify-center gap-2">
+        <div class="w-8 h-1 bg-dao rounded-full"></div>
+        <div class="w-4 h-1 bg-mai rounded-full"></div>
+        <div class="w-8 h-1 bg-spring rounded-full"></div>
+      </div>
       <p class="mt-4 text-slate-600 leading-relaxed max-w-2xl mx-auto">
         Quý phụ huynh, quý ân nhân và những ai quan tâm đến Nhà Nội Trú Anphongsô có thể liên hệ trực tiếp qua các thông tin dưới đây.
       </p>
 
       <div class="mt-10 grid sm:grid-cols-3 gap-6 text-left">
-        <div class="p-6 rounded-2xl bg-spring-soft/50 border border-spring/20">
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-[#EAF6F2] to-white border border-spring/25 shadow-sm">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-spring mb-2">Địa chỉ</p>
           <p class="text-spring-dark font-medium leading-relaxed">
             Khuôn viên Giáo xứ Châu Khê, huyện Mang Yang, tỉnh Gia Lai
           </p>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=27VH%2BCHV%20Mang%20Yang%2C%20Gia%20Lai%2C%20Vietnam" target="_blank" rel="noopener noreferrer" class="mt-3 block text-sm text-spring font-semibold underline break-words">27VH+CHV Mang Yang, Gia Lai, Việt Nam</a>
         </div>
-        <div class="p-6 rounded-2xl bg-dao-light/20 border border-dao/30">
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-[#FFF0F4] to-white border border-dao/35 shadow-sm">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-dao-dark mb-2">Giáo phận</p>
           <p class="text-spring-dark font-medium leading-relaxed">
             Giáo phận Kon Tum
           </p>
         </div>
-        <div class="p-6 rounded-2xl bg-mai-light/20 border border-mai/40">
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-[#FFF8E3] to-white border border-mai/45 shadow-sm">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-mai-dark mb-2">Đơn vị chủ quản</p>
           <p class="text-spring-dark font-medium leading-relaxed">
             Các Cha Dòng Chúa Cứu Thế (Tỉnh Dòng Chúa Cứu Thế Việt Nam)
@@ -885,3 +958,4 @@ section h3 {
 <script src="js/loading-screen.js"></script>
 </body>
 </html>
+```[cite: 1]
