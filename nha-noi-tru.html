@@ -258,34 +258,40 @@ section h3 {
 
 /* GIAO DIỆN ĐIỆN THOẠI */
 
+/* GIAO DIỆN ĐIỆN THOẠI */
+
 @media (max-width: 767px) {
 
     #gioi-thieu p.leading-relaxed,
     #gioi-thieu .leading-relaxed > p,
-    #quyen-so-huu p.leading-relaxed {
-        text-align: left;
-        font-size: 15px;
-        line-height: 1.8;
-    }
-
     #giao-duc p.leading-relaxed,
     #nguoi-quan-ly p.leading-relaxed,
+    #quyen-so-huu p.leading-relaxed,
     #lien-he p.leading-relaxed {
+        text-align: justify;
+        text-align-last: left;
         font-size: 15px;
         line-height: 1.8;
+        letter-spacing: 0;
+        word-spacing: normal;
+        overflow-wrap: break-word;
+        hyphens: auto;
     }
 
     section h2 {
         line-height: 1.35;
+        text-wrap: balance;
     }
 
     section h3 {
         line-height: 1.4;
+        text-wrap: balance;
     }
 
     #gioi-thieu .rounded-3xl,
+    #gioi-thieu .rounded-2xl,
     #quyen-so-huu .rounded-3xl {
-        padding: 24px;
+        padding: 20px;
     }
 
 }
