@@ -131,6 +131,87 @@
 .nta-lang-btn { border:1px solid #0B5D4B; border-radius:6px; padding:5px 7px; color:#0B5D4B; font-size:12px; font-weight:700; }
 .nta-lang-btn[aria-pressed="true"] { background:#0B5D4B; color:white; }
 .nta-lang-btn:focus-visible { outline:2px solid #C98A00; outline-offset:2px; }
+/* ==========================================
+   RESPONSIVE TYPOGRAPHY
+   CĂN CHỈNH VĂN BẢN TOÀN TRANG
+========================================== */
+
+/* Các đoạn văn dài */
+
+#gioi-thieu p.leading-relaxed,
+#gioi-thieu .leading-relaxed > p,
+#quyen-so-huu p.leading-relaxed {
+    text-align: justify;
+    font-size: 16px;
+    line-height: 1.85;
+    overflow-wrap: break-word;
+}
+
+/* Nội dung giáo dục và người quản lý */
+
+#giao-duc p.leading-relaxed,
+#nguoi-quan-ly p.leading-relaxed,
+#lien-he p.leading-relaxed {
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+
+/* Cân đối tiêu đề */
+
+section h1,
+section h2,
+section h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+/* GIAO DIỆN MÁY TÍNH */
+
+@media (min-width: 1024px) {
+
+    #gioi-thieu p.leading-relaxed,
+    #gioi-thieu .leading-relaxed > p,
+    #quyen-so-huu p.leading-relaxed {
+        font-size: 17px;
+        line-height: 1.9;
+        text-align: justify;
+    }
+
+}
+
+/* GIAO DIỆN ĐIỆN THOẠI */
+
+@media (max-width: 767px) {
+
+    #gioi-thieu p.leading-relaxed,
+    #gioi-thieu .leading-relaxed > p,
+    #quyen-so-huu p.leading-relaxed {
+        text-align: left;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    #giao-duc p.leading-relaxed,
+    #nguoi-quan-ly p.leading-relaxed,
+    #lien-he p.leading-relaxed {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    section h2 {
+        line-height: 1.35;
+    }
+
+    section h3 {
+        line-height: 1.4;
+    }
+
+    #gioi-thieu .rounded-3xl,
+    #quyen-so-huu .rounded-3xl {
+        padding: 24px;
+    }
+
+}
 </style>
 </head>
 <body class="bg-cream text-slate-800 font-sans antialiased selection:bg-mai/30 selection:text-spring-dark">
