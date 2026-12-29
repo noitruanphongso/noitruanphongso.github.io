@@ -382,7 +382,14 @@ navigationItems.forEach(item => {
     item.addEventListener("click", function () {
 
         const selectedTab = this.dataset.tab;
+        // Đặt lại danh sách khi rời tab Trò chơi
+        const gamesFrame = document.querySelector(
+            '[data-tab-panel="games"].active iframe'
+        );
 
+        if (gamesFrame && selectedTab !== "games") {
+            gamesFrame.src = gamesFrame.src;
+        }
         // Bỏ trạng thái active ở tất cả nút
         navigationItems.forEach(nav => {
             nav.classList.remove("active");

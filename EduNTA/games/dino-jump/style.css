@@ -126,16 +126,75 @@ body {
     font-size: 13px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
     .games-container {
-        padding: 14px;
+        padding: 8px;
     }
 
-    .game-card {
-        padding: 16px;
+    .games-header {
+        margin-bottom: 14px;
     }
 
     .games-header h1 {
         font-size: 23px;
+        margin: 6px 0;
+    }
+
+    .games-header p,
+    .game-description {
+        font-size: 15px;
+        line-height: 1.45;
+        margin: 8px 0;
+    }
+
+    .game-card {
+        padding: 14px 10px;
+    }
+
+    .game-card-header {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .game-category {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .game-card-header h2 {
+        margin: 4px 0;
+        font-size: 22px;
+    }
+
+    .dino-game {
+        margin: 12px -6px 0;
+        padding: 8px 4px;
+    }
+
+    .dino-scoreboard {
+        margin: 0 6px 6px;
+    }
+
+    .dino-status {
+        margin: 10px 4px;
+        line-height: 1.4;
+    }
+
+    .dino-controls {
+        gap: 10px;
+        padding: 0 4px;
+    }
+
+    .dino-controls button {
+        flex: 1;
+        min-height: 46px;
+        padding: 10px 6px;
+        font-size: 16px;
+        touch-action: manipulation;
+    }
+
+    .game-instruction {
+        margin-top: 10px;
+        line-height: 1.45;
     }
 }

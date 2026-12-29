@@ -34,9 +34,9 @@
                href="#dino-game"
                onclick="openDino(event)">
 
-                <div class="game-preview-image">
-                    <span>🦖</span>
-                </div>
+                <img class="game-preview-image"
+                     src="games/dino-jump/dino-jump.webp"
+                     width="800" height="400" alt="">
 
                 <div class="game-preview-content">
 
@@ -72,9 +72,7 @@
 
             <iframe
                 src="games/dino-jump/index.html"
-                title="Dino Jump"
-                style="width: 100%; height: 650px;
-                       border: none;">
+                title="Dino Jump">
             </iframe>
 
         </section>
@@ -82,6 +80,39 @@
     </main>
 
     <script>
+        // Đo nội dung thay vì chiều cao cửa sổ để khung cũng có thể thu nhỏ.
+        function fitGameFrame(frame, content) {
+            if (!frame || !content || !window.ResizeObserver) return;
+
+            // Giữ chiều rộng ổn định trong lúc khung thay đổi chiều cao.
+            content.ownerDocument.documentElement.style.overflowY = "hidden";
+            const observer = new ResizeObserver(() => {
+                const height = Math.ceil(content.getBoundingClientRect().height);
+                if (height > 0 && frame.offsetHeight !== height) {
+                    frame.style.height = height + "px";
+                }
+            });
+
+            observer.observe(content, { box: "border-box" });
+            return observer;
+        }
+
+        const container = document.querySelector(".games-container");
+        const dinoFrame = document.querySelector("#dino-game iframe");
+        let dinoObserver;
+
+        if (window.frameElement?.matches('[data-tab-panel="games"] iframe')) {
+            fitGameFrame(window.frameElement, container);
+        }
+
+        function watchDinoFrame() {
+            dinoObserver?.disconnect();
+            dinoObserver = fitGameFrame(dinoFrame, dinoFrame.contentDocument?.body);
+        }
+
+        dinoFrame.addEventListener("load", watchDinoFrame);
+        watchDinoFrame();
+
         function openDino(event) {
             event.preventDefault();
 
@@ -89,7 +120,7 @@
             document.querySelector(".games-header").hidden = true;
             document.getElementById("dino-game").hidden = false;
 
-            window.scrollTo(0, 0);
+            container.scrollIntoView({ block: "start" });
         }
 
         function closeDino() {
@@ -97,10 +128,8 @@
             document.querySelector(".games-grid").hidden = false;
             document.querySelector(".games-header").hidden = false;
 
-            const frame = document.querySelector("#dino-game iframe");
-            frame.src = frame.src;
-
-            window.scrollTo(0, 0);
+            dinoFrame.src = dinoFrame.src;
+            container.scrollIntoView({ block: "start" });
         }
     </script>
 

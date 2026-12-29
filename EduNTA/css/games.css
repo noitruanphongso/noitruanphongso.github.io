@@ -52,11 +52,18 @@ body {
     color: #64748B;
 }
 
-.game-card iframe {
+#dino-game iframe {
     display: block;
     width: 100%;
-    height: 650px;
     border: none;
+}
+
+/* DANH SÁCH TRÒ CHƠI */
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 320px));
+    gap: 24px;
 }
 
 @media (max-width: 600px) {
@@ -64,23 +71,28 @@ body {
         padding: 14px;
     }
 
-    .game-card {
-        padding: 12px;
+    .games-header h1 {
+        font-size: 24px;
     }
 
-    .game-card iframe {
-        height: 600px;
+    .games-grid {
+        grid-template-columns: minmax(0, 360px);
+        justify-content: center;
     }
-}
-/* DANH SÁCH TRÒ CHƠI */
 
-.games-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(250px, 320px)
-    );
-    gap: 24px;
+    .games-grid .game-preview-card {
+        padding: 16px;
+    }
+
+    #dino-game {
+        margin-inline: -8px;
+    }
+
+    .games-container #dino-game button {
+        min-height: 44px;
+        margin: 0 8px 8px;
+        padding: 10px 14px;
+    }
 }
 
 /* KHUNG ĐẠI DIỆN TRÒ CHƠI */
@@ -107,21 +119,17 @@ body {
         0 12px 28px rgba(20, 43, 73, 0.15);
 }
 
-/* ẢNH ĐẠI DIỆN TẠM THỜI */
+/* ẢNH ĐẠI DIỆN TRÒ CHƠI */
 
 .game-preview-image {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    height: 150px;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     margin-bottom: 18px;
-
     background: #F6F3EC;
     border-radius: 14px;
-
-    font-size: 65px;
 }
 
 /* NỘI DUNG KHUNG */
