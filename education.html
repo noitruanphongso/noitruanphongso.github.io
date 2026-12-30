@@ -306,7 +306,18 @@
 .nt-page .nt-main .nt-band:has(> .nt-learning) {padding-top:0;}
 @media(max-width:850px){.nt-page .nt-tools {grid-template-columns:minmax(0,1fr);}}
 
-    </style>
+    
+/* Khung trí tuệ nhân tạo */
+.nt-page .nt-main .nt-ai {grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:28px; padding:clamp(24px,4vw,48px); border-radius:18px; background:radial-gradient(ellipse at 90% 0%,#315c79,transparent 65%),#102b48; color:#fff; text-align:left;}
+.nt-page .nt-main .nt-ai h2 {color:#fff;}
+.nt-page .nt-main .nt-ai p {color:#e2ecf6; max-width:65ch; margin-top:12px;}
+.nt-page .nt-main .nt-ai .nt-eyebrow {color:#efc77f;}
+.nt-page .nt-main .nt-ai .nt-button {margin:0; flex-shrink:0;}
+.nt-page .nt-ai-mark {display:flex; align-items:center; gap:14px; margin-bottom:12px;}
+.nt-page .nt-ai-mark svg {width:42px;height:42px;color:#efc77f;flex:none;}
+@media(max-width:700px){.nt-page .nt-main .nt-ai {flex-direction:column;align-items:flex-start;gap:22px;}.nt-page .nt-main .nt-ai .nt-button {width:100%;}}
+
+</style>
 </head>
 
 <body class="nt-page">
@@ -414,6 +425,19 @@
                     </div>
                 </div>
             </div>
+
+            <article class="nt-ai" aria-labelledby="nt-ai-title">
+                <div>
+                    <div class="nt-ai-mark">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="7"/><path d="M17 3v7m7-7v7m7-7v7M17 38v7m7-7v7m7-7v7M3 17h7m-7 7h7m-7 7h7m28-14h7m-7 7h7m-7 7h7M17 30l5-12 5 12m-8-4h6m6-8v12"/></svg>
+                        <span class="nt-eyebrow">EDUNTA · CÔNG NGHỆ GIÁO DỤC</span>
+                    </div>
+                    <h2 id="nt-ai-title">Trí Tuệ Nhân Tạo</h2>
+                    <p>Khám phá công nghệ AI trong học tập, hỗ trợ tìm hiểu kiến thức và phát triển tư duy sáng tạo.</p>
+                </div>
+                <button type="button" class="nt-button" onclick="document.getElementById('nt-ai-status').hidden = false">Trí Tuệ Nhân Tạo <span aria-hidden="true">→</span></button>
+                <p id="nt-ai-status" role="status" hidden>Chức năng AI đang chờ kết nối.</p>
+            </article>
         </div>
     </section>
 
