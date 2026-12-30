@@ -1,497 +1,337 @@
 
 <!DOCTYPE html>
+
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý học sinh - NTAnphongso</title>
+<link href="css/style.css" rel="stylesheet"/>
+<style>
+/* Dashboard refresh — scoped to these two pages only */
+body.edu-dashboard {margin:0;background:#f3f6fb;color:#17263c;font-family:system-ui,sans-serif;min-height:100vh;display:block;}
+.edu-dashboard *{box-sizing:border-box}
+.edu-dashboard .edu-sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#142c49;color:#fff;padding:26px 18px;overflow:auto;z-index:10;}
+.edu-dashboard .edu-brand{font-size:23px;font-weight:800;letter-spacing:-1px;color:white;margin:0 0 6px;}
+.edu-dashboard .edu-sidebar small{color:#b7c9dd;display:block;margin-bottom:30px;}
+.edu-dashboard .edu-sidebar a{display:block;padding:11px 12px;color:#dce7f4;text-decoration:none;border-radius:9px;font-size:14px;margin:3px 0;}
+.edu-dashboard .edu-sidebar a:hover,.edu-dashboard .edu-sidebar a.active{background:#294967;color:white;}
+.edu-dashboard .admin-header{margin-left:248px;width:auto;position:static;display:flex;justify-content:space-between;align-items:center;gap:16px;background:white;color:#17263c;padding:20px 32px;border-bottom:1px solid #e1e8f0;box-shadow:none;}
+.edu-dashboard .admin-header h1{font-size:19px;color:#17263c;margin:0;}.edu-dashboard .admin-header p{font-size:11px;color:#64748b;margin:5px 0 0;letter-spacing:1px;}
+.edu-dashboard .admin-user{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#17263c;}.edu-dashboard .admin-user button{background:#e9eff7;color:#24486e;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:600;}.edu-dashboard #logoutButton{background:#173b61;color:white;}
+.edu-dashboard .admin-container{margin:0 0 0 248px;padding:30px 32px;max-width:none;width:auto;}
+.edu-dashboard .edu-intro{background:linear-gradient(115deg,#173b61,#276b85);color:white;padding:30px;border-radius:18px;margin-bottom:26px;}.edu-dashboard .edu-intro h2{color:white;margin:0 0 8px;font-size:27px;}.edu-dashboard .edu-intro p{color:#dcebf6;margin:0;}
+.edu-dashboard .dashboard-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 30px;}
+.edu-dashboard .dashboard-card{background:white;border:1px solid #e1e8f0;border-radius:14px;padding:19px;text-align:left;box-shadow:0 4px 14px #183b6108;min-width:0;}.edu-dashboard .dashboard-cards .dashboard-card h3{font-size:13px;color:#64748b;margin:0 0 12px;}.edu-dashboard .dashboard-cards .dashboard-card p{font-size:32px;font-weight:750;color:#173b61;margin:0;}.edu-dashboard .admin-menu{margin:0;}.edu-dashboard .admin-menu h2{font-size:21px;color:#17263c;margin:0 0 16px;}
+.edu-dashboard .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;}.edu-dashboard .menu-item{display:block;background:white;border:1px solid #e1e8f0;border-radius:14px;padding:20px;text-decoration:none;color:#17263c;box-shadow:none;transition:transform .18s,border-color .18s;}.edu-dashboard .menu-item:hover{transform:translateY(-3px);border-color:#6695b6;}.edu-dashboard .menu-item span{display:inline-grid;place-items:center;background:#eaf1f8;color:#276080;border-radius:10px;width:38px;height:38px;font-size:19px;margin-bottom:12px;}.edu-dashboard .menu-item h3{font-size:16px;color:#173b61;margin:0 0 8px;}.edu-dashboard .menu-item p{font-size:13px;line-height:1.6;color:#64748b;margin:0;}
 
-    <title>Quản lý học sinh - NTAnphongso</title>
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body class="admin-page">
-
-    <header class="admin-header">
-        <div>
-            <h1>NTAnphongso</h1>
-            <p>QUẢN LÝ HỌC SINH</p>
-        </div>
-
-        <div class="admin-user">
-            <span id="adminName">Quản trị viên</span>
-            <button id="logoutButton">Đăng xuất</button>
-        </div>
-    </header>
-
-    <main class="admin-container">
-
-        <h2>Danh sách học sinh</h2>
-
-        <p>Quản lý hồ sơ, lớp học và thông tin học sinh trong hệ thống.</p>
-
-        <!-- THANH CÔNG CỤ -->
-        <div class="teacher-toolbar">
-
-            <button id="addStudentButton" type="button">
+.edu-dashboard .admin-container{min-width:0;overflow-wrap:anywhere}.edu-dashboard .admin-container>h2:first-of-type{background:linear-gradient(115deg,#173b61,#276b85);color:#fff;border-radius:16px;padding:24px 26px;margin:0 0 18px;font-size:clamp(22px,3vw,30px);line-height:1.3}.edu-dashboard .admin-container>p{color:#52657b;line-height:1.7;margin:0 0 24px}.edu-dashboard .admin-container>form,.edu-dashboard .admin-container>.admin-menu{background:#fff;border:1px solid #e1e8f0;border-radius:16px;padding:clamp(16px,3vw,28px);box-shadow:0 4px 18px #173b6108}.edu-dashboard .teacher-table-wrapper{max-width:100%;overflow-x:auto;background:white;border:1px solid #dfe7f0;border-radius:13px;margin:18px 0}.edu-dashboard .admin-container table{width:100%;border-collapse:collapse;font-size:14px}.edu-dashboard .admin-container th{background:#eaf1f8;color:#173b61;font-weight:700;text-align:left;padding:14px 12px;white-space:nowrap}.edu-dashboard .admin-container td{padding:13px 12px;border-bottom:1px solid #e6edf4;vertical-align:middle}.edu-dashboard .admin-container tbody tr:hover{background:#f6f9fc}.edu-dashboard .teacher-toolbar,.edu-dashboard .post-filters,.edu-dashboard .grade-toolbar,.edu-dashboard .feedback-tabs,.edu-dashboard .pagination{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}.edu-dashboard .teacher-form-group,.edu-dashboard .form-group{margin-bottom:18px}.edu-dashboard label{font-weight:650;color:#29435e;display:block;margin-bottom:7px}.edu-dashboard input:not([type=checkbox]):not([type=radio]):not([type=hidden]),.edu-dashboard select,.edu-dashboard textarea{max-width:100%;border:1px solid #cbd8e5;border-radius:9px;padding:11px 12px;background:#fff;color:#17263c;font:inherit}.edu-dashboard .teacher-form-group input:not([type=checkbox]):not([type=radio]),.edu-dashboard .teacher-form-group select,.edu-dashboard .teacher-form-group textarea{width:100%}.edu-dashboard textarea{resize:vertical}.edu-dashboard :is(input,select,textarea,button,a):focus-visible{outline:3px solid #73a9ce;outline-offset:2px}.edu-dashboard .teacher-form-actions,.edu-dashboard .modal-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.edu-dashboard :is(.teacher-modal-content,.student-modal-content,.feedback-modal-content){border-radius:16px;max-width:calc(100vw - 28px);max-height:90vh;overflow:auto}.edu-dashboard [hidden]{display:none!important}.edu-dashboard .admin-container :is(button,a.teacher-add-btn){border-radius:8px;min-height:38px}.edu-dashboard .admin-container button{cursor:pointer}.edu-dashboard .admin-container button:disabled{cursor:not-allowed;opacity:.6}.edu-dashboard .edu-sidebar a[aria-current=page]{background:#294967;color:white}.edu-dashboard .admin-container .tox{max-width:100%}
+@media(max-width:800px){.edu-dashboard .edu-sidebar{position:static;width:auto;padding:16px}.edu-dashboard .edu-sidebar nav{display:flex;overflow:auto;gap:5px}.edu-dashboard .edu-sidebar a{white-space:nowrap}.edu-dashboard .edu-sidebar small{margin-bottom:12px}.edu-dashboard .admin-header,.edu-dashboard .admin-container{margin-left:0;padding:18px}.edu-dashboard .admin-header{flex-wrap:wrap}.edu-dashboard .admin-container>h2:first-of-type{padding:20px}.edu-dashboard .post-filters>*{max-width:100%}}
+</style></head>
+<body class="admin-page edu-dashboard"><aside class="edu-sidebar"><div class="edu-brand">EduNTA</div><small>NTAnphongso · Không gian làm việc</small><nav><a href="admin.html">Tổng quan</a><a href="teachers.html">Quản lý giáo viên</a><a aria-current="page" class="active" href="manage-students.html">Quản lý học sinh</a><a href="manage-classes.html">Quản lý lớp học</a><a href="manage-grades.html">Quản lý điểm</a><a href="manage-posts.html">Quản lý bài viết</a><a href="review-posts.html">Duyệt bài viết</a><a href="manage-categories.html">Quản lý chuyên mục</a><a href="manage-notifications.html">Thông báo nội bộ</a><a href="manage-feedback.html">Dữ liệu phản hồi</a><a href="activity-logs.html">Nhật ký hoạt động</a></nav></aside>
+<header class="admin-header">
+<div>
+<h1>NTAnphongso</h1>
+<p>QUẢN LÝ HỌC SINH</p>
+</div>
+<div class="admin-user">
+<span id="adminName">Quản trị viên</span>
+<button id="logoutButton">Đăng xuất</button>
+</div>
+</header>
+<main class="admin-container">
+<h2>Danh sách học sinh</h2>
+<p>Quản lý hồ sơ, lớp học và thông tin học sinh trong hệ thống.</p>
+<!-- THANH CÔNG CỤ -->
+<div class="teacher-toolbar">
+<button id="addStudentButton" type="button">
                 + Thêm học sinh
             </button>
-
-            <button id="importStudentsButton" type="button">
+<button id="importStudentsButton" type="button">
                 ↑ Nhập danh sách Excel
             </button>
-            <a
-    href="Mau_Nhap_Danh_Sach_Hoc_Sinh_NTAnphongso.xlsx"
-    download
-    class="admin-download-button">
+<a class="admin-download-button" download="" href="Mau_Nhap_Danh_Sach_Hoc_Sinh_NTAnphongso.xlsx">
     ↓ Tải mẫu Excel
 </a>
-
-        </div>
-
-        <!-- BỘ LỌC -->
-        <div class="post-filters">
-
-            <input
-                type="search"
-                id="studentSearch"
-                placeholder="Tìm theo họ tên hoặc số báo danh...">
-
-            <select id="classFilter">
-                <option value="">Tất cả các lớp</option>
-            </select>
-
-            <select id="studentStatusFilter">
-                <option value="">Tất cả trạng thái</option>
-                <option value="active">Đang học</option>
-                <option value="inactive">Ngừng học</option>
-            </select>
-
-        </div>
-
-        <!-- BẢNG HỌC SINH -->
-        <div class="teacher-table-wrapper">
-
-            <table class="teacher-table">
-
-                <thead>
-                    <tr>
-                        <th>STT</th>
-                        <th>Số báo danh</th>
-                        <th>Họ và tên</th>
-                        <th>Ngày sinh</th>
-                        <th>Giới tính</th>
-                        <th>Lớp</th>
-                        <th>Trạng thái</th>
-                        <th>Thao tác</th>
-                    </tr>
-                </thead>
-
-                <tbody id="studentList">
-                    <tr>
-                        <td colspan="8">
+</div>
+<!-- BỘ LỌC -->
+<div class="post-filters">
+<input id="studentSearch" placeholder="Tìm theo họ tên hoặc số báo danh..." type="search"/>
+<select id="classFilter">
+<option value="">Tất cả các lớp</option>
+</select>
+<select id="studentStatusFilter">
+<option value="">Tất cả trạng thái</option>
+<option value="active">Đang học</option>
+<option value="inactive">Ngừng học</option>
+</select>
+</div>
+<!-- BẢNG HỌC SINH -->
+<div class="teacher-table-wrapper">
+<table class="teacher-table">
+<thead>
+<tr>
+<th>STT</th>
+<th>Số báo danh</th>
+<th>Họ và tên</th>
+<th>Ngày sinh</th>
+<th>Giới tính</th>
+<th>Lớp</th>
+<th>Trạng thái</th>
+<th>Thao tác</th>
+</tr>
+</thead>
+<tbody id="studentList">
+<tr>
+<td colspan="8">
                             Danh sách học sinh sẽ được tải tại đây.
                         </td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </main>
-
-    <!-- MODAL THÊM HỌC SINH -->
-    <div id="studentModal" class="teacher-modal" hidden>
-
-        <div class="teacher-modal-content">
-
-            <button
-                type="button"
-                id="closeStudentModal"
-                class="teacher-modal-close"
-                aria-label="Đóng">
-                &times;
-            </button>
-
-            <h2>Thêm học sinh</h2>
-
-            <p>Nhập thông tin hồ sơ học sinh.</p>
-
-            <form id="studentForm">
-
-                <div class="teacher-form-group">
-                    <label for="studentFullName">Họ và tên</label>
-                    <input
-                        type="text"
-                        id="studentFullName"
-                        maxlength="150"
-                        required
-                        placeholder="Nhập họ và tên học sinh">
-                </div>
-
-                <div class="teacher-form-group">
-    <label for="studentDob">Ngày sinh</label>
-    <input
-        type="text"
-        id="studentDob"
-        placeholder="Ngày/Tháng/Năm (VD: 01/12/2008)"
-        inputmode="numeric"
-        autocomplete="off">
+</tr>
+</tbody>
+</table>
 </div>
-
-                <div class="teacher-form-group">
-                    <label for="studentGender">Giới tính</label>
-                    <select id="studentGender" required>
-                        <option value="">Chọn giới tính</option>
-                        <option value="male">Nam</option>
-                        <option value="female">Nữ</option>
-                        <option value="other">Khác</option>
-                    </select>
-                </div>
-
-                <div class="teacher-form-group">
-                    <label for="studentClass">Lớp</label>
-                    <select id="studentClass" required>
-                        <option value="">Chọn lớp</option>
-                    </select>
-                </div>
-
-                <p id="studentFormMessage" role="status"></p>
-
-                <div class="teacher-form-actions">
-
-                    <button type="button" id="cancelStudentModal">
+</main>
+<!-- MODAL THÊM HỌC SINH -->
+<div class="teacher-modal" hidden="" id="studentModal">
+<div class="teacher-modal-content">
+<button aria-label="Đóng" class="teacher-modal-close" id="closeStudentModal" type="button">
+                ×
+            </button>
+<h2>Thêm học sinh</h2>
+<p>Nhập thông tin hồ sơ học sinh.</p>
+<form id="studentForm">
+<div class="teacher-form-group">
+<label for="studentFullName">Họ và tên</label>
+<input id="studentFullName" maxlength="150" placeholder="Nhập họ và tên học sinh" required="" type="text"/>
+</div>
+<div class="teacher-form-group">
+<label for="studentDob">Ngày sinh</label>
+<input autocomplete="off" id="studentDob" inputmode="numeric" placeholder="Ngày/Tháng/Năm (VD: 01/12/2008)" type="text"/>
+</div>
+<div class="teacher-form-group">
+<label for="studentGender">Giới tính</label>
+<select id="studentGender" required="">
+<option value="">Chọn giới tính</option>
+<option value="male">Nam</option>
+<option value="female">Nữ</option>
+<option value="other">Khác</option>
+</select>
+</div>
+<div class="teacher-form-group">
+<label for="studentClass">Lớp</label>
+<select id="studentClass" required="">
+<option value="">Chọn lớp</option>
+</select>
+</div>
+<p id="studentFormMessage" role="status"></p>
+<div class="teacher-form-actions">
+<button id="cancelStudentModal" type="button">
                         Hủy
                     </button>
-
-                    <button type="submit" id="saveStudentButton">
+<button id="saveStudentButton" type="submit">
                         Lưu học sinh
                     </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
-    
+</div>
+</form>
+</div>
+</div>
 <!-- MODAL CHỈNH SỬA HỒ SƠ HỌC SINH -->
-<div id="editStudentModal" class="teacher-modal" hidden>
-
-    <div class="teacher-modal-content student-modal-content">
-
-        <button
-            type="button"
-            id="closeEditStudentModal"
-            class="teacher-modal-close"
-            aria-label="Đóng">
-            &times;
+<div class="teacher-modal" hidden="" id="editStudentModal">
+<div class="teacher-modal-content student-modal-content">
+<button aria-label="Đóng" class="teacher-modal-close" id="closeEditStudentModal" type="button">
+            ×
         </button>
-
-        <h2>Chỉnh sửa hồ sơ học sinh</h2>
-
-        <p>Cập nhật thông tin cá nhân và trạng thái học sinh.</p>
-
-        <form id="editStudentForm">
-
-            <div class="teacher-form-group">
-                <label for="editStudentFullName">Họ và tên</label>
-                <input
-                    type="text"
-                    id="editStudentFullName"
-                    maxlength="150"
-                    required
-                    placeholder="Nhập họ và tên học sinh">
-            </div>
-
-            <div class="teacher-form-group">
-                <label for="editStudentDob">Ngày sinh</label>
-                <input
-                    type="date"
-                    id="editStudentDob">
-            </div>
-
-            <div class="teacher-form-group">
-                <label for="editStudentGender">Giới tính</label>
-                <select id="editStudentGender" required>
-                    <option value="">Chọn giới tính</option>
-                    <option value="male">Nam</option>
-                    <option value="female">Nữ</option>
-                    <option value="other">Khác</option>
-                </select>
-            </div>
-
-            <div class="teacher-form-group">
-                <label for="editStudentStatus">Trạng thái</label>
-                <select id="editStudentStatus" required>
-                    <option value="active">Đang học</option>
-                    <option value="inactive">Ngừng học</option>
-                    <option value="graduated">Đã tốt nghiệp</option>
-                    <option value="transferred">Đã chuyển trường</option>
-                </select>
-            </div>
-
-            <p id="editStudentMessage" role="status"></p>
-
-            <div class="teacher-form-actions">
-
-                <button type="button" id="cancelEditStudentModal">
+<h2>Chỉnh sửa hồ sơ học sinh</h2>
+<p>Cập nhật thông tin cá nhân và trạng thái học sinh.</p>
+<form id="editStudentForm">
+<div class="teacher-form-group">
+<label for="editStudentFullName">Họ và tên</label>
+<input id="editStudentFullName" maxlength="150" placeholder="Nhập họ và tên học sinh" required="" type="text"/>
+</div>
+<div class="teacher-form-group">
+<label for="editStudentDob">Ngày sinh</label>
+<input id="editStudentDob" type="date"/>
+</div>
+<div class="teacher-form-group">
+<label for="editStudentGender">Giới tính</label>
+<select id="editStudentGender" required="">
+<option value="">Chọn giới tính</option>
+<option value="male">Nam</option>
+<option value="female">Nữ</option>
+<option value="other">Khác</option>
+</select>
+</div>
+<div class="teacher-form-group">
+<label for="editStudentStatus">Trạng thái</label>
+<select id="editStudentStatus" required="">
+<option value="active">Đang học</option>
+<option value="inactive">Ngừng học</option>
+<option value="graduated">Đã tốt nghiệp</option>
+<option value="transferred">Đã chuyển trường</option>
+</select>
+</div>
+<p id="editStudentMessage" role="status"></p>
+<div class="teacher-form-actions">
+<button id="cancelEditStudentModal" type="button">
                     Hủy
                 </button>
-
-                <button type="submit" id="updateStudentButton">
+<button id="updateStudentButton" type="submit">
                     Lưu thay đổi
                 </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
 </div>
-
-    
+</form>
+</div>
+</div>
 <!-- MODAL CHUYỂN LỚP HỌC SINH -->
-<div id="transferStudentModal" class="teacher-modal" hidden>
-
-    <div class="teacher-modal-content student-modal-content">
-
-        <button
-            type="button"
-            id="closeTransferStudentModal"
-            class="teacher-modal-close"
-            aria-label="Đóng">
-            &times;
+<div class="teacher-modal" hidden="" id="transferStudentModal">
+<div class="teacher-modal-content student-modal-content">
+<button aria-label="Đóng" class="teacher-modal-close" id="closeTransferStudentModal" type="button">
+            ×
         </button>
-
-        <h2>Chuyển lớp học sinh</h2>
-
-        <p>Chọn lớp mới cho học sinh trong năm học hiện tại.</p>
-
-        <div class="teacher-form-group">
-            <label>Học sinh</label>
-            <input
-                type="text"
-                id="transferStudentName"
-                readonly>
-        </div>
-
-        <div class="teacher-form-group">
-            <label>Số báo danh hiện tại</label>
-            <input
-                type="text"
-                id="transferStudentExamNumber"
-                readonly>
-        </div>
-
-        <div class="teacher-form-group">
-            <label>Lớp hiện tại</label>
-            <input
-                type="text"
-                id="transferStudentCurrentClass"
-                readonly>
-        </div>
-
-        <form id="transferStudentForm">
-
-            <div class="teacher-form-group">
-                <label for="transferStudentNewClass">
+<h2>Chuyển lớp học sinh</h2>
+<p>Chọn lớp mới cho học sinh trong năm học hiện tại.</p>
+<div class="teacher-form-group">
+<label>Học sinh</label>
+<input id="transferStudentName" readonly="" type="text"/>
+</div>
+<div class="teacher-form-group">
+<label>Số báo danh hiện tại</label>
+<input id="transferStudentExamNumber" readonly="" type="text"/>
+</div>
+<div class="teacher-form-group">
+<label>Lớp hiện tại</label>
+<input id="transferStudentCurrentClass" readonly="" type="text"/>
+</div>
+<form id="transferStudentForm">
+<div class="teacher-form-group">
+<label for="transferStudentNewClass">
                     Chọn lớp mới
                 </label>
-
-                <select id="transferStudentNewClass" required>
-                    <option value="">Chọn lớp mới</option>
-                </select>
-            </div>
-
-            <p id="transferStudentMessage" role="status"></p>
-
-            <div class="teacher-form-actions">
-
-                <button type="button" id="cancelTransferStudentModal">
+<select id="transferStudentNewClass" required="">
+<option value="">Chọn lớp mới</option>
+</select>
+</div>
+<p id="transferStudentMessage" role="status"></p>
+<div class="teacher-form-actions">
+<button id="cancelTransferStudentModal" type="button">
                     Hủy
                 </button>
-
-                <button type="submit" id="confirmTransferStudentButton">
+<button id="confirmTransferStudentButton" type="submit">
                     Xác nhận chuyển lớp
                 </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
 </div>
-
+</form>
+</div>
+</div>
 <!-- MODAL NHẬP EXCEL -->
-    <div id="importStudentModal" class="teacher-modal" hidden>
-
-        <div class="teacher-modal-content">
-
-            <button
-                type="button"
-                id="closeImportStudentModal"
-                class="teacher-modal-close"
-                aria-label="Đóng">
-                &times;
+<div class="teacher-modal" hidden="" id="importStudentModal">
+<div class="teacher-modal-content">
+<button aria-label="Đóng" class="teacher-modal-close" id="closeImportStudentModal" type="button">
+                ×
             </button>
-
-            <h2>Nhập danh sách học sinh</h2>
-
-            <p>
+<h2>Nhập danh sách học sinh</h2>
+<p>
                 Chọn tệp Excel chứa danh sách học sinh để nhập vào hệ thống.
             </p>
-
-            <form id="importStudentForm">
-
-                <div class="teacher-form-group">
-                    <label for="studentExcelFile">Tệp Excel</label>
-
-                    <input
-                        type="file"
-                        id="studentExcelFile"
-                        accept=".xlsx,.xls"
-                        required>
-                </div>
-
-                <p>
+<form id="importStudentForm">
+<div class="teacher-form-group">
+<label for="studentExcelFile">Tệp Excel</label>
+<input accept=".xlsx,.xls" id="studentExcelFile" required="" type="file"/>
+</div>
+<p>
                    Tệp Excel cần có trang tính "Danh sách học sinh" với các cột:
                    STT, Họ và tên, Ngày sinh, Giới tính, Lớp.
                    Số báo danh được tự động cấp; trạng thái mặc định là Đang học.
                 </p>
-
-                <p id="importStudentMessage" role="status"></p>
-                <div id="excelPreview" style="display: none; margin-top: 20px;">
-    <h3>Xem trước danh sách học sinh</h3>
-
-    <p id="excelPreviewSummary"></p>
-
-    <div class="teacher-table-wrapper">
-        <table class="teacher-table">
-            <thead>
-                <tr>
-                    <th>Dòng</th>
-                    <th>Họ và tên</th>
-                    <th>Ngày sinh</th>
-                    <th>Giới tính</th>
-                    <th>Lớp</th>
-                    <th>Kết quả kiểm tra</th>
-                </tr>
-            </thead>
-
-            <tbody id="excelPreviewList"></tbody>
-        </table>
-    </div>
+<p id="importStudentMessage" role="status"></p>
+<div id="excelPreview" style="display: none; margin-top: 20px;">
+<h3>Xem trước danh sách học sinh</h3>
+<p id="excelPreviewSummary"></p>
+<div class="teacher-table-wrapper">
+<table class="teacher-table">
+<thead>
+<tr>
+<th>Dòng</th>
+<th>Họ và tên</th>
+<th>Ngày sinh</th>
+<th>Giới tính</th>
+<th>Lớp</th>
+<th>Kết quả kiểm tra</th>
+</tr>
+</thead>
+<tbody id="excelPreviewList"></tbody>
+</table>
 </div>
-
-                <div class="teacher-form-actions">
-
-                    <button type="button" id="cancelImportStudentModal">
+</div>
+<div class="teacher-form-actions">
+<button id="cancelImportStudentModal" type="button">
                         Hủy
                     </button>
-
-                    <button
-    type="submit"
-    id="confirmImportStudentsButton"
-    disabled>
+<button disabled="" id="confirmImportStudentsButton" type="submit">
     Xác nhận nhập danh sách
 </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
+</div>
+</form>
+</div>
+</div>
 <!-- MODAL CẤP TÀI KHOẢN THÀNH CÔNG -->
-<div id="studentAccountModal" class="teacher-modal" hidden>
-
-    <div class="teacher-modal-content student-account-modal">
-
-        <div class="account-success-icon">
+<div class="teacher-modal" hidden="" id="studentAccountModal">
+<div class="teacher-modal-content student-account-modal">
+<div class="account-success-icon">
             ✓
         </div>
-
-        <h2>Cấp tài khoản thành công!</h2>
-
-        <p class="account-success-description">
+<h2>Cấp tài khoản thành công!</h2>
+<p class="account-success-description">
             Tài khoản học sinh đã được tạo trong hệ thống NTAnphongso.
         </p>
-
-        <div class="account-student-info">
-            <span>HỌC SINH</span>
-            <strong id="accountStudentName">—</strong>
-        </div>
-
-        <div class="account-detail-group">
-
-            <label>Mã học sinh</label>
-            <div class="account-detail-box">
-                <span id="accountStudentCode">—</span>
-            </div>
-
-            <label>Tên đăng nhập</label>
-            <div class="account-detail-box">
-                <span id="accountUsername">—</span>
-                <button type="button" class="account-copy-button"
-                    data-copy="accountUsername">Sao chép</button>
-            </div>
-
-            <label>Email nội bộ</label>
-            <div class="account-detail-box">
-                <span id="accountEmail">—</span>
-                <button type="button" class="account-copy-button"
-                    data-copy="accountEmail">Sao chép</button>
-            </div>
-
-            <label>Mật khẩu tạm</label>
-            <div class="account-detail-box">
-                <span id="accountPassword">••••••••••</span>
-                <button type="button" id="toggleAccountPassword">
+<div class="account-student-info">
+<span>HỌC SINH</span>
+<strong id="accountStudentName">—</strong>
+</div>
+<div class="account-detail-group">
+<label>Mã học sinh</label>
+<div class="account-detail-box">
+<span id="accountStudentCode">—</span>
+</div>
+<label>Tên đăng nhập</label>
+<div class="account-detail-box">
+<span id="accountUsername">—</span>
+<button class="account-copy-button" data-copy="accountUsername" type="button">Sao chép</button>
+</div>
+<label>Email nội bộ</label>
+<div class="account-detail-box">
+<span id="accountEmail">—</span>
+<button class="account-copy-button" data-copy="accountEmail" type="button">Sao chép</button>
+</div>
+<label>Mật khẩu tạm</label>
+<div class="account-detail-box">
+<span id="accountPassword">••••••••••</span>
+<button id="toggleAccountPassword" type="button">
                     Hiện
                 </button>
-                <button type="button" class="account-copy-button"
-                    data-copy="accountPassword">Sao chép</button>
-            </div>
-
-        </div>
-
-        <div class="account-security-notice">
-            <strong>Lưu ý bảo mật</strong>
-            <p>
+<button class="account-copy-button" data-copy="accountPassword" type="button">Sao chép</button>
+</div>
+</div>
+<div class="account-security-notice">
+<strong>Lưu ý bảo mật</strong>
+<p>
                 Học sinh bắt buộc phải đổi mật khẩu khi đăng nhập lần đầu.
                 Vui lòng lưu lại thông tin tài khoản và cung cấp riêng cho học sinh.
             </p>
-        </div>
-
-        <p id="accountModalMessage" role="status"></p>
-
-        <div class="account-modal-actions">
-
-            <button type="button" id="copyAllAccountInfo">
+</div>
+<p id="accountModalMessage" role="status"></p>
+<div class="account-modal-actions">
+<button id="copyAllAccountInfo" type="button">
                 Sao chép toàn bộ thông tin
             </button>
-
-            <button type="button" id="closeStudentAccountModal">
+<button id="closeStudentAccountModal" type="button">
                 Hoàn tất
             </button>
-
-        </div>
-
-    </div>
-
 </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 <script src="js/manage-students.js"></script>
-
 </body>
 </html>
