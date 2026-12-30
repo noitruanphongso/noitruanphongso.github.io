@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -8,57 +7,353 @@
     <title>Giáo dục | Nhà Nội Trú Anphongsô</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/loading-screen.css">
+    <meta name="theme-color" content="#102b48">
+    <style>
+/* Trang con · nhận diện Nhà Nội Trú Anphongsô */
+.nt-page {
+    --ink: #102c49; --night: #102b48; --gold: #efc77f; --brass: #885d1b;
+    --paper: #fbf7ed; --edge: #e3e5e5; --text: #42566a;
+    --display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: Roboto, Arial, sans-serif;
+    --gutter: clamp(20px, 5.6vw, 110px); --wrap: 1340px;
+    --space: clamp(48px, 4.9vw, 76px);
+    --gap: clamp(32px, 5.4vw, 96px);
+    background: #fff; color: var(--ink); font: 400 1rem/1.7 var(--sans);
+    margin: 0;
+}
+.nt-page :is(.header, .nt-main, .nt-foot), .nt-page :is(header, main, footer) * {box-sizing: border-box;}
+.nt-page .nt-wrap {width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto;}
+.nt-page :is(a,button,input,textarea):focus-visible {outline: 3px solid #bd831e; outline-offset: 4px;}
+.nt-page :is(main,footer,header) a {text-decoration: none;}
+.nt-page .nt-main {margin:0; padding:0; width: 100%; max-width: none;}
+.nt-page .nt-main :is(section,article,figure,div) {min-width:0;}
+.nt-page .nt-main :is(h1,h2,h3,p,figure) {margin:0; padding:0; max-width:none;}
+.nt-page .nt-main :is(h1,h2,h3) {color: var(--ink); font: 700 clamp(1.8rem,2.75vw,2.65rem)/1.25 var(--display); letter-spacing:-.026em; text-wrap: balance; text-transform:none;}
+.nt-page .nt-main h3 {font-size:clamp(1.35rem,1.84vw,1.77rem); line-height:1.35;}
+.nt-page .nt-main p {font:400 1.04rem/1.75 var(--sans); color:var(--text); text-wrap:pretty;}
+.nt-page .nt-main :is(a,p,h1,h2,h3,span,label) {overflow-wrap: anywhere;}
+.nt-page .nt-main :is(h2,h3,p) + p {margin-top: .85em;}
+.nt-page .nt-main :is(p,h2,h3,section) {text-align:inherit;}
+.nt-page .nt-main :is(section,article,[id]) {scroll-margin-top:140px;}
+.nt-page .nt-main .nt-eyebrow {font:700 .79rem/1.5 var(--sans); color:var(--brass); margin-bottom:10px; text-transform:uppercase; letter-spacing:.14em; display:block;}
+.nt-page .nt-main .nt-band {padding:var(--space) 0; margin:0; text-align:left;}
+.nt-page .nt-soft {background:var(--paper);}
+.nt-page .nt-split {display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); align-items:center;}
+.nt-page .nt-main .nt-copy {max-width:72ch;}
+.nt-page .nt-main .nt-copy strong {color:var(--ink);}
+.nt-page .nt-icon {width:32px; height:32px; color:var(--brass); flex-shrink:0;}
+.nt-page .nt-main .nt-link {display:inline-flex; align-items:center; gap:10px; color:var(--brass); font:600 1rem/1.55 var(--sans); margin-top:20px; min-height:40px;}
+.nt-page .nt-link:hover {color:var(--ink); text-decoration:underline; text-underline-offset:4px;}
+.nt-page .nt-link svg {width:22px; height:22px;}
+.nt-page .nt-main :is(.nt-button,button[type="submit"]) {
+    display:inline-flex; justify-content:center; align-items:center; gap:12px; min-height:48px;
+    padding:13px 21px; border-radius:8px; border:0; background:#f2c879; color:var(--ink);
+    text-transform:none; letter-spacing:0; text-decoration:none; font:700 1rem/1.45 var(--sans);
+    box-shadow:none; cursor:pointer; max-width:100%; transition:background-color .2s ease,transform .2s ease;
+}
+.nt-page .nt-main .nt-button:hover {background:#ffda94; transform:translateY(-2px);}
+.nt-page .nt-main button[type="submit"] {background:var(--ink); color:white;}
+.nt-page .nt-main button[type="submit"]:hover {background:#214c71;}
+.nt-page .nt-main button:disabled {cursor:wait; opacity:.68;}
+.nt-page .nt-main .nt-button svg {height:21px; width:21px;}
+.nt-page .nt-main .nt-button {margin-top:24px;}
+.nt-page .nt-main :is(.nt-button,.nt-link,button) .nt-arrow {width:21px; height:21px; flex-shrink:0; color:currentColor;}
+.nt-page .nt-main .nt-button:focus-visible {outline-color:white;}
+.nt-page .header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1000;
+    width: 100%;
+    background: #fff;
+    height: auto !important; min-height: 0 !important;
+    padding: 13px max(var(--gutter), (100% - var(--wrap)) / 2);
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(16px, 2.2vw, 44px);
+    border: 0;
+    box-shadow: 0 1px 0 #142b4915;
+}
+.nt-page .header .nt-brand {
+    width: auto; min-width: 0;
+    gap: 13px; display: flex; align-items: center;
+}
+.nt-page .header .nt-brand .logo-img {
+    width: 64px !important; height: 64px !important; object-fit: contain;
+    flex: none; margin: 0; transition: none;
+}
+.nt-page #navigation {
+    order: 2; gap: clamp(14px, 1.74vw, 32px); width: auto;
+    margin: 0; align-items: center; justify-content: center;
+}
+.nt-page #navigation a {
+    color: var(--ink); text-decoration: none;
+    white-space: nowrap;
+    padding: 9px 0;
+    font-size: .96rem; line-height: 1.5; font-weight: 500;
+}
+.nt-page #navigation a:hover, .nt-page #navigation a[aria-current] {color: var(--brass);}
+.nt-page #navigation a[aria-current]::after {width: 100%; height: 2px; background: #c59648; bottom: 1px;}
+.nt-page .header #menuToggle {order: 4;}
+@media (min-width: 1180px) {
+    .nt-page .header #navigation {display:flex; position: static; flex-direction:row;}
+    .nt-page .header #menuToggle {display:none;}
+}
+@media (max-width:1179.98px) {
+    .nt-page {--gutter: 4.4vw;}
+    .nt-page .header {flex-wrap: wrap; row-gap: 6px; padding-block: 10px;}
+    .nt-page .header .nt-brand .logo-img {width: 54px !important; height: 54px !important;}
+    .nt-page .header #navigation {order: 5; width: 100%; justify-content: space-between;}
+    .nt-page #navigation a {font-size: .94rem;}
+}
+@media (min-width:901px) and (max-width:1179.98px) {
+    .nt-page .header #navigation {display:flex; flex-direction: row; position: static; padding: 0; box-shadow:none;}
+    .nt-page .header #menuToggle {display:none;}
+}
+@media (max-width:900px) {
+    .nt-page {--gutter:clamp(18px,5.2vw,38px);}
+    .nt-page .header {gap: 12px; flex-wrap:nowrap;}
+    .nt-page .header #menuToggle {
+        display: flex; align-items: center; justify-content: center;
+        margin: 0; padding: 0; color: var(--ink);
+        font-size: 1.6rem; line-height: 1; width: 44px; height: 44px;
+        flex: none; position: static; border: none; background: transparent;
+    }
+    .nt-page .header #navigation {
+        position: absolute; display: none; flex-direction: column; gap: 0;
+        top: 100%; left: 0; right: 0; width: 100%;
+        max-height: calc(100dvh - 88px); overflow: auto;
+        background: #fff; box-shadow: 0 20px 30px #13283c22;
+        padding: 6px var(--gutter) 16px; z-index: 5;
+    }
+    .nt-page .header #menuToggle[aria-expanded="true"] ~ #navigation,
+    .nt-page .header #navigation:is(.active,.open,.show) {display: flex; visibility:visible; opacity:1; transform:none;}
+    .nt-page .header #navigation a {
+        text-align: left; font-size:1rem; line-height:1.55;
+        width: 100%; margin: 0; padding: 11px 0; border-bottom: 1px solid var(--edge);
+    }
+    .nt-page .header #navigation a::after {content: none;}
+}
+@media (max-width:620px) {
+    .nt-page .header {padding-inline: 14px 9px; gap: 8px;}
+    .nt-page .header .nt-brand {gap: 8px;}
+    .nt-page .header .nt-brand .logo-img {width: 46px !important; height: 46px !important;}
+}
+@media (max-width:360px) {
+    .nt-page .header {padding-left: 9px; gap:5px;}
+    .nt-page .header .nt-brand .logo-img {width: 39px !important; height: 39px !important;}
+}
+.nt-page .nt-brand {display:flex; align-items:center; gap:13px; min-width:0; color:var(--ink);}
+.nt-page .nt-brand .nt-name {font:700 1.72rem/1.16 var(--display); letter-spacing:-.025em; color:var(--ink);}
+.nt-page .nt-brand .nt-name small {display:block; font:700 .78rem/1.2 var(--sans); color:var(--brass); text-transform:uppercase; letter-spacing:.19em; margin:0 0 2px;}
+.nt-page .nt-brand::after {display:none;}
+@media(min-width:1180px){.nt-page .header #navigation {gap:clamp(16px,2.25vw,42px);}}
+.nt-page .header #navigation a {font-family:var(--sans);}
+/* Cảnh minh họa và năm giá trị cốt lõi */
+.nt-page .nt-hero {position:relative; isolation:isolate; padding:0; margin:0; overflow:hidden; color:#fff;
+    background:radial-gradient(ellipse at 76% 56%,#315c79 0,transparent 50%),linear-gradient(110deg,#0a233e,#123653 68%,#102d49);}
+.nt-page .nt-sky {position:relative;}
+.nt-page .nt-landscape {position:absolute; inset:auto 0 -1px; width:100%; height:49%; opacity:.48; pointer-events:none;}
+.nt-page .nt-scene {position:absolute; bottom:0; right:0; width:47%; max-width:600px; height:auto; pointer-events:none; mask-image:linear-gradient(to right,transparent,#000 12%,#000 90%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 90%,transparent);}
+.nt-page .nt-sky .nt-wrap {position:relative; min-height:clamp(245px,21vw,310px); display:flex; align-items:center;}
+.nt-page .nt-lead {position:relative; z-index:1; width:54%; padding-block:clamp(32px,3.05vw,54px); text-align:left;}
+.nt-page .nt-lead .nt-eyebrow {display:flex; align-items:center; gap:12px; color:#f5d397; margin:0 0 11px; font-size:.81rem; letter-spacing:.155em;}
+.nt-page .nt-lead .nt-eyebrow svg {width:27px; height:27px; flex:none;}
+.nt-page .nt-lead .nt-eyebrow::after {content:""; width:62px; height:1px; background:linear-gradient(to right,#eac47c,transparent);}
+.nt-page .nt-lead h1 {font:600 clamp(3.7rem,5.6vw,5.4rem)/1.15 var(--display); color:#fff; letter-spacing:-.036em;}
+.nt-page .nt-lead p {margin-top:15px; color:#e2ecf6; font-size:clamp(1.04rem,1.36vw,1.23rem); max-width:53ch; line-height:1.62; text-wrap:balance;}
+.nt-page .nt-hero .nt-ethos {position:relative; background:#0b253fdf; border-top:1px solid #edcb882e; padding:0; margin:0; display:block; width:100%;}
+.nt-page .nt-ethos .nt-wrap {display:grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items:center; padding-block:17px;}
+.nt-page .nt-ethos a {display:flex; justify-content:center; align-items:center; gap:clamp(12px,1.3vw,22px); margin:0; padding:2px; font:500 clamp(1.02rem,1.31vw,1.29rem)/1.33 var(--display); color:white; min-height:44px; transition:color .2s;}
+.nt-page .nt-ethos a+a {border-left:1px solid #f6d69738;}
+.nt-page .nt-ethos em {display:block; font:italic 500 1.1em/1.33 var(--display); color:#f6cc83;}
+.nt-page .nt-ethos svg {width:clamp(29px,2.7vw,43px); height:auto; color:#efc77f; flex-shrink:0; transition:transform .2s;}
+.nt-page .nt-ethos a:is(:hover,:focus-visible) svg {transform:translateY(-3px);}
+.nt-page .nt-ethos a:is(:hover,:focus-visible) em {text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;}
+.nt-page .nt-ethos a:focus-visible {outline-color:white;}
+/* Lời kết và chân trang */
+.nt-page .nt-main .nt-close {position:relative; text-align:center; background:radial-gradient(ellipse at top,#244c6d,#102b48 82%); padding:clamp(44px,4.3vw,72px) var(--gutter);}
+.nt-page .nt-close .nt-eyebrow {color:var(--gold);}
+.nt-page .nt-close h2 {font-weight:600; font-size:clamp(1.76rem,3.2vw,3.15rem); color:white;}
+.nt-page .nt-close p {color:#dae7f5; max-width:56ch; margin:15px auto 0; text-wrap:balance;}
+.nt-page .nt-close h2 em {color:var(--gold); font-weight:500;}
+.nt-page .nt-foot {text-align:center; margin:0; padding:25px var(--gutter); background:#0c233d; border-top:1px solid #ffffff26;}
+.nt-page .nt-foot h3 {font:600 1.1rem/1.5 var(--display); color:white; margin:0 0 6px;}
+.nt-page .nt-foot p {font:400 .88rem/1.7 var(--sans); margin:3px 0 0; color:#c6d5e1; text-wrap:balance;}
+.nt-page .nt-foot .nt-five {color:var(--gold); font-size:.82rem; letter-spacing:.08em;}
+@media (max-width:1179.98px) {
+    .nt-page .header .nt-name {font-size:1.48rem;}
+    .nt-page .header #navigation {gap:12px;}
+}
+@media (max-width:900px) {
+    .nt-page {--space:42px; --gap:32px;}
+    .nt-page .nt-main :is(section,article,[id]) {scroll-margin-top:90px;}
+    .nt-page .header #navigation {gap:0;}
+    .nt-page .nt-sky .nt-wrap {min-height:220px;}
+    .nt-page .nt-lead {padding-block:28px;}
+    .nt-page .nt-lead h1 {font-size:3.15rem;}
+    .nt-page .nt-lead p {font-size:1rem; margin-top:10px;}
+    .nt-page .nt-lead .nt-eyebrow {font-size:.73rem; letter-spacing:.115em; gap:8px;}
+    .nt-page .nt-lead .nt-eyebrow::after {display:none;}
+    .nt-page .nt-lead .nt-eyebrow svg {width:23px; height:23px;}
+    .nt-page .nt-scene {width:50%; right:-3%;}
+    .nt-page .nt-ethos .nt-wrap {padding-block:14px; width:96%;}
+    .nt-page .nt-ethos a {gap:8px; font-size:.99rem;}
+    .nt-page .nt-ethos svg {width:26px;}
+}
+@media (max-width:760px) {
+    .nt-page .nt-split {grid-template-columns: minmax(0,1fr);}
+    .nt-page .nt-ethos a {flex-direction:column; gap:5px; text-align:center; font-size:.935rem;}
+    .nt-page .nt-ethos svg {width:25px;}
+    .nt-page .nt-lead h1 {font-size:2.85rem;}
+    .nt-page .nt-lead .nt-eyebrow {letter-spacing:.085em;}
+    .nt-page .nt-sky .nt-wrap {min-height:202px;}
+    .nt-page .nt-main p {font-size:1rem;}
+    .nt-page .nt-main h2 {font-size:clamp(1.62rem,5.4vw,2rem);}
+    .nt-page .nt-scene {width:53%; bottom:0; right:-6%;}
+}
+@media (max-width:620px) {
+    .nt-page {--space:35px; --gap:26px;}
+    .nt-page .nt-brand {gap:8px;}
+    .nt-page .header .nt-name {font-size:1.26rem;}
+    .nt-page .header .nt-name small {font-size:.75rem; letter-spacing:.09em;}
+    .nt-page .nt-sky .nt-wrap {min-height:0;}
+    .nt-page .nt-scene {width:48%; max-width:210px; right:-6%; top:13px; bottom:auto;}
+    .nt-page .nt-lead {width:100%; padding-block:24px 22px;}
+    .nt-page .nt-lead .nt-eyebrow {letter-spacing:.06em; font-size:clamp(.65rem,2.75vw,.75rem); gap:6px; margin:0 0 9px; width:68%;}
+    .nt-page .nt-lead .nt-eyebrow svg {width:20px; height:20px;}
+    .nt-page .nt-lead h1 {font-size:clamp(2.16rem,9vw,2.9rem); max-width:62%;}
+    .nt-page .nt-lead p {margin-top:16px; line-height:1.6; max-width:100%; text-wrap:pretty;}
+    .nt-page .nt-band .nt-eyebrow {font-size:.74rem; letter-spacing:.1em;}
+    .nt-page .nt-landscape {height:63%;}
+}
+@media (max-width:620px) {
+    .nt-page .nt-scene {
+        -webkit-mask-image:linear-gradient(to right,transparent,#000 15%,#000 90%,transparent),linear-gradient(#000 86%,transparent);
+        -webkit-mask-composite:source-in;
+        mask-image:linear-gradient(to right,transparent,#000 15%,#000 90%,transparent),linear-gradient(#000 86%,transparent);
+        mask-composite:intersect;
+    }
+    .nt-page .nt-lead p {text-wrap:balance;}
+}
+@media (max-width:540px) {
+    .nt-page .nt-ethos .nt-wrap {width:100%; flex-wrap:wrap; display:flex; justify-content:center; row-gap:10px; padding-block:13px;}
+    .nt-page .nt-ethos a {flex:0 0 32.8%; flex-direction:row; gap:6px; text-align:left; font-size:clamp(.85rem,3.68vw,1rem); line-height:1.24;}
+    .nt-page .nt-ethos a:nth-child(4) {border-left:none;}
+    .nt-page .nt-ethos svg {width:clamp(20px,5.85vw,26px);}
+    .nt-page .nt-ethos em {font-size:1.05em;}
+}
+@media (max-width:360px) {
+    .nt-page .header .nt-name {font-size:1.14rem;}
+    .nt-page .nt-ethos a {gap:4px; font-size:.82rem;}
+    .nt-page .nt-ethos svg {width:18px;}
+    .nt-page .nt-lead .nt-eyebrow {letter-spacing:.04em;}
+}
+@media (prefers-reduced-motion:reduce) {
+    .nt-page .nt-main *, .nt-page .header * {transition:none!important; animation:none!important;}
+    .nt-page .nt-main .reveal {opacity:1; transform:none;}
+}
+
+.nt-page .nt-feature-list {display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr); align-items:start; gap:var(--gap);}
+.nt-page .nt-main .nt-row {display:grid; grid-template-columns:39px minmax(0,1fr); gap:4px 19px; padding-block:18px; align-items:center; border-bottom:1px solid #b0a98f66; text-align:left;}
+.nt-page .nt-row:first-child {border-top:1px solid #b0a98f66;}
+.nt-page .nt-row .nt-icon, .nt-page .nt-row>svg {width:35px; height:35px; grid-row:1/3; color:#a2722e;}
+.nt-page .nt-row h3 {font:700 1.14rem/1.4 var(--sans); letter-spacing:0;}
+.nt-page .nt-row h3+p {font:400 1rem/1.65 var(--sans); margin:0;}
+.nt-page .nt-row:target {background:#fff0cc; box-shadow:-10px 0 #fff0cc,10px 0 #fff0cc;}
+.nt-page .nt-feature-list .nt-copy {padding-top:12px;}
+@media(max-width:760px){
+    .nt-page .nt-feature-list {grid-template-columns:minmax(0,1fr);}
+    .nt-page .nt-row {column-gap:12px;}
+    .nt-page .nt-feature-list .nt-copy {padding-top:0;}
+}
+
+.nt-page .nt-main form {width:100%; margin:0; padding:0; background:none; border:0; box-shadow:none; display:grid; gap:18px; text-align:left;}
+.nt-page .nt-main form label {display:block; color:var(--ink); font:600 .98rem/1.5 var(--sans); margin:0; padding:0;}
+.nt-page .nt-main form :is(input,textarea) {font:400 1rem/1.5 var(--sans); color:var(--ink); width:100%; min-width:0; min-height:50px; display:block; border-radius:7px; background:#fff; padding:12px 14px; border:1px solid #bbc7d0; margin:0; box-shadow:none;}
+.nt-page .nt-main form :is(input,textarea):focus {outline:2px solid #9c702b; outline-offset:2px; border-color:transparent;}
+.nt-page .nt-main textarea {resize:vertical; min-height:120px;}
+.nt-page .nt-main form button[type="submit"] {margin:0; width:fit-content; justify-self:start;}
+.nt-page .nt-main [role="status"] {margin:0; font-size:.96rem;}
+.nt-page .nt-main [role="status"]:empty {display:none;}
+.nt-page .nt-main [hidden] {display:none!important;}
+.nt-page .nt-main [role="status"].error {color:#9a2a25;}
+.nt-page .nt-main [role="status"].success {color:#206047;}
+.nt-page .nt-tool {padding:clamp(24px,3.1vw,50px); border-radius:16px; background:var(--paper); text-align:left;}
+.nt-page .nt-tool .nt-eyebrow {letter-spacing:.095em;}
+.nt-page .nt-tool h2 {font-size:clamp(1.65rem,2.46vw,2.32rem);}
+@media(max-width:520px){
+    .nt-page .nt-tool {padding:23px 17px; border-radius:12px;}
+    .nt-page .nt-main form button[type="submit"] {width:100%;}
+}
+
+.nt-page .nt-tools {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:clamp(24px,2.6vw,38px);}
+.nt-page .nt-main .nt-portal {display:flex; flex-direction:column; align-items:flex-start; color:white; background:radial-gradient(ellipse at 100% 0%,#2d5b7a,transparent 70%),#10314e; position:relative; overflow:hidden;}
+.nt-page .nt-portal .nt-eyebrow {color:var(--gold);}
+.nt-page .nt-portal h2, .nt-page .nt-portal h3 {color:white;}
+.nt-page .nt-portal h3 {font:600 1.14rem/1.42 var(--sans); margin-top:4px; letter-spacing:0;}
+.nt-page .nt-portal p {color:#e8eff7;}
+.nt-page .nt-main .nt-access {padding:20px 0 0; margin-top:22px; border-top:1px solid #ffffff38; width:100%;}
+.nt-page .nt-access .nt-eyebrow {font-size:.76rem; margin-bottom:6px;}
+.nt-page .nt-access p {font-size:.99rem; margin:6px 0 0;}
+.nt-page .nt-main .nt-portal .nt-button {margin-top:19px; letter-spacing:.02em;}
+.nt-page #studentLookupForm {margin-top:24px; gap:9px;}
+.nt-page #studentLookupForm button {margin-top:7px;}
+.nt-page .nt-main #lookupMessage:not(:empty) {margin-top:16px;}
+.nt-page #lookupResult:not([hidden]) {margin-top:18px; overflow:auto; max-width:100%; overflow-wrap:anywhere;}
+.nt-page .nt-main .nt-learning {padding-top:0;}
+.nt-page .nt-main .nt-band:has(> .nt-learning) {padding-top:0;}
+@media(max-width:850px){.nt-page .nt-tools {grid-template-columns:minmax(0,1fr);}}
+
+    </style>
 </head>
 
-<body>
-<!-- LOADING SCREEN -->
+<body class="nt-page">
+    <!-- NTA LOADING SCREEN -->
 <div id="ntaLoadingScreen">
+
     <div class="nta-loader-content">
 
         <div class="nta-loader-logo">
+
             <div class="nta-loader-ring"></div>
             <div class="nta-loader-ring-inner"></div>
 
-            <img
-                src="images/logo-anphongso.png"
-                alt="Nhà Nội Trú Anphongsô"
-            >
+            <img src="images/logo-anphongso.png"
+                 alt="Logo Nhà Nội Trú Anphongsô">
+
         </div>
 
-        <p class="nta-loader-title">
+        <div class="nta-loader-title">
             NHÀ NỘI TRÚ ANPHONGSÔ
-        </p>
+        </div>
 
-        <p class="nta-loader-slogan">
-            SỨC KHOẺ · NHÂN BẢN · KỸ NĂNG · TRI THỨC · ĐỨC TIN
-        </p>
+        <div class="nta-loader-slogan">
+            SỨC KHOẺ · NHÂN BẢN · KỸ NĂNG<br>
+            TRI THỨC · ĐỨC TIN
+        </div>
 
-        <p class="nta-loader-status">
-            Đang tải dữ liệu...
-        </p>
+        <div class="nta-loader-status">
+            Đang tải...
+        </div>
 
     </div>
+
 </div>
 
 <header class="header">
-    <div class="brand">
+    <a class="brand nt-brand" href="index.html" aria-label="Nhà Nội Trú Anphongsô · Trang chủ">
         <img src="images/logo-anphongso.png"
              alt="Logo Nhà Nội Trú Anphongsô"
              class="logo-img">
-        <div>
-            <h1>NHÀ NỘI TRÚ ANPHONGSÔ</h1>
-            <p>SỨC KHOẺ · NHÂN BẢN · KỸ NĂNG · TRI THỨC · ĐỨC TIN</p>
-        </div>
-    </div>
-
-    <button class="menu-toggle" id="menuToggle"
-            aria-label="Mở menu" aria-expanded="false"
-            aria-controls="navigation">☰</button>
-
+        <span class="nt-name"><small>Nhà Nội Trú</small>Anphongsô</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="navigation">☰</button>
     <nav id="navigation">
         <a href="index.html">Trang chủ</a>
         <a href="about.html">Giới thiệu</a>
-        <a href="education.html">Giáo dục</a>
+        <a href="education.html" aria-current="page">Giáo dục</a>
         <a href="activities.html">Hoạt động</a>
         <a href="library.html">Thư viện</a>
         <a href="news.html">Tin tức</a>
@@ -67,169 +362,121 @@
     </nav>
 </header>
 
-<main>
-
-    <section class="page-banner">
-        <span class="section-label">ĐỊNH HƯỚNG PHÁT TRIỂN</span>
-        <h2>Giáo dục</h2>
-        <p>Hướng đến sự phát triển toàn diện của con người.</p>
-    </section>
-
-    <section class="intro">
-        <span class="section-label">QUAN ĐIỂM GIÁO DỤC</span>
-        <h2>Giáo dục toàn diện</h2>
-        <p>
-            Giáo dục là hành trình phát triển con người
-            trên nhiều phương diện, kết hợp giữa sức khoẻ,
-            nhân cách, kỹ năng, tri thức và đời sống đức tin.
-        </p>
-    </section>
-
-    <section class="core-values">
-
-        <div class="section-heading">
-            <span class="section-label">NĂM PHƯƠNG DIỆN GIÁO DỤC</span>
-            <h2>Năm giá trị cốt lõi</h2>
-            <p>
-                Năm giá trị định hướng cho quá trình học tập,
-                rèn luyện và trưởng thành.
-            </p>
+<main class="nt-main">
+    <section class="nt-hero" aria-labelledby="nt-title">
+        <div class="nt-sky">
+            <svg class="nt-landscape" viewBox="0 0 1500 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">             <path fill="#274967" d="M0 98 62 127 95 126 161 148 210 162 286 187 365 177 418 156 482 176 597 115 662 143 729 106 820 148 925 110 1024 149 1200 93 1250 100 1311 84 1370 86 1500 18V260H0Z"/>             <path fill="#325775" d="M0 149 48 153 63 166 127 179 174 175 220 201 319 218 405 202 498 156 539 168 586 153 666 187 782 108 826 112 949 190 1114 190 1198 134 1287 161 1439 103 1500 112V260H0Z"/>             <path fill="#416480" d="M0 164Q78 158 157 194T326 239Q433 220 507 200T657 157Q712 141 821 195L1010 215Q1161 198 1325 165T1500 127V260H0Z"/>             <path fill="#163959" d="M0 193C126 221 147 185 262 207S479 245 604 209 802 145 904 210 1102 210 1258 218 1412 159 1500 154V260H0Z"/>             <g fill="none" stroke="#86a1ac" stroke-width="1" opacity=".46">                 <path d="M0 170C142 150 248 303 462 218S730 150 859 213 1130 280 1308 191 1461 159 1500 118"/>                 <path d="M0 180C146 160 247 309 466 226S729 157 856 220 1131 288 1308 200 1461 167 1500 126"/>             </g>         </svg>
+            <div class="nt-wrap">
+                <div class="nt-lead">
+                    <span class="nt-eyebrow"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true">                         <path d="M16 1v30M8 11h16" stroke-width="2.6"/>                         <path d="M4 3l4 4M1 11h4M4 19l4-4M28 3l-4 4M31 11h-4M28 19l-4-4"/>                     </svg> ĐỊNH HƯỚNG PHÁT TRIỂN</span>
+                    <h1 id="nt-title">Giáo dục</h1>
+                    <p>Hướng đến sự phát&nbsp;triển toàn&nbsp;diện của con&nbsp;người.</p>
+                </div>
+                <svg class="nt-scene" viewBox="0 0 580 270" fill="none" aria-hidden="true" focusable="false"> <defs>   <linearGradient id="dawn" x1="0" x2="0" y2="1"><stop stop-color="#ffde9a"/><stop offset="1" stop-color="#e9b46d" stop-opacity=".2"/></linearGradient>   <path id="spruce" d="M0 0v-12h-19l10-14h-6l9-14h-5L0-60l11 20H6l9 14H9l10 14H2V0Z"/>   <path id="twinkle" d="M0-9Q.6-.6 7 0 .6.6 0 9-.6.6-7 0-.6-.6 0-9Z"/> </defs> <g fill="#f1ce8d"><use href="#twinkle" x="184" y="67"/><use href="#twinkle" x="468" y="69"/><use href="#twinkle" x="398" y="32"/><use href="#twinkle" x="89" y="131"/><circle cx="388" cy="47" r="2"/><circle cx="480" cy="55" r="1.8"/><circle cx="227" cy="93" r="2"/><circle cx="165" cy="52" r="2"/></g> <g stroke="#ffe09c"><circle cx="411" cy="139" r="49" fill="url(#dawn)" stroke="none"/><circle cx="411" cy="139" r="55" opacity=".5"/> <path d="M471.0 139.0L487.0 139.0M469.8 150.7L485.5 153.8M466.4 162.0L481.2 168.1M460.9 172.3L474.2 181.2M453.4 181.4L464.7 192.7M444.3 188.9L453.2 202.2M434.0 194.4L440.1 209.2M422.7 197.8L425.8 213.5M411.0 199.0L411.0 215.0M399.3 197.8L396.2 213.5M388.0 194.4L381.9 209.2M377.7 188.9L368.8 202.2M368.6 181.4L357.3 192.7M361.1 172.3L347.8 181.2M355.6 162.0L340.8 168.1M352.2 150.7L336.5 153.8M351.0 139.0L335.0 139.0M352.2 127.3L336.5 124.2M355.6 116.0L340.8 109.9M361.1 105.7L347.8 96.8M368.6 96.6L357.3 85.3M377.7 89.1L368.8 75.8M388.0 83.6L381.9 68.8M399.3 80.2L396.2 64.5M411.0 79.0L411.0 63.0M422.7 80.2L425.8 64.5M434.0 83.6L440.1 68.8M444.3 89.1L453.2 75.8M453.4 96.6L464.7 85.3M460.9 105.7L474.2 96.8M466.4 116.0L481.2 109.9M469.8 127.3L485.5 124.2" opacity=".48"/> <path d="M90 225a219 219 0 0 1 432 0M117 237a190 190 0 0 1 378 0" opacity=".24"/> <path d="M39 178h120M78 171h45m331-20h86m-68-8h30M104 137h71" opacity=".52"/> <path d="M116 93q10-1 17 6 3-10 15-13m-57 28q10 0 15 5 6-9 13-10m390-18q7 0 11 5 4-6 13-8" stroke-width="1.6"/></g> <path fill="#557891" d="m0 247 120-66 46 14 107-45 91 31 90-33 77 37 49-14v100H0Z" opacity=".53"/> <path fill="#355c77" d="m0 260 133-54 50 5 117-32 120 39 69-48 91 37v64H0Z"/> <path fill="#244865" d="M0 256q85-53 207-21t229-21q80-37 144-19v76H0Z"/> <g fill="#153450"><use href="#spruce" transform="translate(50 246) scale(0.48)"/><use href="#spruce" transform="translate(76 233) scale(0.91)"/><use href="#spruce" transform="translate(96 232) scale(0.6)"/><use href="#spruce" transform="translate(132 236) scale(1.4)"/><use href="#spruce" transform="translate(167 241) scale(0.9)"/><use href="#spruce" transform="translate(197 242) scale(0.58)"/><use href="#spruce" transform="translate(447 228) scale(0.67)"/><use href="#spruce" transform="translate(480 223) scale(1.32)"/><use href="#spruce" transform="translate(506 224) scale(0.77)"/><use href="#spruce" transform="translate(532 219) scale(1.03)"/><use href="#spruce" transform="translate(565 219) scale(0.58)"/></g> <g transform="translate(165 62)" stroke="#f6cf87" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"> <path fill="#102f4c" d="m23 91 14-4 103 19 100-20 19 6-12 65q-54-7-96 7h-22q-50-14-97-7Z"/> <path fill="#214b6a" d="M140 157q-46-22-100-12l-8-63q55-8 108 16 47-25 108-16l-9 63q-53-10-99 12Z"/> <path fill="#153b5a" d="M140 157q-35-26-92-20l-8-65q51-5 100 26 45-30 99-26l-8 65q-50-5-91 20Z"/> <path d="M140 99v58m-94-7q48-5 82 8m24 0q40-13 83-8"/> <path stroke-width="1.5" opacity=".79" d="M59 89q30-1 62 15m-60-5q30 0 60 15m-59-5q30 0 59 15m-58-5q21 0 40 7m58-22q25-13 59-15m-59 25q25-13 58-15m-58 25q25-13 57-15m-57 25q24-12 39-12"/> <path fill="#e9b764" d="M193 142v27l9-7 9 5 1-28Z"/> <path fill="#214665" d="M94 42v23q47 25 93-1V42Z"/> <path fill="#11334f" d="m60 36 80-27 81 27-81 27Z"/> <path d="m74 36 66 21 68-21m-68 0 66 8v21"/><path fill="#f1c777" d="m201 68 5-5 5 5 2 16-7-3-7 3Z"/><ellipse cx="140" cy="36" rx="6" ry="3" fill="#ffd58a"/></g> <path fill="#102d49" d="M0 254q83-52 182-20t255-7q82-19 143-4v48H0Z"/> <path stroke="#f8cc79" stroke-width="1.1" opacity=".67" d="M9 251q86-48 178-17t247-7q82-19 144-4"/> <path stroke="#99bbca" opacity=".29" d="M22 252q78-34 164-9t251-6q68-15 115-13M66 244q45-13 108 4t186 9"/> </svg>
+            </div>
         </div>
-
-        <div class="values-grid">
-
-            <article class="value-card">
-                <span>01</span>
-                <h3>Sức khoẻ</h3>
-                <p>
-                    Chú trọng thể chất, tinh thần
-                    và việc hình thành lối sống lành mạnh.
-                </p>
-            </article>
-
-            <article class="value-card">
-                <span>02</span>
-                <h3>Nhân bản</h3>
-                <p>
-                    Bồi dưỡng lòng nhân ái, sự tôn trọng,
-                    tinh thần trách nhiệm và tình liên đới.
-                </p>
-            </article>
-
-            <article class="value-card">
-                <span>03</span>
-                <h3>Kỹ năng</h3>
-                <p>
-                    Phát triển khả năng giao tiếp,
-                    hợp tác, thích nghi và giải quyết vấn đề.
-                </p>
-            </article>
-
-            <article class="value-card">
-                <span>04</span>
-                <h3>Tri thức</h3>
-                <p>
-                    Khuyến khích tinh thần học tập,
-                    tư duy độc lập và khám phá tri thức.
-                </p>
-            </article>
-
-            <article class="value-card">
-                <span>05</span>
-                <h3>Đức tin</h3>
-                <p>
-                    Quan tâm đến đời sống tinh thần,
-                    đức tin và tình yêu thương.
-                </p>
-            </article>
-
+        <div class="nt-ethos" role="navigation" aria-label="Năm giá trị cốt lõi">
+            <div class="nt-wrap">
+                <a href="#tri-thuc"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13C18 8 11 8 3 8v28c8 0 15 0 21 5 6-5 13-5 21-5V8c-8 0-15 0-21 5Zm0 0v28M8 16q6 0 11 2M8 22q6 0 11 2m10-6q5-2 11-2m-11 8q5-2 11-2"/></svg><span>Kiến tạo <em>tri thức</em></span></a>
+                <a href="#nhan-ban"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 21 15 13C8 5 19-1 24 6 29-1 40 5 33 13Z"/><path d="M18 44v-5L6 28 3 15c-.8-5 5-6 6-1l3 9m5 8-6-7c-1-3 2-5 5-3l6 6q2 2 2 6v11m6 0v-5l12-11 3-13c.8-5-5-6-6-1l-3 9m-5 8 6-7c1-3-2-5-5-3l-6 6q-2 2-2 6"/></svg><span>Nuôi dưỡng <em>nhân cách</em></span></a>
+                <a href="#ky-nang"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19.5"/><path d="M24 4v4m0 32v4M4 24h4m32 0h4M33 14l-5 14-14 6 6-15Z"/><path d="m20 19 8 9"/></svg><span>Rèn luyện <em>kỹ năng</em></span></a>
+                <a href="#suc-khoe"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42 7 25C-5 12 12-2 24 12 36-2 53 12 41 25Z"/><path d="M4 24h12l4-8 6 16 4-8h14"/></svg><span>Nâng cao <em>sức khoẻ</em></span></a>
+                <a href="#duc-tin"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h6v11h11v6H27v22h-6V21H10v-6h11Z"/><path d="m9 5 5 5m20 0 5-5M9 31l5-5m20 0 5 5"/></svg><span>Củng cố <em>đức tin</em></span></a>
+            </div>
         </div>
     </section>
 
-    <!-- KHU VỰC TRUY CẬP EDUNTA -->
-<section class="edunta-access">
-
-    <div class="section-heading">
-        <span class="section-label">HỆ THỐNG GIÁO DỤC TRỰC TUYẾN</span>
-
-        <h2>Cổng thông tin học sinh</h2>
-
-        <p>
-            Truy cập hệ thống EduNTA để theo dõi
-            thông tin học tập và các hoạt động giáo dục.
-        </p>
-    </div>
-
-    <div class="edunta-access-box">
-
-        <div class="edunta-access-content">
-            <span class="edunta-label">EDUNTA · STUDENT PORTAL</span>
-
-            <h3>Hệ thống quản lý học tập</h3>
-
-            <p>
-                Không gian học tập trực tuyến dành cho học sinh
-                Nhà Nội Trú Anphongsô.
-            </p>
-
-            <a href="/EduNTA/"
-   class="edunta-access-button"
-   onclick="sessionStorage.setItem('edunta_access', 'authorized')">
-    TRUY CẬP EDUNTA →
-</a>
-        </div>
-
-    </div>
-
-</section>
-    <section class="student-lookup">
-        <div class="section-heading">
-            <span class="section-label">DÀNH CHO HỌC SINH</span>
-            <h2>Tra cứu kết quả học tập</h2>
-            <p>
-                Nhập số báo danh để xem kết quả học tập
-                các môn Toán, Ngữ văn và Tiếng Anh.
-            </p>
-        </div>
-
-        <div class="student-lookup-box">
-            <form id="studentLookupForm">
-                <label for="examNumber">Số báo danh</label>
-
-                <input
-                    type="text"
-                    id="examNumber"
-                    name="examNumber"
-                    placeholder="Ví dụ: 008"
-                    maxlength="20"
-                    autocomplete="off"
-                    required
-                >
-
-                <button type="submit">TRA CỨU</button>
-            </form>
-
-            <p id="lookupMessage" role="status" aria-live="polite"></p>
-
-            <div id="lookupResult" hidden aria-live="polite"></div>
+    <section class="nt-band">
+        <div class="nt-wrap nt-tools">
+            <div class="nt-tool nt-portal">
+                <span class="nt-eyebrow">HỆ THỐNG GIÁO DỤC TRỰC TUYẾN</span>
+                <h2>Cổng thông&nbsp;tin học&nbsp;sinh</h2>
+                <p>Truy cập hệ thống EduNTA để theo dõi thông tin học tập và các hoạt động giáo dục.</p>
+                <div class="nt-access">
+                    <span class="nt-eyebrow">EDUNTA · STUDENT PORTAL</span>
+                    <h3>Hệ&nbsp;thống quản lý học&nbsp;tập</h3>
+                    <p>Không gian học tập trực tuyến dành cho học sinh Nhà Nội Trú Anphongsô.</p>
+                    <a href="/EduNTA/" class="edunta-access-button nt-button" onclick="sessionStorage.setItem('edunta_access', 'authorized')">Truy cập EduNTA <svg aria-hidden="true" focusable="false" class="nt-arrow" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+                </div>
+            </div>
+            <div class="nt-tool">
+                <span class="nt-eyebrow">DÀNH CHO HỌC SINH</span>
+                <h2>Tra&nbsp;cứu kết&nbsp;quả học&nbsp;tập</h2>
+                <p>Nhập số báo danh để xem kết quả học tập các môn Toán, Ngữ văn và Tiếng Anh.</p>
+                <div class="nt-lookup">
+                    <form id="studentLookupForm">
+                        <label for="examNumber">Số báo danh</label>
+                        <input type="text" id="examNumber" name="examNumber" placeholder="Ví dụ: 008" maxlength="20" autocomplete="off" required >
+                        <button type="submit">TRA CỨU</button>
+                    </form>
+                    <p id="lookupMessage" role="status" aria-live="polite"></p>
+                    <div id="lookupResult" hidden aria-live="polite">
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="closing-message">
-        <span class="section-label">NHÀ NỘI TRÚ ANPHONGSÔ</span>
-        <h2>Tri thức đi cùng nhân cách.</h2>
-        <p>
-            Hướng đến hành trình học tập,
-            trưởng thành và sống có trách nhiệm.
-        </p>
-        <a href="about.html" class="btn">TÌM HIỂU VỀ CHÚNG TÔI</a>
+    <section class="nt-band">
+        <div class="nt-wrap nt-split nt-learning">
+            <div>
+                <span class="nt-eyebrow">QUAN ĐIỂM GIÁO DỤC</span>
+                <h2>Giáo&nbsp;dục toàn&nbsp;diện</h2>
+            </div>
+            <div>
+                <p>Giáo dục là hành trình phát triển con người trên nhiều phương diện, kết hợp giữa sức khoẻ, nhân cách, kỹ năng, tri thức và đời sống đức tin.</p>
+            </div>
+        </div>
     </section>
 
+    <section class="nt-band nt-soft">
+        <div class="nt-wrap nt-feature-list">
+            <div class="nt-copy">
+                <span class="nt-eyebrow">NĂM PHƯƠNG DIỆN GIÁO DỤC</span>
+                <h2>Năm giá&nbsp;trị cốt&nbsp;lõi</h2>
+                <p>Năm giá trị định hướng cho quá trình học tập, rèn luyện và trưởng thành.</p>
+            </div>
+            <div>
+                <article class="nt-row" id="suc-khoe" tabindex="-1">
+                    <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42 7 25C-5 12 12-2 24 12 36-2 53 12 41 25Z"/><path d="M4 24h12l4-8 6 16 4-8h14"/></svg>
+                    <h3>Sức khoẻ</h3>
+                    <p>Chú trọng thể chất, tinh thần và việc hình thành lối sống lành mạnh.</p>
+                </article>
+                <article class="nt-row" id="nhan-ban" tabindex="-1">
+                    <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 21 15 13C8 5 19-1 24 6 29-1 40 5 33 13Z"/><path d="M18 44v-5L6 28 3 15c-.8-5 5-6 6-1l3 9m5 8-6-7c-1-3 2-5 5-3l6 6q2 2 2 6v11m6 0v-5l12-11 3-13c.8-5-5-6-6-1l-3 9m-5 8 6-7c1-3-2-5-5-3l-6 6q-2 2-2 6"/></svg>
+                    <h3>Nhân bản</h3>
+                    <p>Bồi dưỡng lòng nhân ái, sự tôn trọng, tinh thần trách nhiệm và tình liên đới.</p>
+                </article>
+                <article class="nt-row" id="ky-nang" tabindex="-1">
+                    <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19.5"/><path d="M24 4v4m0 32v4M4 24h4m32 0h4M33 14l-5 14-14 6 6-15Z"/><path d="m20 19 8 9"/></svg>
+                    <h3>Kỹ năng</h3>
+                    <p>Phát triển khả năng giao tiếp, hợp tác, thích nghi và giải quyết vấn đề.</p>
+                </article>
+                <article class="nt-row" id="tri-thuc" tabindex="-1">
+                    <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13C18 8 11 8 3 8v28c8 0 15 0 21 5 6-5 13-5 21-5V8c-8 0-15 0-21 5Zm0 0v28M8 16q6 0 11 2M8 22q6 0 11 2m10-6q5-2 11-2m-11 8q5-2 11-2"/></svg>
+                    <h3>Tri&nbsp;thức</h3>
+                    <p>Khuyến khích tinh thần học tập, tư duy độc lập và khám phá tri thức.</p>
+                </article>
+                <article class="nt-row" id="duc-tin" tabindex="-1">
+                    <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h6v11h11v6H27v22h-6V21H10v-6h11Z"/><path d="m9 5 5 5m20 0 5-5M9 31l5-5m20 0 5 5"/></svg>
+                    <h3>Đức tin</h3>
+                    <p>Quan tâm đến đời sống tinh thần, đức tin và tình yêu thương.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="nt-close">
+        <span class="nt-eyebrow">NHÀ NỘI TRÚ ANPHONGSÔ</span>
+        <h2>Tri&nbsp;thức đi cùng nhân&nbsp;cách.</h2>
+        <p>Hướng đến hành trình học tập, trưởng thành và sống có trách nhiệm.</p>
+        <a class="nt-button" href="about.html">Tìm hiểu về chúng tôi<svg aria-hidden="true" focusable="false" class="nt-arrow" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </section>
 </main>
 
-<footer>
+<footer class="nt-foot">
     <h3>NHÀ NỘI TRÚ ANPHONGSÔ</h3>
-    <p>SỨC KHOẺ · NHÂN BẢN · KỸ NĂNG · TRI THỨC · ĐỨC TIN</p>
+    <p class="nt-five">SỨC KHOẺ · NHÂN BẢN · KỸ NĂNG · TRI THỨC · ĐỨC TIN</p>
     <p>© 2026 Nhà Nội Trú Anphongsô. Bảo lưu các quyền.</p>
 </footer>
 
