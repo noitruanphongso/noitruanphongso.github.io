@@ -108,53 +108,108 @@
     .nta-home .header #navigation {display:flex; position: static; flex-direction:row;}
     .nta-home .header #menuToggle {display:none;}
 }
-/* Banner */
+/* Banner trang chủ – năm phương diện giáo dục */
 .nta-home .nta-welcome {
-    overflow: hidden;
     position: relative;
     isolation: isolate;
-    color: #fff;
-    background: radial-gradient(ellipse at 68% 4%,#234d6b 0,transparent 57%), linear-gradient(115deg,#0e2946 8%, #143959 58%,#112f4b);
+    overflow: hidden;
     padding: 0;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 77% 28%, #284f6d 0, transparent 54%),
+        linear-gradient(110deg, #0a233e, #123653 67%, #0f2e4b);
 }
 .nta-home .nta-landscape {
-    position: absolute; z-index: -1;
-    width: 100%; height: 43%; inset: auto 0 -1px;
-    opacity: .57; pointer-events: none;
+    position: absolute;
+    inset: auto 0 -1px;
+    width: 100%;
+    height: 39%;
+    pointer-events: none;
+    opacity: .48;
+    z-index: -1;
 }
 .nta-home .nta-welcome-inner {
     display: grid;
-    grid-template-columns: .97fr 1.03fr;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: clamp(24px, 3.3vw, 60px);
     align-items: center;
-    gap: clamp(24px,3.6vw,68px);
-    padding-block: clamp(60px,4.8vw,88px);
+    padding-block: clamp(40px, 3.5vw, 60px);
 }
-.nta-home .nta-copy {min-width: 0; text-align: left; padding-bottom: 8px;}
+.nta-home .nta-copy {
+    min-width: 0;
+    text-align: left;
+}
 .nta-home .nta-kicker {
-    margin: 0 0 clamp(16px,1.5vw,28px);
-    color: #f1cd8b;
-    display: flex; align-items: center; gap: 12px;
-    font-weight: 600; text-transform: uppercase;
-    font-size: .84rem; letter-spacing: .16em; line-height: 1.6;
+    display: flex;
+    align-items: center;
+    gap: .68rem;
+    margin: 0;
+    font: 600 .81rem/1.5 Roboto, Arial, sans-serif;
+    text-transform: uppercase;
+    color: #f5d397;
+    letter-spacing: .155em;
 }
-.nta-home .nta-kicker svg {flex: none; margin-right: 2px;}
+.nta-home .nta-kicker svg {
+    flex: none;
+    width: 1.8rem;
+    height: 1.8rem;
+}
+.nta-home .nta-kicker::after {
+    content: "";
+    width: clamp(38px, 5vw, 88px);
+    height: 1px;
+    background: linear-gradient(to right, #eac47c, #eac47c12);
+}
 .nta-home #nta-message {
-    margin: 0; text-transform: none; color: #fff; text-align: inherit;
-    font: 600 clamp(2.25rem,4.5vw,4.35rem)/1.21 var(--display);
-    letter-spacing: -.035em; text-wrap: balance;
+    display: grid;
+    justify-items: start;
+    row-gap: clamp(2px, .35vw, 6px);
+    width: 100%;
+    margin: clamp(16px, 1.3vw, 23px) 0 clamp(24px, 2vw, 32px);
+    font: 600 clamp(1.8rem, 3.14vw, 3rem)/1.24 var(--display);
+    text-transform: none;
+    letter-spacing: -.026em;
+    text-align: left;
+}
+.nta-home #nta-message a {
+    display: inline-flex;
+    align-items: center;
+    gap: .44em;
+    max-width: 100%;
+    min-height: 44px;
+    padding: .035em 0 .06em;
+    font: inherit;
+    letter-spacing: inherit;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+.nta-home #nta-message svg {
+    flex: none;
+    width: .775em;
+    height: .775em;
+    color: #edc781;
+    stroke-width: 2.3;
+    transition: transform .18s ease;
+}
+.nta-home #nta-message span {
+    min-width: 0;
+    text-wrap: balance;
+    overflow-wrap: break-word;
 }
 .nta-home #nta-message em {
-    display: inline;
     font-family: inherit;
-    font-weight: 500; font-size: .86em;
-    color: var(--gold);
     font-style: italic;
+    font-weight: 500;
+    color: #f5cc83;
+    text-underline-offset: .14em;
 }
-.nta-home .nta-summary {
-    font-size: clamp(1rem,1.26vw,1.18rem); line-height: 1.72;
-    color: #edf3f9; margin: 22px 0 31px;
-    text-align: inherit; max-width: 47ch; font-weight: 400;
+.nta-home #nta-message a:is(:focus-visible,:hover) em {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
 }
+.nta-home #nta-message a:is(:focus-visible,:hover) svg {transform: scale(1.09);}
+.nta-home .nta-welcome a:focus-visible {outline-color: #fff;}
 .nta-home main .nta-visit.hero-button, .nta-home .closing-message a.btn {
     display: inline-flex; position: relative; align-items: center; justify-content: center;
     padding: 15px 24px; margin: 0; gap: 12px;
@@ -184,38 +239,53 @@
     object-fit: cover; border-radius: inherit;
 }
 .nta-home .nta-halo {
-    position: absolute; width: 24%; height: auto; color: #f1cb82;
-    right: -2%; top: -4%; opacity: .61; z-index: -1;
+    position: absolute; width: 20%; height: auto; color: #f1cb82;
+    right: -1%; top: -4%; opacity: .56; z-index: -1;
 }
-/* Năm đường dẫn đến nội dung giáo dục */
-.nta-home .nta-pillars {
-    display: block; position: static; padding: 0;
-    width: 100%; max-width: none; margin: 0;
-    background: var(--paper); border-bottom: 1px solid #ebdfc8;
-    box-shadow: none; transform: none;
+/* Giữ ảnh bên cạnh khẩu hiệu trên màn hình ngang, xếp dọc khi chiều rộng hẹp. */
+@media (min-width: 801px) and (max-width: 1040px) {
+    .nta-home .nta-welcome-inner {grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: 24px;}
+    .nta-home #nta-message {font-size: clamp(1.58rem, 3.16vw, 2.1rem); row-gap: 0;}
+    .nta-home .nta-kicker {letter-spacing: .1em; font-size: .78rem; gap: 8px;}
+    .nta-home .nta-kicker::after {width: 32px;}
 }
-.nta-home .nta-pillars .nta-wrap {
-    display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding: 29px 0;
+@media (max-width: 800px) {
+    .nta-home .nta-welcome-inner {
+        grid-template-columns: minmax(0,1fr);
+        gap: clamp(28px, 5vw, 38px);
+        padding-block: clamp(24px, 5vw, 38px) clamp(32px, 6vw, 48px);
+        justify-items: center;
+    }
+    .nta-home .nta-copy {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .nta-home .nta-kicker {
+        font-size: .75rem;
+        letter-spacing: .12em;
+        justify-content: center;
+        gap: .5rem;
+    }
+    .nta-home .nta-kicker svg {height: 1.45rem; width: 1.45rem;}
+    .nta-home .nta-kicker::after {content: none;}
+    .nta-home #nta-message {
+        width: max-content; max-width: 100%;
+        row-gap: 0;
+        font-size: clamp(1.32rem, 6.68vw, 2.25rem);
+        margin: 13px auto 18px;
+    }
+    .nta-home #nta-message a {min-height: max(44px, 1.44em); gap: .48em;}
+    .nta-home #nta-message svg {width: .9em; height: .9em;}
+    .nta-home .nta-frame {width: min(100% - 16px, 490px); margin: 0;}
+    .nta-home .nta-frame::before {inset: -7px;}
+    .nta-home .nta-landscape {height: 25%; width: 190%; left: -55%;}
 }
-.nta-home .nta-pillars a {
-    display: flex; flex-direction: row; gap: clamp(10px,1.2vw,20px);
-    align-items: center; justify-content: center;
-    position: relative;
-    color: var(--ink);
-    background: none;
-    padding: 0 4px; min-height: 44px;
-    font: 600 clamp(1.05rem,1.52vw,1.4rem)/1.35 var(--display);
-    text-decoration: none;
-    border: 0;
-}
-.nta-home .nta-pillars a + a {border-left: 1px solid #dfd4bc;}
-.nta-home .nta-pillars a::after {content: none;}
-.nta-home .nta-pillars svg {color: #aa762f; flex: none; transition: transform .22s;}
-.nta-home .nta-pillars a:hover {color: var(--brass);}
-.nta-home .nta-pillars a:hover svg {transform: translateY(-3px);}
+
 /* Tin nổi bật và bản tin mới */
 .nta-home .nta-news {
-    margin-block: clamp(52px,5vw,88px);
+    margin-block: clamp(42px,4vw,70px);
     display: grid; grid-template-columns: 1.15fr 1fr;
     gap: clamp(28px,4.6vw,76px); align-items: start;
 }
@@ -410,13 +480,10 @@
     .nta-home .header .brand h1 {font-size: 1.48rem;}
     .nta-home .header #navigation {order: 5; width: 100%; justify-content: space-between;}
     .nta-home #navigation a {font-size: .94rem;}
-    .nta-home .nta-welcome-inner {gap: 3.1vw;}
 }
 @media (min-width:901px) and (max-width:1179.98px) {
     .nta-home .header #navigation {display:flex; flex-direction: row; position: static; padding: 0; box-shadow:none;}
     .nta-home .header #menuToggle {display:none;}
-    .nta-home #nta-message {font-size:4.52vw;}
-    .nta-home .nta-summary {margin-block:16px 22px;}
 }
 @media (max-width:900px) {
     .nta-home {--gutter:clamp(18px,5.2vw,38px);}
@@ -441,19 +508,6 @@
         width: 100%; margin: 0; padding: 11px 0; border-bottom: 1px solid var(--edge);
     }
     .nta-home .header #navigation a::after {content: none;}
-    .nta-home .nta-welcome-inner {
-        grid-template-columns: minmax(0,1fr); gap: 38px;
-        padding-block: 42px; justify-items: center;
-    }
-    .nta-home .nta-copy {text-align: center; padding: 0;}
-    .nta-home .nta-kicker {justify-content: center; margin-bottom: 13px;}
-    .nta-home #nta-message {font-size:clamp(1.75rem,8.72vw,3.7rem); line-height: 1.25;}
-    .nta-home .nta-summary {max-width: 46ch; margin: 17px auto 22px; line-height:1.65;}
-    .nta-home .nta-frame {width: min(100% - 16px,540px); margin: 0;}
-    .nta-home .nta-frame::before {inset: -7px;}
-    .nta-home .nta-pillars .nta-wrap {padding: 20px 0;}
-    .nta-home .nta-pillars a {flex-direction: column; gap: 7px; font-size: 1rem;}
-    .nta-home .nta-pillars svg {width: 32px; height: 32px;}
     .nta-home .nta-news {grid-template-columns:minmax(0,1fr); gap: 42px;}
     .nta-home #latestNewsList .news-card {grid-template-columns: min(32%,178px) 1fr;}
     .nta-home .nta-principles > .nta-wrap {grid-template-columns: minmax(0,1fr); gap: 38px;}
@@ -473,15 +527,7 @@
     .nta-home .header .brand h1 span {font-size: .75rem; letter-spacing:.09em;}
     .nta-home .header #openLogin {font-size:.88rem; min-height:44px; padding:8px 12px !important;}
     .nta-home .header #openLogin svg {display:none;}
-    .nta-home .nta-welcome-inner {padding-block: 34px; gap: 33px;}
-    .nta-home .nta-kicker {font-size: .77rem; letter-spacing: .105em; gap: 8px;}
-    .nta-home .nta-kicker svg {width:24px; height:24px;}
-    .nta-home .nta-summary {font-size: 1rem; text-wrap: balance;}
-    .nta-home .nta-landscape {height: 28%; width: 210%; left: -70%;}
     .nta-home main .nta-visit.hero-button {padding: 13px 19px; gap: 10px;}
-    .nta-home .nta-pillars .nta-wrap {width: calc(100% - 14px); padding: 19px 0;}
-    .nta-home .nta-pillars a {font: 600 .875rem/1.4 Roboto,Arial,sans-serif; padding: 0 1px; gap: 7px;}
-    .nta-home .nta-pillars svg {width: 28px; height: 28px;}
     .nta-home .nta-news {margin-block:40px;}
     .nta-home main :is(.latest-heading,.featured-heading,.activities-heading) {margin-bottom: 19px; flex-wrap: wrap;}
     .nta-home .nta-news h2 {font-size: clamp(1.36rem,6.25vw,1.75rem); gap: 10px;}
@@ -504,11 +550,6 @@
     .nta-home .header .brand .logo-img {width: 39px !important; height: 39px !important;}
     .nta-home .header .brand h1 {font-size:1.1rem;}
     .nta-home .header #openLogin {padding-inline:9px !important;}
-    .nta-home .nta-pillars .nta-wrap {width: 100%;}
-    .nta-home .nta-pillars a {font-size: .8125rem; letter-spacing: -.025em; padding-inline: 0;}
-}
-@media (max-width: 340px) {
-    .nta-home .nta-pillars .nta-wrap {grid-template-columns: 1.02fr 1.08fr 1fr .97fr .93fr;}
 }
 @media (prefers-reduced-motion: reduce) {
     .nta-home main *, .nta-home .header * {animation: none !important;transition: none !important;}
@@ -650,8 +691,28 @@
                     </svg>
                     Giáo xứ Châu Khê <span>·</span> Gia Lai
                 </p>
-                <h2 id="nta-message">Kiến tạo tri thức<br><em>Nuôi dưỡng nhân cách</em></h2>
-                <p class="nta-summary">Dưới mái nhà Anphongsô, các em học sinh vùng cao cùng rèn luyện kỹ năng, nâng cao sức khoẻ và củng cố đức tin.</p>
+                <h2 id="nta-message">
+                    <a href="#tri-thuc">
+                        <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13C18 8 11 8 3 8v28c8 0 15 0 21 5 6-5 13-5 21-5V8c-8 0-15 0-21 5Zm0 0v28M8 16q6 0 11 2M8 22q6 0 11 2m10-6q5-2 11-2m-11 8q5-2 11-2"/></svg>
+                        <span>Kiến tạo <em>tri thức</em></span>
+                    </a>
+                    <a href="#nhan-ban">
+                        <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 21 15 13C8 5 19-1 24 6 29-1 40 5 33 13Z"/><path d="M18 44v-5L6 28 3 15c-.8-5 5-6 6-1l3 9m5 8-6-7c-1-3 2-5 5-3l6 6q2 2 2 6v11m6 0v-5l12-11 3-13c.8-5-5-6-6-1l-3 9m-5 8 6-7c1-3-2-5-5-3l-6 6q-2 2-2 6"/></svg>
+                        <span>Nuôi dưỡng <em>nhân cách</em></span>
+                    </a>
+                    <a href="#ky-nang">
+                        <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19.5"/><path d="M24 4v4m0 32v4M4 24h4m32 0h4M33 14l-5 14-14 6 6-15Z"/><path d="m20 19 8 9"/></svg>
+                        <span>Rèn luyện <em>kỹ năng</em></span>
+                    </a>
+                    <a href="#suc-khoe">
+                        <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42 7 25C-5 12 12-2 24 12 36-2 53 12 41 25Z"/><path d="M4 24h12l4-8 6 16 4-8h14"/></svg>
+                        <span>Nâng cao <em>sức khoẻ</em></span>
+                    </a>
+                    <a href="#duc-tin">
+                        <svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h6v11h11v6H27v22h-6V21H10v-6h11Z"/><path d="m9 5 5 5m20 0 5-5M9 31l5-5m20 0 5 5"/></svg>
+                        <span>Củng cố <em>đức tin</em></span>
+                    </a>
+                </h2>
                 <a href="nha-noi-tru.html" class="hero-button nta-visit" onclick="sessionStorage.setItem('allowNhaNoiTru', 'true')">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
                         <path d="M4 21V10l8-5 8 5v11M2 21h20M12 1v4M10 2.5h4M9.5 21v-4a2.5 2.5 0 015 0v4"/>
@@ -668,15 +729,6 @@
             </div>
         </div>
     </section>
-    <nav class="nta-pillars" aria-label="Năm giá trị cốt lõi">
-        <div class="nta-wrap">
-            <a href="#suc-khoe"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42 7 25C-5 12 12-2 24 12 36-2 53 12 41 25Z"/><path d="M4 24h12l4-8 6 16 4-8h14"/></svg><span>Sức khoẻ</span></a>
-            <a href="#nhan-ban"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 21 15 13C8 5 19-1 24 6 29-1 40 5 33 13Z"/><path d="M18 44v-5L6 28 3 15c-.8-5 5-6 6-1l3 9m5 8-6-7c-1-3 2-5 5-3l6 6q2 2 2 6v11m6 0v-5l12-11 3-13c.8-5-5-6-6-1l-3 9m-5 8 6-7c1-3-2-5-5-3l-6 6q-2 2-2 6"/></svg><span>Nhân bản</span></a>
-            <a href="#ky-nang"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19.5"/><path d="M24 4v4m0 32v4M4 24h4m32 0h4M33 14l-5 14-14 6 6-15Z"/><path d="m20 19 8 9"/></svg><span>Kỹ năng</span></a>
-            <a href="#tri-thuc"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13C18 8 11 8 3 8v28c8 0 15 0 21 5 6-5 13-5 21-5V8c-8 0-15 0-21 5Zm0 0v28M8 16q6 0 11 2M8 22q6 0 11 2m10-6q5-2 11-2m-11 8q5-2 11-2"/></svg><span>Tri thức</span></a>
-            <a href="#duc-tin"><svg width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h6v11h11v6H27v22h-6V21H10v-6h11Z"/><path d="m9 5 5 5m20 0 5-5M9 31l5-5m20 0 5 5"/></svg><span>Đức tin</span></a>
-        </div>
-    </nav>
 
     <!-- Tin tức do các tệp JS hiện có cập nhật -->
     <div class="nta-wrap nta-news" id="ban-tin">
