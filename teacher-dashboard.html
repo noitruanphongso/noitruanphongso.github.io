@@ -1,138 +1,108 @@
 <!DOCTYPE html>
+
 <html lang="vi">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Dashboard giáo viên - NTAnphongso</title>
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body class="admin-page">
-
-    <header class="admin-header">
-
-        <div>
-            <h1>NTAnphongso</h1>
-            <p>CỔNG THÔNG TIN GIÁO VIÊN</p>
-        </div>
-
-        <div class="admin-user">
-    <span id="teacherName">Giáo viên</span>
-    <button id="changePasswordButton">Đổi mật khẩu</button>
-    <button id="logoutButton">Đăng xuất</button>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard giáo viên - NTAnphongso</title>
+<link href="css/style.css" rel="stylesheet"/>
+<style>
+/* Dashboard refresh — scoped to these two pages only */
+body.edu-dashboard {margin:0;background:#f3f6fb;color:#17263c;font-family:system-ui,sans-serif;min-height:100vh;display:block;}
+.edu-dashboard *{box-sizing:border-box}
+.edu-dashboard .edu-sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#142c49;color:#fff;padding:26px 18px;overflow:auto;z-index:10;}
+.edu-dashboard .edu-brand{font-size:23px;font-weight:800;letter-spacing:-1px;color:white;margin:0 0 6px;}
+.edu-dashboard .edu-sidebar small{color:#b7c9dd;display:block;margin-bottom:30px;}
+.edu-dashboard .edu-sidebar a{display:block;padding:11px 12px;color:#dce7f4;text-decoration:none;border-radius:9px;font-size:14px;margin:3px 0;}
+.edu-dashboard .edu-sidebar a:hover,.edu-dashboard .edu-sidebar a.active{background:#294967;color:white;}
+.edu-dashboard .admin-header{margin-left:248px;width:auto;position:static;display:flex;justify-content:space-between;align-items:center;gap:16px;background:white;color:#17263c;padding:20px 32px;border-bottom:1px solid #e1e8f0;box-shadow:none;}
+.edu-dashboard .admin-header h1{font-size:19px;color:#17263c;margin:0;}.edu-dashboard .admin-header p{font-size:11px;color:#64748b;margin:5px 0 0;letter-spacing:1px;}
+.edu-dashboard .admin-user{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#17263c;}.edu-dashboard .admin-user button{background:#e9eff7;color:#24486e;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:600;}.edu-dashboard #logoutButton{background:#173b61;color:white;}
+.edu-dashboard .admin-container{margin:0 0 0 248px;padding:30px 32px;max-width:none;width:auto;}
+.edu-dashboard .edu-intro{background:linear-gradient(115deg,#173b61,#276b85);color:white;padding:30px;border-radius:18px;margin-bottom:26px;}.edu-dashboard .edu-intro h2{color:white;margin:0 0 8px;font-size:27px;}.edu-dashboard .edu-intro p{color:#dcebf6;margin:0;}
+.edu-dashboard .dashboard-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 30px;}
+.edu-dashboard .dashboard-card{background:white;border:1px solid #e1e8f0;border-radius:14px;padding:19px;text-align:left;box-shadow:0 4px 14px #183b6108;min-width:0;}.edu-dashboard .dashboard-card h3{font-size:13px;color:#64748b;margin:0 0 12px;}.edu-dashboard .dashboard-card p{font-size:32px;font-weight:750;color:#173b61;margin:0;}.edu-dashboard .admin-menu{margin:0;}.edu-dashboard .admin-menu h2{font-size:21px;color:#17263c;margin:0 0 16px;}
+.edu-dashboard .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;}.edu-dashboard .menu-item{display:block;background:white;border:1px solid #e1e8f0;border-radius:14px;padding:20px;text-decoration:none;color:#17263c;box-shadow:none;transition:transform .18s,border-color .18s;}.edu-dashboard .menu-item:hover{transform:translateY(-3px);border-color:#6695b6;}.edu-dashboard .menu-item span{display:inline-grid;place-items:center;background:#eaf1f8;color:#276080;border-radius:10px;width:38px;height:38px;font-size:19px;margin-bottom:12px;}.edu-dashboard .menu-item h3{font-size:16px;color:#173b61;margin:0 0 8px;}.edu-dashboard .menu-item p{font-size:13px;line-height:1.6;color:#64748b;margin:0;}
+.edu-dashboard .teacher-modal[hidden]{display:none!important;}.edu-dashboard .teacher-modal:not([hidden]){position:fixed;inset:0;display:grid;place-items:center;background:#10243c99;z-index:100;padding:16px;}.edu-dashboard .teacher-modal-content{background:white;color:#17263c;border-radius:16px;padding:24px;width:min(100%,420px);}.edu-dashboard .teacher-modal-content input{display:block;width:100%;padding:12px;margin:12px 0;border:1px solid #ccd7e4;border-radius:8px;}
+@media(max-width:800px){.edu-dashboard .edu-sidebar{position:static;width:auto;padding:16px;}.edu-dashboard .edu-sidebar nav{display:flex;overflow:auto;gap:5px;}.edu-dashboard .edu-sidebar a{white-space:nowrap;}.edu-dashboard .edu-sidebar small{margin-bottom:12px;}.edu-dashboard .admin-header,.edu-dashboard .admin-container{margin-left:0;padding:18px;}.edu-dashboard .admin-header{flex-wrap:wrap;}.edu-dashboard .edu-intro{padding:22px;}.edu-dashboard .menu-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}}
+</style></head>
+<body class="admin-page edu-dashboard">
+<aside class="edu-sidebar"><div class="edu-brand">EduNTA</div><small>NTAnphongso · Không gian làm việc</small><nav><a class="active" href="teacher-dashboard.html">Tổng quan</a><a href="EduNTA/manage-documents.html">Quản lý tài liệu</a><a href="create-post.html">Soạn bài viết</a><a href="my-posts.html">Bài viết của tôi</a><a href="teacher-notifications.html">Thông báo</a><a href="manage-grades.html">Quản lý điểm</a></nav></aside><header class="admin-header">
+<div>
+<h1>NTAnphongso</h1>
+<p>CỔNG THÔNG TIN GIÁO VIÊN</p>
 </div>
+<div class="admin-user">
+<span id="teacherName">Giáo viên</span>
+<button id="changePasswordButton">Đổi mật khẩu</button>
+<button id="logoutButton">Đăng xuất</button>
+</div>
+</header>
+<main class="admin-container">
+<section class="edu-intro"><h2>Dashboard giáo viên</h2><p>Chào mừng thầy cô đến với hệ thống quản lý nội dung NTAnphongso.</p></section>
 
-    </header>
-
-    <main class="admin-container">
-
-        <h2>Dashboard giáo viên</h2>
-
-        <p>Chào mừng thầy cô đến với hệ thống quản lý nội dung NTAnphongso.</p>
-
-        <section class="dashboard-cards">
-
-            <div class="dashboard-card">
-                <h3>Bài viết của tôi</h3>
-                <p id="myPostCount">0</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Chờ duyệt</h3>
-                <p id="pendingPostCount">0</p>
-            </div>
-
-            <div class="dashboard-card">
-                <h3>Đã duyệt</h3>
-                <p id="approvedPostCount">0</p>
-            </div>
-
-        </section>
-
-        <section class="admin-menu">
-
-            <h2>Chức năng làm việc</h2>
-
-            <div class="menu-grid">
-                <a href="EduNTA/manage-documents.html" class="menu-item">
-    <h3>📂 Quản lý tài liệu</h3>
-    <p>Tải lên, lưu nháp và công bố tài liệu học tập cho học sinh EduNTA.</p>
+<section class="dashboard-cards">
+<div class="dashboard-card">
+<h3>Bài viết của tôi</h3>
+<p id="myPostCount">0</p>
+</div>
+<div class="dashboard-card">
+<h3>Chờ duyệt</h3>
+<p id="pendingPostCount">0</p>
+</div>
+<div class="dashboard-card">
+<h3>Đã duyệt</h3>
+<p id="approvedPostCount">0</p>
+</div>
+</section>
+<section class="admin-menu">
+<h2>Chức năng làm việc</h2>
+<div class="menu-grid">
+<a class="menu-item" href="EduNTA/manage-documents.html"><span aria-hidden="true">▤</span>
+<h3>Quản lý tài liệu</h3>
+<p>Tải lên, lưu nháp và công bố tài liệu học tập cho học sinh EduNTA.</p>
 </a>
-
-                <a href="create-post.html" class="menu-item">
-                    <h3>✍️ Soạn bài viết</h3>
-                    <p>Tạo và biên tập bài viết mới.</p>
-                </a>
-
-                <a href="my-posts.html" class="menu-item">
-                    <h3>📚 Bài viết của tôi</h3>
-                    <p>Quản lý các bài viết đã soạn.</p>
-                </a>
-
-                <a href="teacher-notifications.html" class="menu-item">
-                    <h3>🔔 Thông báo</h3>
-                    <p>Xem thông báo từ quản trị viên.</p>
-                </a>
-                <a href="manage-grades.html" class="menu-item">
-    <h3>📊 Quản lý điểm</h3>
-    <p>Xem, nhập và cập nhật điểm Toán, Ngữ văn và Tiếng Anh của học sinh.</p>
+<a class="menu-item" href="create-post.html"><span aria-hidden="true">✎</span>
+<h3>Soạn bài viết</h3>
+<p>Tạo và biên tập bài viết mới.</p>
 </a>
-
-                <a href="#" class="menu-item">
-                    <h3>👤 Hồ sơ cá nhân</h3>
-                    <p>Xem thông tin tài khoản.</p>
-                </a>
-
-            </div>
-
-        </section>
-
-    <!-- CỬA SỔ ĐỔI MẬT KHẨU -->
-<div id="changePasswordModal" class="teacher-modal" hidden>
-
-    <div class="teacher-modal-content">
-
-        <h2>Đổi mật khẩu</h2>
-
-        <input
-            type="password"
-            id="currentPassword"
-            placeholder="Mật khẩu hiện tại"
-        >
-
-        <input
-            type="password"
-            id="newPassword"
-            placeholder="Mật khẩu mới"
-        >
-
-        <input
-            type="password"
-            id="confirmNewPassword"
-            placeholder="Xác nhận mật khẩu mới"
-        >
-
-        <div class="teacher-modal-actions">
-            <button type="button" id="saveNewPassword">
+<a class="menu-item" href="my-posts.html"><span aria-hidden="true">▦</span>
+<h3>Bài viết của tôi</h3>
+<p>Quản lý các bài viết đã soạn.</p>
+</a>
+<a class="menu-item" href="teacher-notifications.html"><span aria-hidden="true">◉</span>
+<h3>Thông báo</h3>
+<p>Xem thông báo từ quản trị viên.</p>
+</a>
+<a class="menu-item" href="manage-grades.html"><span aria-hidden="true">▧</span>
+<h3>Quản lý điểm</h3>
+<p>Xem, nhập và cập nhật điểm Toán, Ngữ văn và Tiếng Anh của học sinh.</p>
+</a>
+<a class="menu-item" href="#"><span aria-hidden="true">✓</span>
+<h3>Hồ sơ cá nhân</h3>
+<p>Xem thông tin tài khoản.</p>
+</a>
+</div>
+</section>
+<!-- CỬA SỔ ĐỔI MẬT KHẨU -->
+<div class="teacher-modal" hidden="" id="changePasswordModal">
+<div class="teacher-modal-content">
+<h2>Đổi mật khẩu</h2>
+<input id="currentPassword" placeholder="Mật khẩu hiện tại" type="password"/>
+<input id="newPassword" placeholder="Mật khẩu mới" type="password"/>
+<input id="confirmNewPassword" placeholder="Xác nhận mật khẩu mới" type="password"/>
+<div class="teacher-modal-actions">
+<button id="saveNewPassword" type="button">
                 Lưu mật khẩu
             </button>
-
-            <button type="button" id="closePasswordModal">
+<button id="closePasswordModal" type="button">
                 Hủy
             </button>
-        </div>
-
-    </div>
-
 </div>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/teacher-dashboard.js"></script>
-
+</div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/teacher-dashboard.js"></script>
 </body>
-
 </html>
